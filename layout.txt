@@ -1,0 +1,4 @@
+game    0C010080 0C0526D4     # the game's own code; Sega's network-info code, the C library and the SDK follow it
+bss     0C52A5C0              # the end of the static data: the heap starts here (sbInitSystem's caller hands it the rest of RAM)
+fixed   0D000000              # the top of RAM: the heap ends here, so code that grows takes from the heap
+mixed   1                     # pieces without C: relays for far branches may go before a long block (FUN_8c01c91a's)

@@ -1,0 +1,13 @@
+{
+ "dev": [
+  {
+   "about": "rescue: empty case, a null pointer given a block",
+   "regs": {},
+   "poke": {
+    "8C4FBF28": "d8ffef0c",
+    "0CF00FA4": "0004f00c"
+   }
+  }
+ ],
+ "holdout": []
+}

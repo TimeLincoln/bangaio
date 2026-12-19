@@ -1,0 +1,114 @@
+{
+ "dev": [
+  {
+   "about": "endless (steady) 0",
+   "poke": {
+    "8C5274C0": "00000000",
+    "8C5274C4": "05000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 2",
+   "poke": {
+    "8C5274C0": "02000000",
+    "8C5274C4": "10000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 4",
+   "poke": {
+    "8C5274C0": "04000000",
+    "8C5274C4": "08000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 6",
+   "poke": {
+    "8C5274C0": "08000000",
+    "8C5274C4": "03000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 8",
+   "poke": {
+    "8C5274C0": "40000000",
+    "8C5274C4": "40000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 10",
+   "poke": {
+    "8C5274C0": "0000803f",
+    "8C5274C4": "01000000"
+   },
+   "endless": true,
+   "steps": 20000
+  }
+ ],
+ "holdout": [
+  {
+   "about": "endless (steady) 1",
+   "poke": {
+    "8C5274C0": "01000000",
+    "8C5274C4": "10000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 3",
+   "poke": {
+    "8C5274C0": "03000000",
+    "8C5274C4": "01000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 5",
+   "poke": {
+    "8C5274C0": "05000000",
+    "8C5274C4": "05000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 7",
+   "poke": {
+    "8C5274C0": "10000000",
+    "8C5274C4": "10000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 9",
+   "poke": {
+    "8C5274C0": "cdcccc3d",
+    "8C5274C4": "08000000"
+   },
+   "endless": true,
+   "steps": 20000
+  },
+  {
+   "about": "endless (steady) 11",
+   "poke": {
+    "8C5274C0": "00002040",
+    "8C5274C4": "05000000"
+   },
+   "endless": true,
+   "steps": 20000
+  }
+ ]
+}
