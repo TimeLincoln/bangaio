@@ -82,7 +82,7 @@ void settings_load(void);
 void settings_save(void);
 void setting_step(int i, int by);
 
-/* platform.c: the controller. SET_CONTROLLER: 0 automatic (the keyboard and the first gamepad), 1 the keyboard, 2-5 gamepads A-D */
+/* platform.c: the controller. SET_CONTROLLER: 0 automatic (the keyboard and every gamepad), 1 the keyboard, 2-5 gamepads A-D */
 #define PORT_MENU_BUTTON (1u << 30)  /* in on: a gamepad's Back, which opens and closes the OSD; the game never sees it */
 struct port_input { uint32_t on, aim; int l, r, lx, ly, rx, ry; };    /* on: PDD_DGT_*; aim: the right stick as A B X Y; triggers 0-255, sticks -128 to 127 */
 extern struct port_input port_input;

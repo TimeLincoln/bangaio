@@ -193,27 +193,31 @@ static void add_script(struct port_input *in)
 
 struct port_input port_input;        /* what the chosen controller holds */
 
-static int pad_chosen(void)          /* -1: none. A chosen gamepad that is gone: as if automatic */
-{
-    int v = setting[SET_CONTROLLER];
-    if (v >= 2 && pads[v - 2])
-        return v - 2;
-    for (int i = 0; i < 4 && v != 1; i++)
-        if (pads[i])
-            return i;
-    return -1;
-}
+static int used_pad = -1;            /* the gamepad used last: the one that rumbles */
 
 static void read_input(void)
 {
     static const uint32_t aim[4] = {PDD_DGT_TB, PDD_DGT_TA, PDD_DGT_TX, PDD_DGT_TY};
     struct port_input in = {0};
     find_pads();
-    int v = setting[SET_CONTROLLER], p = pad_chosen();
-    if (p >= 0)
-        add_pad(&in, pads[p]);
-    if (v < 2 || !pads[v - 2])
+    int v = setting[SET_CONTROLLER];
+    if (v >= 2 && !pads[v - 2])      /* the chosen gamepad is gone: as if automatic */
+        v = 0;
+    if (used_pad >= 0 && !pads[used_pad])
+        used_pad = -1;
+    for (int i = 0; i < 4; i++)      /* automatic: all of them, so one plugged in later works at once */
+        if (pads[i] && (!v || v == i + 2)) {
+            struct port_input one = {0};
+            add_pad(&one, pads[i]);
+            if (used_pad < 0 || v || one.on || one.l > 64 || one.r > 64 || one.lx * one.lx + one.ly * one.ly >= 0x400 ||
+                one.rx * one.rx + one.ry * one.ry >= 0x400)
+                used_pad = i;
+            add_pad(&in, pads[i]);
+        }
+    if (v < 2)
         add_keyboard(&in);
+    if (v == 1)
+        used_pad = -1;
     add_script(&in);
     in.aim = stick_buttons(in.rx, in.ry, aim);
     port_input = in;
@@ -363,8 +367,8 @@ int32_t pd_vib_stop(uint32_t h)
 
 static SDL_Gamepad *rumble_pad(uint32_t h)
 {
-    int i = h == 1 ? pad_chosen() : -1;
-    return i >= 0 && SDL_GetBooleanProperty(SDL_GetGamepadProperties(pads[i]), SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false) ? pads[i] : 0;
+    int i = h == 1 ? used_pad : -1;
+    return i >= 0 && pads[i] && SDL_GetBooleanProperty(SDL_GetGamepadProperties(pads[i]), SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false) ? pads[i] : 0;
 }
 
 /* --- sound output ----------------------------------------------------------------------------------------------------- */
