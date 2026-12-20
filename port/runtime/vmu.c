@@ -90,6 +90,13 @@ static void set_dir(void)
         fprintf(stderr, PORT_NAME ": the memory card's folder %s: %s\n", dir, strerror(errno));
 }
 
+const char *port_vmu_folder(void)
+{
+    if (!dir[0])
+        set_dir();
+    return dir;
+}
+
 /* a card file's host path; 0 for a name that is no card file name (1-12 characters) */
 static int path_of(uint32_t name, char *out, size_t size)
 {

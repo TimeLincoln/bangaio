@@ -80,11 +80,30 @@ static uint32_t port_keys_held(unsigned long frame);
 #define PDD_DGT_TL (1u << 17)
 #define PAD_SUPPORT 0x000F06FEu
 
+/* a stick as the game reads one (FUN_8c0327fc): nothing under its own threshold, else the game's angle of it
+   (FUN_8c010550: 0 right, 0x4000 down, 0x8000 left, 0xC000 up) rounded to eight directions; here as buttons, right, down,
+   left, up in that order. The values go in eight times as large: that function loses the angle of a light push */
+int FUN_8c010550(int x, int y, int, int);
+static uint32_t stick_buttons(int x, int y, const uint32_t b[4])
+{
+    if (x * x + y * y < 0x400)
+        return 0;
+    unsigned dir = (unsigned)((0x1000 + FUN_8c010550(x * 8, y * 8, 0, 0)) & 0xE000) >> 13;
+    return b[dir >> 1] | (dir & 1 ? b[((dir >> 1) + 1) & 3] : 0);
+}
+
+static uint32_t port_keys_held(unsigned long frame);
+static int keys_stick[4];                  /* --keys' sticks: left x y, right x y */
+
 static void read_controller(void)
 {
     struct pds_peripheral *p = &peripheral[0];
     uint32_t on = 0;
-    int x = 0, y = 0, l = 0, r = 0;
+    int l = 0, r = 0, lx = 0, ly = 0, rx = 0, ry = 0;
+    if (pad && !SDL_GamepadConnected(pad)) {
+        SDL_CloseGamepad(pad);
+        pad = 0;
+    }
     if (!pad) {
         int n;
         SDL_JoystickID *ids = SDL_GetGamepads(&n);
@@ -103,8 +122,10 @@ static void read_controller(void)
         for (unsigned i = 0; i < sizeof map / sizeof map[0]; i++)
             if (SDL_GetGamepadButton(pad, map[i].b))
                 on |= map[i].dc;
-        x = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_LEFTX) / 256;
-        y = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_LEFTY) / 256;
+        lx = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_LEFTX) / 256;
+        ly = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_LEFTY) / 256;
+        rx = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_RIGHTX) / 256;
+        ry = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_RIGHTY) / 256;
         l = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) / 128;
         r = SDL_GetGamepadAxis(pad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) / 128;
         if (SDL_GetGamepadButton(pad, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER))
@@ -125,25 +146,19 @@ static void read_controller(void)
     if (k[SDL_SCANCODE_RETURN]) on |= PDD_DGT_ST;
     if (k[SDL_SCANCODE_A]) l = 255;
     if (k[SDL_SCANCODE_S]) r = 255;
-    if (x == 0 && y == 0) {
-        if (on & PDD_DGT_KL) x = -128;
-        if (on & PDD_DGT_KR) x = 127;
-        if (on & PDD_DGT_KU) y = -128;
-        if (on & PDD_DGT_KD) y = 127;
-    }
     /* --press N: Start held for 10 frames from frame N (A from N + 120, Start again from N + 900 for the pause menu, then down), to test the input path unattended */
     extern unsigned long port_press_frame, port_frames;
     on |= port_keys_held(port_frames);
-    if (port_press_frame) {
-        if (port_frames >= port_press_frame && port_frames < port_press_frame + 10)
-            on |= PDD_DGT_ST;
-        if (port_frames >= port_press_frame + 120 && port_frames < port_press_frame + 130)
-            on |= PDD_DGT_TA;
-        if (port_frames >= port_press_frame + 900 && port_frames < port_press_frame + 910) /* Start in the fight: the pause menu */
-            on |= PDD_DGT_ST;
-        if (port_frames >= port_press_frame + 1000 && port_frames < port_press_frame + 1010)
-            on |= PDD_DGT_KD;
-    }
+    if (keys_stick[0] | keys_stick[1]) lx = keys_stick[0], ly = keys_stick[1];
+    if (keys_stick[2] | keys_stick[3]) rx = keys_stick[2], ry = keys_stick[3];
+    /* the left stick is the direction pad, which is what the game moves with. The right one is A B X Y in the game's ABXY control
+       mode, where those aim and fire; in XA mode X and B fire the way the player moves, and it does nothing. The
+       Dreamcast's own stick, which aims in both modes, is left at rest */
+    static const uint32_t move[4] = {PDD_DGT_KR, PDD_DGT_KD, PDD_DGT_KL, PDD_DGT_KU};
+    static const uint32_t aim[4] = {PDD_DGT_TB, PDD_DGT_TA, PDD_DGT_TX, PDD_DGT_TY};
+    on |= stick_buttons(lx, ly, move);
+    if (game_aims_with_buttons())
+        on |= stick_buttons(rx, ry, aim);
     /* the triggers as buttons too: the pad library sets a trigger's bit in the button word from its travel, pressed from 0xC0
        up and released from 0xA0 down (its levels at start), beside the analog value; a game reads either (Crazy Taxi the
        values, Jet Set Radio the bits) */
@@ -152,16 +167,13 @@ static void read_controller(void)
     r_held = r >= 0xC0 ? 1 : r <= 0xA0 ? 0 : r_held;
     if (l_held) on |= PDD_DGT_TL;
     if (r_held) on |= PDD_DGT_TR;
-    x = x < -128 ? -128 : x > 127 ? 127 : x;
-    y = y < -128 ? -128 : y > 127 ? 127 : y;
     p->id = 1;                 /* the device type, nonzero while connected: padUnplugCheck pauses the match when it reads 0 */
     p->support = PAD_SUPPORT;
     p->press = on & ~p->on;
     p->release = p->on & ~on;
     p->on = on;
     p->off = ~on;
-    p->x1 = (int16_t)x;
-    p->y1 = (int16_t)y;
+    p->x1 = p->y1 = 0;
     p->l = (uint16_t)(l > 255 ? 255 : l);
     p->r = (uint16_t)(r > 255 ? 255 : r);
 }
@@ -346,7 +358,7 @@ unsigned long port_frames, port_press_frame;
 const char *port_keys;
 static uint32_t port_keys_held(unsigned long frame)
 {
-    static struct { unsigned long at; uint32_t bits; } k[64];
+    static struct { unsigned long at; uint32_t bits; int8_t axis, value; } k[64];
     static int n = -1;
     if (n < 0) {
         n = 0;
@@ -366,7 +378,17 @@ static uint32_t port_keys_held(unsigned long frame)
             case 'D': bits = PDD_DGT_KD; break;
             case 'L': bits = PDD_DGT_KL; break;
             case 'R': bits = PDD_DGT_KR; break;
-            default: fprintf(stderr, PORT_NAME ": --keys: unknown button '%c' (A B X Y S U D L R)\n", *s); exit(2);
+            case '<': bits = PDD_DGT_TL; break;                     /* the triggers */
+            case '>': bits = PDD_DGT_TR; break;
+            case 'u': k[n].axis = 2, k[n].value = -127; break;      /* the sticks, held for 60 frames: the left one */
+            case 'd': k[n].axis = 2, k[n].value = 127; break;
+            case 'l': k[n].axis = 1, k[n].value = -127; break;
+            case 'r': k[n].axis = 1, k[n].value = 127; break;
+            case '8': k[n].axis = 4, k[n].value = -127; break;      /* and the right one, as on a number pad */
+            case '2': k[n].axis = 4, k[n].value = 127; break;
+            case '4': k[n].axis = 3, k[n].value = -127; break;
+            case '6': k[n].axis = 3, k[n].value = 127; break;
+            default: fprintf(stderr, PORT_NAME ": --keys: unknown button '%c' (A B X Y S U D L R, sticks u d l r and 8 2 4 6)\n", *s); exit(2);
             }
             k[n].at = at;
             k[n++].bits = bits;
@@ -376,6 +398,10 @@ static uint32_t port_keys_held(unsigned long frame)
         }
     }
     uint32_t on = 0;
+    memset(keys_stick, 0, sizeof keys_stick);
+    for (int i = 0; i < n; i++)
+        if (k[i].axis && frame >= k[i].at && frame < k[i].at + 60)
+            keys_stick[k[i].axis - 1] = k[i].value;
     for (int i = 0; i < n; i++)
         if (frame >= k[i].at && frame < k[i].at + 10)
             on |= k[i].bits;
@@ -421,6 +447,7 @@ void port_frame_end(void)
     unsigned game = port_host_fp_enter();
     if (port_boot_step)
         port_boot_step();
+    game_frame();
     {
         /* PORT_DEBUG_LISTS: each list's lowest and highest pointer at frame ends, every 600 frames (a buffer that is not
            reset each scene shows as a lowest value that climbs) */

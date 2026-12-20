@@ -27,7 +27,8 @@ void sound_unlock(void);
 #define ERR_OPEN (-7)
 #define FRAME_SAMPLES 735          /* 44100 / 60 */
 
-struct gd_file { int32_t used, size, pos, stat; char path[240]; };
+struct gd_file { int32_t used, size, pos, stat; const uint8_t *extra; char path[240]; };
+const uint8_t *port_disc_extra(const char *path, FILE *f, int32_t *size);     /* labels.c: contents the runtime adds to, or 0 */
 static struct {
     char dir[128];                 /* the current directory, "" the root */
     struct gd_file file[FILES];
@@ -122,6 +123,7 @@ API(uint32_t, gdFsOpen, (uint32_t name, uint32_t dirrec))
     }
     fseek(h, 0, SEEK_END);
     int32_t size = (int32_t)ftell(h);
+    const uint8_t *extra = port_disc_extra(path, h, &size);
     fclose(h);
     for (int i = 0; i < FILES; i++)
         if (!gd.file[i].used) {
@@ -129,6 +131,7 @@ API(uint32_t, gdFsOpen, (uint32_t name, uint32_t dirrec))
             f->used = 1;
             f->size = size;
             f->pos = 0;
+            f->extra = extra;
             f->stat = STAT_IDLE;
             strcpy(f->path, path);
             if (trace())
@@ -176,8 +179,15 @@ API(int32_t, gdFsRead, (uint32_t h, int32_t n, uint32_t buf))
     hw_g2_finish();
     if (n > sectors(f) - f->pos)
         n = sectors(f) - f->pos;
-    fseek(s, (long)f->pos * SECTOR, SEEK_SET);
-    size_t want = (size_t)(n > 0 ? n : 0) * SECTOR, got = fread((void *)(uintptr_t)buf, 1, want, s);
+    long at = (long)f->pos * SECTOR;
+    size_t want = (size_t)(n > 0 ? n : 0) * SECTOR, got;
+    if (f->extra) {
+        got = at >= f->size ? 0 : (size_t)(f->size - at) < want ? (size_t)(f->size - at) : want;
+        memcpy((void *)(uintptr_t)buf, f->extra + at, got);
+    } else {
+        fseek(s, at, SEEK_SET);
+        got = fread((void *)(uintptr_t)buf, 1, want, s);
+    }
     fclose(s);
     memset((char *)(uintptr_t)buf + got, 0, want - got);
     f->pos += n > 0 ? n : 0;

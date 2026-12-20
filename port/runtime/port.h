@@ -65,4 +65,13 @@ float *interp_xf(void);
                            float x5, float x6, float x7) \
     { int r = interp_call(addr, a, b, c, d, e, f, g, h, x0, x1, x2, x3, x4, x5, x6, x7); __asm__ volatile("movss %0, %%xmm0" :: "m"(interp_f0)); return r; }
 
+/* game.c: the game's state the port reads or sets */
+void game_frame(void);
+int game_aims_with_buttons(void);
+
+/* cheats.c, labels.c: the cheat pages and the pictures of their labels */
+int cheat_labels(const char **text, int max);
+extern int port_labels_first;
+const char *port_vmu_folder(void);   /* vmu.c */
+
 #endif

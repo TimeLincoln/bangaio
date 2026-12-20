@@ -1,0 +1,381 @@
+# what the catalog knows beyond the files themselves: see catalog.py. Tab-separated; text is what is drawn on the picture
+file	index	name	kind	text
+P_OPT.BMF	1	title options	title	Options menus
+P_OPT.BMF	26	title secret garden	title	secret garden
+P_OPT.BMF	2	row music player	button	Music player
+P_OPT.BMF	3	row clear scores	button	Clear Scores
+P_OPT.BMF	4	row no conversations	button	No Conversations
+P_OPT.BMF	5	row invincible	button	Invincible
+P_OPT.BMF	6	row done	button	Done
+P_OPT.BMF	13	row control mode	button	Control Mode
+P_OPT.BMF	16	row sound mode	button	Sound-mode
+P_OPT.BMF	19	row riki's shot	button	Riki's shot
+P_OPT.BMF	22	row mami's shot	button	Mami's shot
+P_OPT.BMF	30	row debris	button	Debris
+P_OPT.BMF	34	row background	button	Background
+P_OPT.BMF	27	row empty	button	
+P_OPT.BMF	7	value no red	value	no
+P_OPT.BMF	8	value yes blue	value	yes
+P_OPT.BMF	9	value on red	value	on
+P_OPT.BMF	10	value off blue	value	off
+P_OPT.BMF	11	value No blue	value	No
+P_OPT.BMF	12	value yes red	value	yes
+P_OPT.BMF	14	value XA red	value	XA
+P_OPT.BMF	15	value ABXY red	value	ABXY
+P_OPT.BMF	17	value stereo blue	value	Stereo
+P_OPT.BMF	18	value mono red	value	Mono
+P_OPT.BMF	20	value thick blue	value	Thick
+P_OPT.BMF	21	value thin blue	value	Thin
+P_OPT.BMF	23	value thick red	value	Thick
+P_OPT.BMF	24	value thin red	value	Thin
+P_OPT.BMF	25	value w/head red	value	w/head
+P_OPT.BMF	28	value yes red 2	value	yes
+P_OPT.BMF	29	value no blue 2	value	no
+P_OPT.BMF	31	value huge red	value	huge
+P_OPT.BMF	32	value small red	value	small
+P_OPT.BMF	33	value none blue	value	none
+P_OPT.BMF	35	value normal red	value	normal
+P_OPT.BMF	36	value dark blue	value	dark
+P_OPT.BMF	37	value none red	value	none
+P_STES.BMF	1	title music player	title	Music player
+P_STES.BMF	2	row music	button	Music
+P_STES.BMF	3	row effects	button	Effects
+P_STES.BMF	4	row stop music	button	Stop music
+P_STES.BMF	6	row done	button	Done
+P_STES.BMF	5	plate empty small	plate	
+P_STES.BMF	10	fire digit 24px 0	glyph	0
+P_STES.BMF	11	fire digit 24px 1	glyph	1
+P_STES.BMF	12	fire digit 24px 2	glyph	2
+P_STES.BMF	13	fire digit 24px 3	glyph	3
+P_STES.BMF	14	fire digit 24px 4	glyph	4
+P_STES.BMF	15	fire digit 24px 5	glyph	5
+P_STES.BMF	16	fire digit 24px 6	glyph	6
+P_STES.BMF	17	fire digit 24px 7	glyph	7
+P_STES.BMF	18	fire digit 24px 8	glyph	8
+P_STES.BMF	19	fire digit 24px 9	glyph	9
+P_SSEL.BMF	1	plate level	plate	Level
+P_SSEL.BMF	2	man in white coat	decoration	
+P_SSEL.BMF	3	button start	button	Start
+P_SSEL.BMF	4	button view map	button	View Map
+P_SSEL.BMF	5	button exit	button	Exit
+P_SSEL.BMF	6	map preview locked	decoration	
+P_SSEL.BMF	7	frame map preview	frame	
+P_SSEL.BMF	8	bar hi score	plate	Hi Score
+P_SSEL.BMF	9	red dash small	glyph	-
+P_SSEL.BMF	65	red dash	glyph	-
+P_SSEL.BMF	10	fire digit 40px 0	glyph	0
+P_SSEL.BMF	11	fire digit 40px 1	glyph	1
+P_SSEL.BMF	12	fire digit 40px 2	glyph	2
+P_SSEL.BMF	13	fire digit 40px 3	glyph	3
+P_SSEL.BMF	14	fire digit 40px 4	glyph	4
+P_SSEL.BMF	15	fire digit 40px 5	glyph	5
+P_SSEL.BMF	16	fire digit 40px 6	glyph	6
+P_SSEL.BMF	17	fire digit 40px 7	glyph	7
+P_SSEL.BMF	18	fire digit 40px 8	glyph	8
+P_SSEL.BMF	19	fire digit 40px 9	glyph	9
+P_SSEL.BMF	20	small letter A	glyph	A
+P_SSEL.BMF	21	small letter B	glyph	B
+P_SSEL.BMF	22	small letter C	glyph	C
+P_SSEL.BMF	23	small letter D	glyph	D
+P_SSEL.BMF	24	small letter E	glyph	E
+P_SSEL.BMF	25	small letter F	glyph	F
+P_SSEL.BMF	26	small letter G	glyph	G
+P_SSEL.BMF	27	small letter H	glyph	H
+P_SSEL.BMF	28	small letter I	glyph	I
+P_SSEL.BMF	29	small letter J	glyph	J
+P_SSEL.BMF	30	small letter K	glyph	K
+P_SSEL.BMF	31	small letter L	glyph	L
+P_SSEL.BMF	32	small letter M	glyph	M
+P_SSEL.BMF	33	small letter N	glyph	N
+P_SSEL.BMF	34	small letter O	glyph	O
+P_SSEL.BMF	35	small letter P	glyph	P
+P_SSEL.BMF	36	small letter Q	glyph	Q
+P_SSEL.BMF	37	small letter R	glyph	R
+P_SSEL.BMF	38	small letter S	glyph	S
+P_SSEL.BMF	39	small letter T	glyph	T
+P_SSEL.BMF	40	small letter U	glyph	U
+P_SSEL.BMF	41	small letter V	glyph	V
+P_SSEL.BMF	42	small letter W	glyph	W
+P_SSEL.BMF	43	small letter X	glyph	X
+P_SSEL.BMF	44	small letter Y	glyph	Y
+P_SSEL.BMF	45	small letter Z	glyph	Z
+P_SSEL.BMF	46	small letter 0	glyph	0
+P_SSEL.BMF	47	small letter 1	glyph	1
+P_SSEL.BMF	48	small letter 2	glyph	2
+P_SSEL.BMF	49	small letter 3	glyph	3
+P_SSEL.BMF	50	small letter 4	glyph	4
+P_SSEL.BMF	51	small letter 5	glyph	5
+P_SSEL.BMF	52	small letter 6	glyph	6
+P_SSEL.BMF	53	small letter 7	glyph	7
+P_SSEL.BMF	54	small letter 8	glyph	8
+P_SSEL.BMF	55	small letter 9	glyph	9
+P_SSEL.BMF	56	small letter !	glyph	!
+P_SSEL.BMF	57	small letter ?	glyph	?
+P_SSEL.BMF	58	small letter .	glyph	.
+P_SSEL.BMF	59	small letter -	glyph	-
+P_SSEL.BMF	60	small letter ,	glyph	,
+P_SSEL.BMF	61	small letter /	glyph	/
+P_SSEL.BMF	63	small letter &	glyph	&
+P_SSEL.BMF	64	small letter =	glyph	=
+P_SSEL.BMF	66	small letter ·	glyph	·
+P_SSEL.BMF	67	small letter %	glyph	%
+P_SSEL.BMF	69	small letter :	glyph	:
+P_SSEL.BMF	68	small letter $	glyph	$
+P_SSEL.BMF	72	small letter _	glyph	_
+P_SSEL.BMF	80	arrow left 0	cursor	
+P_SSEL.BMF	81	arrow left 1	cursor	
+P_SSEL.BMF	82	arrow left 2	cursor	
+P_SSEL.BMF	83	arrow left 3	cursor	
+P_SSEL.BMF	84	arrow left 4	cursor	
+P_SSEL.BMF	85	arrow left 5	cursor	
+P_SSEL.BMF	86	arrow left 6	cursor	
+P_SSEL.BMF	87	arrow left 7	cursor	
+P_SSEL.BMF	90	arrow right 0	cursor	
+P_SSEL.BMF	91	arrow right 1	cursor	
+P_SSEL.BMF	92	arrow right 2	cursor	
+P_SSEL.BMF	93	arrow right 3	cursor	
+P_SSEL.BMF	94	arrow right 4	cursor	
+P_SSEL.BMF	95	arrow right 5	cursor	
+P_SSEL.BMF	96	arrow right 6	cursor	
+P_SSEL.BMF	97	arrow right 7	cursor	
+P_NENT.BMF	1	text enter your initials	text	Enter your initials.
+P_NENT.BMF	80	text start or change	text	Start Game Or Change Initials?
+P_NENT.BMF	81	text start game red	text	Start Game.
+P_NENT.BMF	82	text change initials red	text	Change Initials.
+P_NENT.BMF	2	arrow up 0	cursor	
+P_NENT.BMF	3	arrow up 1	cursor	
+P_NENT.BMF	4	arrow up 2	cursor	
+P_NENT.BMF	5	arrow up 3	cursor	
+P_NENT.BMF	6	arrow up 4	cursor	
+P_NENT.BMF	7	arrow up 5	cursor	
+P_NENT.BMF	8	arrow up 6	cursor	
+P_NENT.BMF	9	arrow up 7	cursor	
+P_NENT.BMF	10	arrow down 0	cursor	
+P_NENT.BMF	11	arrow down 1	cursor	
+P_NENT.BMF	12	arrow down 2	cursor	
+P_NENT.BMF	13	arrow down 3	cursor	
+P_NENT.BMF	14	arrow down 4	cursor	
+P_NENT.BMF	15	arrow down 5	cursor	
+P_NENT.BMF	16	arrow down 6	cursor	
+P_NENT.BMF	17	arrow down 7	cursor	
+P_NENT.BMF	20	large letter A	glyph	A
+P_NENT.BMF	21	large letter B	glyph	B
+P_NENT.BMF	22	large letter C	glyph	C
+P_NENT.BMF	23	large letter D	glyph	D
+P_NENT.BMF	24	large letter E	glyph	E
+P_NENT.BMF	25	large letter F	glyph	F
+P_NENT.BMF	26	large letter G	glyph	G
+P_NENT.BMF	27	large letter H	glyph	H
+P_NENT.BMF	28	large letter I	glyph	I
+P_NENT.BMF	29	large letter J	glyph	J
+P_NENT.BMF	30	large letter K	glyph	K
+P_NENT.BMF	31	large letter L	glyph	L
+P_NENT.BMF	32	large letter M	glyph	M
+P_NENT.BMF	33	large letter N	glyph	N
+P_NENT.BMF	34	large letter O	glyph	O
+P_NENT.BMF	35	large letter P	glyph	P
+P_NENT.BMF	36	large letter Q	glyph	Q
+P_NENT.BMF	37	large letter R	glyph	R
+P_NENT.BMF	38	large letter S	glyph	S
+P_NENT.BMF	39	large letter T	glyph	T
+P_NENT.BMF	40	large letter U	glyph	U
+P_NENT.BMF	41	large letter V	glyph	V
+P_NENT.BMF	42	large letter W	glyph	W
+P_NENT.BMF	43	large letter X	glyph	X
+P_NENT.BMF	44	large letter Y	glyph	Y
+P_NENT.BMF	45	large letter Z	glyph	Z
+P_NENT.BMF	46	large letter 0	glyph	0
+P_NENT.BMF	47	large letter 1	glyph	1
+P_NENT.BMF	48	large letter 2	glyph	2
+P_NENT.BMF	49	large letter 3	glyph	3
+P_NENT.BMF	50	large letter 4	glyph	4
+P_NENT.BMF	51	large letter 5	glyph	5
+P_NENT.BMF	52	large letter 6	glyph	6
+P_NENT.BMF	53	large letter 7	glyph	7
+P_NENT.BMF	54	large letter 8	glyph	8
+P_NENT.BMF	55	large letter 9	glyph	9
+P_NENT.BMF	56	large letter !	glyph	!
+P_NENT.BMF	57	large letter ?	glyph	?
+P_NENT.BMF	58	large letter .	glyph	.
+P_NENT.BMF	59	large letter -	glyph	-
+P_NENT.BMF	60	large letter ,	glyph	,
+P_NENT.BMF	61	large letter /	glyph	/
+P_NENT.BMF	63	large letter &	glyph	&
+P_NENT.BMF	64	large letter =	glyph	=
+P_NENT.BMF	66	large letter ·	glyph	·
+P_NENT.BMF	67	large letter %	glyph	%
+P_NENT.BMF	69	large letter :	glyph	:
+P_NENT.BMF	71	large letter _	glyph	_
+P_NENT.BMF	62	camera creature	decoration	
+P_NENT.BMF	68	camera creature 2	decoration	
+P_NENT.BMF	83	box-head mascot	decoration	
+P_WARN.BMF	1	ask play without card	message	For saving automatically a memory card with 5 free blocks is required. Do you want to continue playing?
+P_WARN.BMF	5	no free blocks	message	There is no memory card with 5 blocks free in Expansion slot 1! Automatic saving is not possible!
+P_WARN.BMF	6	cannot load	message	The data cannot be loaded from the memory card! Automatic saving is not possible. Do you want to continue playing?
+P_WARN.BMF	7	cannot save any more	message	The data cannot be saved correctly! Automatic saving is not longer possible! Do you want to continue playing?
+P_WARN.BMF	8	insert the card	message	Please insert the memory card into Expansion slot 1 which were used at the beginning.
+P_WARN.BMF	9	cannot save	message	The data cannot be saved correctly!
+P_WARN.BMF	10	card not inserted	message	The memory card that were used at the beginning is not inserted in Expansion slot 1.
+P_WARN.BMF	2	value yes red	value	yes
+P_WARN.BMF	3	value No blue	value	No
+P_WARN.BMF	4	wood with characters	background	
+TIT.BPF	1	logo	title	BANGAI-O
+TIT.BPF	2	row start game	button	Start Game
+TIT.BPF	3	row game options	button	Game Options
+TIT.BPF	9	row publish your opinion	button	Publish your opinion on the Internet
+TIT.BPF	4	copyright	text	©TREASURE/ESP 1999,2000
+TIT.BPF	5	press start	title	Press START to begin
+TIT.BPF	6	galaxy	background	
+TIT.BPF	7	robot	decoration	
+TIT.BPF	8	robot highlight	decoration	
+P_CONT.BMF	1	title continue	title	You're not going to let them get away with that, are you?
+P_CONT.BMF	2	button lemme at 'em	button	Lemme at 'em!
+P_CONT.BMF	3	button i want my mommy	button	I want my mommy!
+P_CONT.BMF	22	fire digit 48px 0	glyph	0
+P_CONT.BMF	23	fire digit 48px 1	glyph	1
+P_CONT.BMF	24	fire digit 48px 2	glyph	2
+P_CONT.BMF	25	fire digit 48px 3	glyph	3
+P_CONT.BMF	26	fire digit 48px 4	glyph	4
+P_CONT.BMF	27	fire digit 48px 5	glyph	5
+P_CONT.BMF	28	fire digit 48px 6	glyph	6
+P_CONT.BMF	29	fire digit 48px 7	glyph	7
+P_CONT.BMF	30	fire digit 48px 8	glyph	8
+P_CONT.BMF	31	fire digit 48px 9	glyph	9
+P_CONT.BMF	32	picture dreaming	background	I must be dreaming...
+P_CONT.BMF	33	picture next time	background	Don't worry brother, we'll get them next time.
+P_SCLR.BMF	1	banner another stage	title	Another stage!
+P_SCLR.BMF	5	banner maximise record	title	Maximise record!
+P_SCLR.BMF	6	orange bar destruction rate (Japanese)	plate	破壊率
+P_SCLR.BMF	7	orange bar explosion	plate	Explosion
+P_SCLR.BMF	8	orange bar points	plate	Points
+P_SCLR.BMF	9	blue bar time exceeded	plate	Time is exceeded!
+P_SCLR.BMF	10	blue bar all enemies (Japanese)	plate	
+P_SCLR.BMF	11	blue bar explosions bonus	plate	Explosions-Bonus
+P_SCLR.BMF	12	blue bar freedom from injury	plate	Freedom-from-injury-bonus
+P_SCLR.BMF	13	blue bar no all-round attack (Japanese)	plate	
+P_SCLR.BMF	14	green bar record	plate	That's your record!
+P_SCLR.BMF	15	grey bar empty	plate	
+P_SCLR.BMF	20	bar digit 0	glyph	0
+P_SCLR.BMF	21	bar digit 1	glyph	1
+P_SCLR.BMF	22	bar digit 2	glyph	2
+P_SCLR.BMF	23	bar digit 3	glyph	3
+P_SCLR.BMF	24	bar digit 4	glyph	4
+P_SCLR.BMF	25	bar digit 5	glyph	5
+P_SCLR.BMF	26	bar digit 6	glyph	6
+P_SCLR.BMF	27	bar digit 7	glyph	7
+P_SCLR.BMF	28	bar digit 8	glyph	8
+P_SCLR.BMF	29	bar digit 9	glyph	9
+P_SCLR.BMF	30	bar character %	glyph	%
+P_SCLR.BMF	31	bar character '	glyph	'
+P_SCLR.BMF	32	bar character "	glyph	"
+P_SCLR.BMF	33	bar character .	glyph	.
+P_SCLR.BMF	38	bar character -	glyph	-
+P_SCLR.BMF	34	sun 0	decoration	
+P_SCLR.BMF	35	sun 1	decoration	
+P_SCLR.BMF	36	picture win	background	
+P_SCLR.BMF	37	picture lose	background	
+P_MESWIN.BMF	1	plate empty dialogue	plate	
+P_GAGE.PTY	0	hud frame score	hud	SCORE
+P_GAGE.PTY	1	hud frame boss	hud	BOSS
+P_GAGE.PTY	2	hud frame weapon	hud	
+P_GAGE.PTY	13	hud word time	hud	TIME
+P_GAGE.PTY	24	hud slash red	hud	
+P_GAGE.PTY	3	hud digit white 0	glyph	0
+P_GAGE.PTY	4	hud digit white 1	glyph	1
+P_GAGE.PTY	5	hud digit white 2	glyph	2
+P_GAGE.PTY	6	hud digit white 3	glyph	3
+P_GAGE.PTY	7	hud digit white 4	glyph	4
+P_GAGE.PTY	8	hud digit white 5	glyph	5
+P_GAGE.PTY	9	hud digit white 6	glyph	6
+P_GAGE.PTY	10	hud digit white 7	glyph	7
+P_GAGE.PTY	11	hud digit white 8	glyph	8
+P_GAGE.PTY	12	hud digit white 9	glyph	9
+P_GAGE.PTY	14	hud digit yellow small 0	glyph	0
+P_GAGE.PTY	15	hud digit yellow small 1	glyph	1
+P_GAGE.PTY	16	hud digit yellow small 2	glyph	2
+P_GAGE.PTY	17	hud digit yellow small 3	glyph	3
+P_GAGE.PTY	18	hud digit yellow small 4	glyph	4
+P_GAGE.PTY	19	hud digit yellow small 5	glyph	5
+P_GAGE.PTY	20	hud digit yellow small 6	glyph	6
+P_GAGE.PTY	21	hud digit yellow small 7	glyph	7
+P_GAGE.PTY	22	hud digit yellow small 8	glyph	8
+P_GAGE.PTY	23	hud digit yellow small 9	glyph	9
+P_GAGE.PTY	25	hud digit orange 0	glyph	0
+P_GAGE.PTY	26	hud digit orange 1	glyph	1
+P_GAGE.PTY	27	hud digit orange 2	glyph	2
+P_GAGE.PTY	28	hud digit orange 3	glyph	3
+P_GAGE.PTY	29	hud digit orange 4	glyph	4
+P_GAGE.PTY	30	hud digit orange 5	glyph	5
+P_GAGE.PTY	31	hud digit orange 6	glyph	6
+P_GAGE.PTY	32	hud digit orange 7	glyph	7
+P_GAGE.PTY	33	hud digit orange 8	glyph	8
+P_GAGE.PTY	34	hud digit orange 9	glyph	9
+P_GAGE.PTY	48	hud digit blue points 0	glyph	0
+P_GAGE.PTY	49	hud digit blue points 1	glyph	1
+P_GAGE.PTY	50	hud digit blue points 2	glyph	2
+P_GAGE.PTY	51	hud digit blue points 3	glyph	3
+P_GAGE.PTY	52	hud digit blue points 4	glyph	4
+P_GAGE.PTY	53	hud digit blue points 5	glyph	5
+P_GAGE.PTY	54	hud digit blue points 6	glyph	6
+P_GAGE.PTY	55	hud digit blue points 7	glyph	7
+P_GAGE.PTY	56	hud digit blue points 8	glyph	8
+P_GAGE.PTY	57	hud digit blue points 9	glyph	9
+P_GAGE.PTY	68	hud digit orange points 0	glyph	0
+P_GAGE.PTY	69	hud digit orange points 1	glyph	1
+P_GAGE.PTY	70	hud digit orange points 2	glyph	2
+P_GAGE.PTY	71	hud digit orange points 3	glyph	3
+P_GAGE.PTY	72	hud digit orange points 4	glyph	4
+P_GAGE.PTY	73	hud digit orange points 5	glyph	5
+P_GAGE.PTY	74	hud digit orange points 6	glyph	6
+P_GAGE.PTY	75	hud digit orange points 7	glyph	7
+P_GAGE.PTY	76	hud digit orange points 8	glyph	8
+P_GAGE.PTY	77	hud digit orange points 9	glyph	9
+P_GAGE.PTY	83	hud digit blue 0	glyph	0
+P_GAGE.PTY	84	hud digit blue 1	glyph	1
+P_GAGE.PTY	85	hud digit blue 2	glyph	2
+P_GAGE.PTY	86	hud digit blue 3	glyph	3
+P_GAGE.PTY	87	hud digit blue 4	glyph	4
+P_GAGE.PTY	88	hud digit blue 5	glyph	5
+P_GAGE.PTY	89	hud digit blue 6	glyph	6
+P_GAGE.PTY	90	hud digit blue 7	glyph	7
+P_GAGE.PTY	91	hud digit blue 8	glyph	8
+P_GAGE.PTY	92	hud digit blue 9	glyph	9
+P_GAGE.PTY	93	hud digit yellow 0	glyph	0
+P_GAGE.PTY	94	hud digit yellow 1	glyph	1
+P_GAGE.PTY	95	hud digit yellow 2	glyph	2
+P_GAGE.PTY	96	hud digit yellow 3	glyph	3
+P_GAGE.PTY	97	hud digit yellow 4	glyph	4
+P_GAGE.PTY	98	hud digit yellow 5	glyph	5
+P_GAGE.PTY	99	hud digit yellow 6	glyph	6
+P_GAGE.PTY	100	hud digit yellow 7	glyph	7
+P_GAGE.PTY	101	hud digit yellow 8	glyph	8
+P_GAGE.PTY	102	hud digit yellow 9	glyph	9
+P_GAGE.PTY	38	hud points blue 00	hud	00Pt
+P_GAGE.PTY	58	hud points orange 00	hud	00Pt
+P_GAGE.PTY	39	hud points blue 10	hud	10Pt
+P_GAGE.PTY	59	hud points orange 10	hud	10Pt
+P_GAGE.PTY	40	hud points blue 20	hud	20Pt
+P_GAGE.PTY	60	hud points orange 20	hud	20Pt
+P_GAGE.PTY	41	hud points blue 30	hud	30Pt
+P_GAGE.PTY	61	hud points orange 30	hud	30Pt
+P_GAGE.PTY	42	hud points blue 40	hud	40Pt
+P_GAGE.PTY	62	hud points orange 40	hud	40Pt
+P_GAGE.PTY	43	hud points blue 50	hud	50Pt
+P_GAGE.PTY	63	hud points orange 50	hud	50Pt
+P_GAGE.PTY	44	hud points blue 60	hud	60Pt
+P_GAGE.PTY	64	hud points orange 60	hud	60Pt
+P_GAGE.PTY	45	hud points blue 70	hud	70Pt
+P_GAGE.PTY	65	hud points orange 70	hud	70Pt
+P_GAGE.PTY	46	hud points blue 80	hud	80Pt
+P_GAGE.PTY	66	hud points orange 80	hud	80Pt
+P_GAGE.PTY	47	hud points blue 90	hud	90Pt
+P_GAGE.PTY	67	hud points orange 90	hud	90Pt
+P_GAGE.PTY	35	hud bar green	hud	
+P_GAGE.PTY	36	hud bar yellow	hud	
+P_GAGE.PTY	37	hud bar red	hud	
+P_GAGE.PTY	78	hud line blue	hud	
+P_GAGE.PTY	79	hud name blue	hud	BANGAI-O
+P_GAGE.PTY	80	hud name red	hud	BANGAI-O
+P_GAGE.PTY	81	hud dash	glyph	-
+P_GAGE.PTY	82	hud burst	hud	
+P_GAGE.PTY	103	hud 400 max	hud	400MAX!

@@ -31,6 +31,8 @@ struct rdraw {
     uint8_t anchor;           /* set by render_flush: 0 squeezed to the middle, 1 pinned to the left edge, 2 to the right */
     uint8_t extended;         /* set by render_flush: a piece moved out to the wider screen's left edge */
     uint8_t fill;             /* untextured, or a texture of at most 32x32: stretched it stays a plain fill */
+    uint8_t fog;              /* the TSP's fog control: 0 by the table (FOG_TABLE, by the pixel's 1/W), 1 the vertex's (its offset colour's
+                                 alpha), 2 none, 3 by the table, the fog's colour with the coefficient as alpha */
     uint8_t no_squeeze;       /* a wider picture (PORT_WIDESCREEN): drawn as it is even as a screen sprite (a picture of the game's own
                                  render, the pause screen's background, holds the wider view already) */
 };

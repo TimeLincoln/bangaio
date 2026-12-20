@@ -830,6 +830,7 @@ static void mode_of(const struct poly *p, struct rdraw *d)
     d->filter = (uint8_t)(((tsp >> 13) & 3) != 0);
     d->shade = (uint8_t)((tsp >> 6) & 3);
     d->ignore_tex_alpha = (uint8_t)((tsp >> 19) & 1);
+    d->fog = (uint8_t)((tsp >> 22) & 3);
     /* the 2D the game draws (HUD, menus, their text): its control words leave the group bit (23) clear; the 3D models'
        strips set it. Seen on every polygon of three race frames and a pause screen: the 3D, camera-facing models included,
        all with it; the HUD (PowerVR sprites) and the pause text (polygons) without */

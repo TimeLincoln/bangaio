@@ -35,7 +35,7 @@ static GLuint program, vao, vbo, white;
 extern int render_target_w, render_target_h;   /* a render into a texture (below) */
 static int view_x, view_y, view_w, view_h;      /* the picture's place in the window (render_flush) */
 static float scr_w = 640.0f;                    /* the game's width in pixels for this render (640; a render into a texture: its own) */
-static GLint u_screen, u_squeeze, u_anchor, u_tex, u_alpha_test, u_shade, u_textured, u_ignore_tex_alpha, u_alpha_ref;
+static GLint u_screen, u_squeeze, u_anchor, u_tex, u_alpha_test, u_shade, u_fog, u_fog_table, u_fog_density, u_fog_color, u_fog_color_vertex, u_textured, u_ignore_tex_alpha, u_alpha_ref;
 
 static const char *vs_src =
     "#version 330 core\n"
@@ -75,6 +75,18 @@ static const char *fs_src =
     "uniform sampler2D tex;\n"
     "uniform int alpha_test, shade, textured, ignore_tex_alpha;\n"
     "uniform float alpha_ref;\n"
+    "uniform int fog, fog_table[128];\n"
+    "uniform float fog_density;\n"
+    "uniform vec3 fog_color, fog_color_vertex;\n"
+    /* the table's coefficient for a pixel's 1/W times the density, held to 1-255.99: the entry by its power of two (3 bits) and the next
+       4 bits, and between an entry's two values (bits 8-15 its start, 0-7 its end) by the rest */
+    "float fog_by_table(float iw) {\n"
+    "  float z = clamp(iw * fog_density, 1.0, 255.9999);\n"
+    "  float e = floor(log2(z));\n"
+    "  float m = z * 16.0 / exp2(e) - 16.0;\n"
+    "  int v = fog_table[clamp(int(e) * 16 + int(floor(m)), 0, 127)];\n"
+    "  return mix(float((v >> 8) & 255), float(v & 255), fract(m)) / 255.0;\n"
+    "}\n"
     "out vec4 o;\n"
     "void main() {\n"
     "  float pw = 1.0 / v_invw;\n"                  /* this pixel's W: the attributes over W, back to themselves */
@@ -97,6 +109,9 @@ static const char *fs_src =
     "  else if (shade == 2) c = vec4(mix(col.rgb, t.rgb, t.a), col.a);\n"
     "  else c = t * col;\n"
     "  c.rgb += ofs.rgb;\n"
+    "  if (fog == 0) c.rgb = mix(c.rgb, fog_color, fog_by_table(v_invw));\n"
+    "  else if (fog == 1) c.rgb = mix(c.rgb, fog_color_vertex, ofs.a);\n"
+    "  else if (fog == 3) c = vec4(fog_color, fog_by_table(v_invw));\n"
     "  if (alpha_test != 0 && c.a < alpha_ref) discard;\n"
     "  o = c;\n"
     /* nearness as a logarithm of W, 0 at W = 2^20 and 1 at W = 2^-20: even relative steps in W over the whole range */
@@ -136,6 +151,11 @@ void render_setup(void)
     u_tex = glGetUniformLocation(program, "tex");
     u_alpha_test = glGetUniformLocation(program, "alpha_test");
     u_shade = glGetUniformLocation(program, "shade");
+    u_fog = glGetUniformLocation(program, "fog");
+    u_fog_table = glGetUniformLocation(program, "fog_table");
+    u_fog_density = glGetUniformLocation(program, "fog_density");
+    u_fog_color = glGetUniformLocation(program, "fog_color");
+    u_fog_color_vertex = glGetUniformLocation(program, "fog_color_vertex");
     u_textured = glGetUniformLocation(program, "textured");
     u_ignore_tex_alpha = glGetUniformLocation(program, "ignore_tex_alpha");
     u_alpha_ref = glGetUniformLocation(program, "alpha_ref");
@@ -157,6 +177,21 @@ void render_setup(void)
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, &px);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+}
+
+/* the fog as the registers have it at this render: FOG_COL_RAM, FOG_COL_VERT, FOG_DENSITY (bits 8-15 a mantissa, 1.0 at 0x80, 0-7 a
+   signed power of two) and FOG_TABLE */
+static void set_fog(void)
+{
+#define FOGREG(a) (*(volatile uint32_t *)(uintptr_t)port_reg(a))
+    uint32_t c = FOGREG(0xA05F80B0u), v = FOGREG(0xA05F80B4u), n = FOGREG(0xA05F80B8u);
+    GLint table[128];
+    for (int i = 0; i < 128; i++)
+        table[i] = (GLint)(FOGREG(0xA05F8200u + 4u * (uint32_t)i) & 0xFFFF);
+    glUniform1iv(u_fog_table, 128, table);
+    glUniform1f(u_fog_density, ldexpf((float)((n >> 8) & 255) / 128.0f, (int8_t)(n & 255)));
+    glUniform3f(u_fog_color, (float)((c >> 16) & 255) / 255.0f, (float)((c >> 8) & 255) / 255.0f, (float)(c & 255) / 255.0f);
+    glUniform3f(u_fog_color_vertex, (float)((v >> 16) & 255) / 255.0f, (float)((v >> 8) & 255) / 255.0f, (float)(v & 255) / 255.0f);
 }
 
 static uint32_t argb_to_rgba(uint32_t c)
@@ -253,6 +288,7 @@ static void bind_state(const struct rdraw *d)
     } else
         glDisable(GL_SCISSOR_TEST);
     glUniform1i(u_shade, d->shade);
+    glUniform1i(u_fog, d->fog);
     glUniform1i(u_textured, d->textured);
     glUniform1i(u_ignore_tex_alpha, d->ignore_tex_alpha);
     /* PT_ALPHA_REF: the punch-through list's alpha threshold (0-255) */
@@ -502,6 +538,7 @@ void render_flush(int w, int h)
         glUseProgram(program);
         glUniform2f(u_screen, sw, sh);
         glUniform1i(u_tex, 0);
+        set_fog();
         glActiveTexture(GL_TEXTURE0);
         glBindVertexArray(vao);
         glBindBuffer(GL_ARRAY_BUFFER, vbo);

@@ -94,3 +94,33 @@ int sdARM7ResetRel(void)
         nanosleep(&ts, 0);
     return 0;
 }
+
+/* --- the game's own state, as the port uses it ------------------------------------------------------------------------ */
+
+#define TASK_ROOT      0x8C41768Cu   /* its first word: the running screen's task, whose first word is its descriptor */
+#define TASK_OPTIONS   0x8C05753Cu   /* the Game Options screen (FUN_8c0192bc) */
+#define TASK_STAGE     0x8C057690u   /* a level (FUN_8c01ba7c) */
+#define STAGE_FLAGS    0x8C417690u   /* 16 bits: bit 0 while the level is paused (FUN_8c027b88) */
+#define CONTROL_TYPE   0x8C4CA0F3u   /* the level's control type, from the options: 1 aims with A B X Y (FUN_8c0327fc) */
+
+static uint32_t task_of(uint32_t descriptor)
+{
+    uint32_t t = *(volatile uint32_t *)(uintptr_t)TASK_ROOT;
+    if (t < 0x8C010000u || t > 0x8CFFFF00u || (t & 3) || *(volatile uint32_t *)(uintptr_t)t != descriptor)
+        return 0;
+    return t;
+}
+
+int game_aims_with_buttons(void)
+{
+    return task_of(TASK_STAGE) && !(*(volatile uint16_t *)(uintptr_t)STAGE_FLAGS & 1) && *(volatile uint8_t *)(uintptr_t)CONTROL_TYPE == 1;
+}
+
+/* once a frame. The options' second page, the cheats, comes after the first one is left when this byte is set; the game
+   sets it for a save that finished all levels or holds the initials ***. Set here on the screen alone: the save stays as it is */
+void game_frame(void)
+{
+    uint32_t t = task_of(TASK_OPTIONS);
+    if (t)
+        *(volatile uint8_t *)(uintptr_t)(t + 0x3B) = 1;
+}
