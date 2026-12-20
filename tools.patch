@@ -14,6 +14,29 @@ diff a/tools/1-2-baseline/symbolize.py b/tools/1-2-baseline/symbolize.py
      nxt = words.get(a + 12)
      return nxt is not None and layout.mirror(nxt) > end
  
+diff a/tools/5-generated/classify.py b/tools/5-generated/classify.py
+--- a/tools/5-generated/classify.py
++++ b/tools/5-generated/classify.py
+@@ -24,6 +24,7 @@
+ _tp_sys.path.insert(0, _tp_os.path.normpath(_tp_os.path.join(_tp_os.path.dirname(_tp_os.path.abspath(__file__)), '..')))
+ import toolpath  # noqa: E402,F401
+ import os
++import re
+ import struct
+ import sys
+ 
+@@ -650,6 +651,11 @@
+         t = shdis.decode(struct.unpack_from('<H', exe, pc - base)[0], pc)[0]
+         if t.startswith(('stc', 'ldc')) and any(k in t for k in NO_C_FORM) and t not in out:
+             out.append(t)
++    code = [(pc, shdis.decode(struct.unpack_from('<H', exe, pc - base)[0], pc)[0]) for pc in sorted(reachable(exe, base, a, sz))]
++    if any(t.split()[0] == 'rte' for _, t in code):
++        out.append('returns from an interrupt (rte)')
++    if any(re.match(r'mov r15,r(\d+)$', t) and u == 'shll2 ' + t.split(',')[1] for (_, t), (_, u) in zip(code, code[1:])):
++        out.append('indexes an array with its own stack address (a stray write in the original): C cannot name that address')
+     ji = jumps_into(exe, base, a, sz)
+     if ji is not None:
+         out.append('branches into the middle of another function (%08X): a piece of that function, not one of its own' % ji)
 diff a/tools/5-generated/gen_equiv/__main__.py b/tools/5-generated/gen_equiv/__main__.py
 --- a/tools/5-generated/gen_equiv/__main__.py
 +++ b/tools/5-generated/gen_equiv/__main__.py
@@ -34,6 +57,17 @@ diff a/tools/5-generated/gen_equiv/__main__.py b/tools/5-generated/gen_equiv/__m
      vi,pt=ROUND
      t0=time.time()
      signal.alarm(int(max(BUILD_LIMIT,gen_core.SPANS[n][1]//2)*TIMEF))      # a larger function gets more time: size/2 seconds (a 384-byte one needed 156 s on a busy machine and kept its old C at size/8), at least 60, times GEN_TIME_FACTOR
+diff a/tools/5-generated/gen_equiv/gen_core.py b/tools/5-generated/gen_equiv/gen_core.py
+--- a/tools/5-generated/gen_equiv/gen_core.py
++++ b/tools/5-generated/gen_equiv/gen_core.py
+@@ -560,6 +560,7 @@
+     leftover 1.0 in fr5 against 5). None when not known (unreadable code, a cycle of calls, a tail call)."""
+     if fname in _ENTRY: return _ENTRY[fname]
+     if fname in _open: return None
++    if fname in ('setjmp','game_setjmp'): return {'r4'}      # it saves every register; the buffer is its only argument (Bangai-O, the fiber library)
+     res=None
+     try:
+         out=_listing('--func',fname)[2:]
 diff a/tools/A-port/forwarded.py b/tools/A-port/forwarded.py
 --- a/tools/A-port/forwarded.py
 +++ b/tools/A-port/forwarded.py
@@ -232,6 +266,27 @@ diff a/tools/sim/equiv.py b/tools/sim/equiv.py
  
  sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
  import sh4sim
+@@ -644,9 +645,9 @@
+     k = min(len(orig['calls']), len(mine['calls']))
+     kd = min(len(orig.get('devices', [])), len(mine.get('devices', [])))
+     kc = min(len(orig.get('cache', [])), len(mine.get('cache', [])))
+-    return (dict(orig, calls=orig['calls'][:k], devices=orig.get('devices', [])[:kd], cache=orig.get('cache', [])[:kc], writes={}, error=None,
++    return (dict(orig, cut=orig['error'], calls=orig['calls'][:k], devices=orig.get('devices', [])[:kd], cache=orig.get('cache', [])[:kc], writes={}, error=None, kept_changed=[],
+                  out_set={'r0': False, 'fr0': False}),
+-            dict(mine, calls=mine['calls'][:k], devices=mine.get('devices', [])[:kd], cache=mine.get('cache', [])[:kc], writes={}, error=None))
++            dict(mine, calls=mine['calls'][:k], devices=mine.get('devices', [])[:kd], cache=mine.get('cache', [])[:kc], writes={}, error=None, kept_changed=[]))
+ 
+ 
+ READS_NAME = {}     # {address: name} of the game's functions, set by main for orig_reads
+@@ -889,7 +890,7 @@
+             regs['r%d' % reg] = '%08X' % (0x5A5A5A00 | reg << 4)
+             runs[reg] = rerun(dict(case, regs=regs))
+         other, first = runs[reg], orig.get('calls') or []
+-        if other['error'] != orig['error'] or len(other.get('calls') or []) <= i or len(first) <= i:
++        if other['error'] != orig.get('cut', orig['error']) or len(other.get('calls') or []) <= i or len(first) <= i:
+             return False
+         return other['calls'][i]['r4-r7'][reg - 4] == first[i]['r4-r7'][reg - 4]
+     return own
 @@ -938,6 +939,39 @@
      return [r for r in outs if s.get(r, True)]
  
@@ -295,6 +350,15 @@ diff a/tools/sim/equiv.py b/tools/sim/equiv.py
              case = dict(case, exe='1ST_READ.BIN', base='%08X' % base, entry='%08X' % start, end='%08X' % (start + size))
              if fuzz:
                  words = fuzz_words(fuzz, fn, n)
+@@ -1348,7 +1390,7 @@
+                 good, diff = True, ''
+             if orig['error'] and not endless and not faults and not trapped:      # a case marked endless: a function that never returns by design (an error trap), both sides run to the step limit
+                 good, diff = False, 'the original stopped: ' + orig['error']
+-            if not good and not fuzz and not orig['error'] and saved_dependent(case, orig, rerun_orig, rets.get(fn, ['r0', 'fr0']), back, arity, indirect_arity(cfile, fn), indirect_targets(cfile, fn, table)):
++            if not good and not endless and not fuzz and not orig['error'] and saved_dependent(case, orig, rerun_orig, rets.get(fn, ['r0', 'fr0']), back, arity, indirect_arity(cfile, fn), indirect_targets(cfile, fn, table)):
+                 # the original's result changes with r8-r14 / fr12-fr15 it never set (the caller's values): compared without what they reach
+                 regmask = saved_mask(case, orig, rerun_orig, rets.get(fn, ['r0', 'fr0']))
+                 if regmask is None:
 @@ -1368,6 +1410,9 @@
                  break
              if not fuzz and not orig['error']:

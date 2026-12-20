@@ -1,0 +1,34 @@
+{
+ "dev": [
+  {
+   "about": "format and values on the stack",
+   "regs": {
+    "r4": "0C300000"
+   },
+   "poke": {
+    "0DFFFF00": "0000318C0100000002000000"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "another",
+   "regs": {
+    "r4": "0C310000"
+   },
+   "poke": {
+    "0DFFFF00": "0000308C0700000008000000"
+   },
+   "calls": [
+    {
+     "r0": "0"
+    }
+   ]
+  }
+ ]
+}

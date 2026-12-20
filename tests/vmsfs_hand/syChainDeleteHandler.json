@@ -1,0 +1,2520 @@
+{
+ "dev": [
+  {
+   "about": "handler 56 after node 255, next 0",
+   "regs": {
+    "r4": "38"
+   },
+   "poke": {
+    "0C4E4BB8": "05000000000000000600000001000080",
+    "0C4E5828": "01000000B84B4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 232 first at 144, next 0",
+   "regs": {
+    "r4": "E8"
+   },
+   "poke": {
+    "0C4E56B8": "05000000000000000600000001000080",
+    "0C4E5A78": "B8564E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 16 first at 144, next 0",
+   "regs": {
+    "r4": "10"
+   },
+   "poke": {
+    "0C4E4938": "05000000000000000600000001000080",
+    "0C4E5A78": "38494E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 225 first at 144, next 8C4E48C8",
+   "regs": {
+    "r4": "E1"
+   },
+   "poke": {
+    "0C4E5648": "05000000C8484E8C0600000001000080",
+    "0C4E5A78": "48564E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 38 after node 255, next 0",
+   "regs": {
+    "r4": "26"
+   },
+   "poke": {
+    "0C4E4A98": "05000000000000000600000001000080",
+    "0C4E5828": "01000000984A4E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 39 first at 146, next 0",
+   "regs": {
+    "r4": "27"
+   },
+   "poke": {
+    "0C4E4AA8": "05000000000000000600000001000080",
+    "0C4E5A80": "A84A4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 12 first at 146, next 8C4E48C8",
+   "regs": {
+    "r4": "C"
+   },
+   "poke": {
+    "0C4E48F8": "05000000C8484E8C0600000001000080",
+    "0C4E5A80": "F8484E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 74 first at 146, next 0",
+   "regs": {
+    "r4": "4A"
+   },
+   "poke": {
+    "0C4E4CD8": "05000000000000000600000001000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 15 after node 255, next 8C4E48C8",
+   "regs": {
+    "r4": "F"
+   },
+   "poke": {
+    "0C4E4928": "05000000C8484E8C0600000001000080",
+    "0C4E5828": "0100000028494E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 52 first at 162, next 0",
+   "regs": {
+    "r4": "34"
+   },
+   "poke": {
+    "0C4E4B78": "05000000000000000600000001000080",
+    "0C4E5AC0": "784B4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 171 first at 162, next 0",
+   "regs": {
+    "r4": "AB"
+   },
+   "poke": {
+    "0C4E52E8": "05000000000000000600000001000080",
+    "0C4E5AC0": "E8524E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 31 first at 162, next 0",
+   "regs": {
+    "r4": "1F"
+   },
+   "poke": {
+    "0C4E4A28": "05000000000000000600000001000080",
+    "0C4E5AC0": "284A4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 52 after node 192, next 0",
+   "regs": {
+    "r4": "34"
+   },
+   "poke": {
+    "0C4E4B78": "05000000000000000600000001000080",
+    "0C4E5438": "01000000784B4E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 30 first at 170, next 0",
+   "regs": {
+    "r4": "1E"
+   },
+   "poke": {
+    "0C4E4A18": "05000000000000000600000001000080",
+    "0C4E5AE0": "184A4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 244 first at 170, next 8C4E48C8",
+   "regs": {
+    "r4": "F4"
+   },
+   "poke": {
+    "0C4E5778": "05000000C8484E8C0600000001000080",
+    "0C4E5AE0": "78574E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 57 first at 170, next 0",
+   "regs": {
+    "r4": "39"
+   },
+   "poke": {
+    "0C4E4BC8": "05000000000000000600000001000080",
+    "0C4E5AE0": "C84B4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 183 after node 255, next 0",
+   "regs": {
+    "r4": "B7"
+   },
+   "poke": {
+    "0C4E53A8": "05000000000000000600000001000080",
+    "0C4E5828": "01000000A8534E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 224 first at 176, next 0",
+   "regs": {
+    "r4": "E0"
+   },
+   "poke": {
+    "0C4E5638": "05000000000000000600000001000080",
+    "0C4E5AF8": "38564E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 185 first at 176, next 0",
+   "regs": {
+    "r4": "B9"
+   },
+   "poke": {
+    "0C4E53C8": "05000000000000000600000001000080",
+    "0C4E5AF8": "C8534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 186 first at 176, next 0",
+   "regs": {
+    "r4": "BA"
+   },
+   "poke": {
+    "0C4E53D8": "05000000000000000600000001000080",
+    "0C4E5AF8": "D8534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 196 after node 255, next 0",
+   "regs": {
+    "r4": "C4"
+   },
+   "poke": {
+    "0C4E5478": "05000000000000000600000001000080",
+    "0C4E5828": "0100000078544E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 92 first at 182, next 0",
+   "regs": {
+    "r4": "5C"
+   },
+   "poke": {
+    "0C4E4DF8": "05000000000000000600000001000080",
+    "0C4E5B10": "F84D4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 196 first at 182, next 8C4E48C8",
+   "regs": {
+    "r4": "C4"
+   },
+   "poke": {
+    "0C4E5478": "05000000C8484E8C0600000001000080",
+    "0C4E5B10": "78544E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 223 first at 182, next 8C4E48C8",
+   "regs": {
+    "r4": "DF"
+   },
+   "poke": {
+    "0C4E5628": "05000000C8484E8C0600000001000080",
+    "0C4E5B10": "28564E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 98 after node 1, next 8C4E48C8",
+   "regs": {
+    "r4": "62"
+   },
+   "poke": {
+    "0C4E4E58": "05000000C8484E8C0600000001000080",
+    "0C4E4848": "01000000584E4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 110 first at 190, next 0",
+   "regs": {
+    "r4": "6E"
+   },
+   "poke": {
+    "0C4E4F18": "05000000000000000600000001000080",
+    "0C4E5B30": "184F4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 213 first at 190, next 0",
+   "regs": {
+    "r4": "D5"
+   },
+   "poke": {
+    "0C4E5588": "05000000000000000600000001000080",
+    "0C4E5B30": "88554E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 225 first at 190, next 0",
+   "regs": {
+    "r4": "E1"
+   },
+   "poke": {
+    "0C4E5648": "05000000000000000600000001000080",
+    "0C4E5B30": "48564E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 234 after node 155, next 0",
+   "regs": {
+    "r4": "EA"
+   },
+   "poke": {
+    "0C4E56D8": "05000000000000000600000001000080",
+    "0C4E51E8": "01000000D8564E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 30 first at 40, next 0",
+   "regs": {
+    "r4": "1E"
+   },
+   "poke": {
+    "0C4E4A18": "05000000000000000600000001000080",
+    "0C4E58D8": "184A4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 19 first at 40, next 0",
+   "regs": {
+    "r4": "13"
+   },
+   "poke": {
+    "0C4E4968": "05000000000000000600000001000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 227 first at 40, next 0",
+   "regs": {
+    "r4": "E3"
+   },
+   "poke": {
+    "0C4E5668": "05000000000000000600000001000080",
+    "0C4E58D8": "68564E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 137 after node 255, next 0",
+   "regs": {
+    "r4": "89"
+   },
+   "poke": {
+    "0C4E50C8": "05000000000000000600000001000080",
+    "0C4E5828": "01000000C8504E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 194 first at 64, next 0",
+   "regs": {
+    "r4": "C2"
+   },
+   "poke": {
+    "0C4E5458": "05000000000000000600000001000080",
+    "0C4E5938": "58544E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 105 first at 64, next 0",
+   "regs": {
+    "r4": "69"
+   },
+   "poke": {
+    "0C4E4EC8": "05000000000000000600000001000080",
+    "0C4E5938": "C84E4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 94 first at 64, next 0",
+   "regs": {
+    "r4": "5E"
+   },
+   "poke": {
+    "0C4E4E18": "05000000000000000600000001000080",
+    "0C4E5938": "184E4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 81 after node 255, next 0",
+   "regs": {
+    "r4": "51"
+   },
+   "poke": {
+    "0C4E4D48": "05000000000000000600000001000080",
+    "0C4E5828": "01000000484D4E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 131 first at 160, next 0",
+   "regs": {
+    "r4": "83"
+   },
+   "poke": {
+    "0C4E5068": "05000000000000000600000001000080",
+    "0C4E5AB8": "68504E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 95 first at 160, next 0",
+   "regs": {
+    "r4": "5F"
+   },
+   "poke": {
+    "0C4E4E28": "05000000000000000600000001000080",
+    "0C4E5AB8": "284E4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 78 first at 160, next 0",
+   "regs": {
+    "r4": "4E"
+   },
+   "poke": {
+    "0C4E4D18": "05000000000000000600000001000080",
+    "0C4E5AB8": "184D4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 78 after node 33, next 8C4E48C8",
+   "regs": {
+    "r4": "4E"
+   },
+   "poke": {
+    "0C4E4D18": "05000000C8484E8C0600000001000080",
+    "0C4E4A48": "01000000184D4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 183 first at 174, next 0",
+   "regs": {
+    "r4": "B7"
+   },
+   "poke": {
+    "0C4E53A8": "05000000000000000600000001000080",
+    "0C4E5AF0": "A8534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 39 first at 174, next 0",
+   "regs": {
+    "r4": "27"
+   },
+   "poke": {
+    "0C4E4AA8": "05000000000000000600000001000080",
+    "0C4E5AF0": "A84A4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 118 first at 174, next 8C4E48C8",
+   "regs": {
+    "r4": "76"
+   },
+   "poke": {
+    "0C4E4F98": "05000000C8484E8C0600000001000080",
+    "0C4E5AF0": "984F4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 161 after node 1, next 0",
+   "regs": {
+    "r4": "A1"
+   },
+   "poke": {
+    "0C4E5248": "05000000000000000600000001000080",
+    "0C4E4848": "0100000048524E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 21 first at 144, next 0",
+   "regs": {
+    "r4": "15"
+   },
+   "poke": {
+    "0C4E4988": "05000000000000000600000001000080",
+    "0C4E5A78": "88494E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 65 first at 144, next 0",
+   "regs": {
+    "r4": "41"
+   },
+   "poke": {
+    "0C4E4C48": "05000000000000000600000001000080",
+    "0C4E5A78": "484C4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 92 first at 144, next 8C4E48C8",
+   "regs": {
+    "r4": "5C"
+   },
+   "poke": {
+    "0C4E4DF8": "05000000C8484E8C0600000001000080",
+    "0C4E5A78": "F84D4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 81 after node 255, next 0",
+   "regs": {
+    "r4": "51"
+   },
+   "poke": {
+    "0C4E4D48": "05000000000000000600000001000080",
+    "0C4E5828": "01000000484D4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 80 first at 146, next 0",
+   "regs": {
+    "r4": "50"
+   },
+   "poke": {
+    "0C4E4D38": "05000000000000000600000001000080",
+    "0C4E5A80": "384D4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 110 first at 146, next 0",
+   "regs": {
+    "r4": "6E"
+   },
+   "poke": {
+    "0C4E4F18": "05000000000000000600000001000080",
+    "0C4E5A80": "184F4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 141 first at 146, next 0",
+   "regs": {
+    "r4": "8D"
+   },
+   "poke": {
+    "0C4E5108": "05000000000000000600000001000080",
+    "0C4E5A80": "08514E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 227 after node 1, next 0",
+   "regs": {
+    "r4": "E3"
+   },
+   "poke": {
+    "0C4E5668": "05000000000000000600000001000080",
+    "0C4E4848": "0100000068564E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 217 first at 162, next 0",
+   "regs": {
+    "r4": "D9"
+   },
+   "poke": {
+    "0C4E55C8": "05000000000000000600000001000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 176 first at 162, next 0",
+   "regs": {
+    "r4": "B0"
+   },
+   "poke": {
+    "0C4E5338": "05000000000000000600000001000080",
+    "0C4E5AC0": "38534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 18 first at 162, next 8C4E48C8",
+   "regs": {
+    "r4": "12"
+   },
+   "poke": {
+    "0C4E4958": "05000000C8484E8C0600000001000080",
+    "0C4E5AC0": "58494E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 48 after node 1, next 0",
+   "regs": {
+    "r4": "30"
+   },
+   "poke": {
+    "0C4E4B38": "05000000000000000600000001000080",
+    "0C4E4848": "01000000384B4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 253 first at 170, next 0",
+   "regs": {
+    "r4": "FD"
+   },
+   "poke": {
+    "0C4E5808": "05000000000000000600000001000080",
+    "0C4E5AE0": "08584E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 186 first at 170, next 0",
+   "regs": {
+    "r4": "BA"
+   },
+   "poke": {
+    "0C4E53D8": "05000000000000000600000001000080",
+    "0C4E5AE0": "D8534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 167 first at 170, next 0",
+   "regs": {
+    "r4": "A7"
+   },
+   "poke": {
+    "0C4E52A8": "05000000000000000600000001000080",
+    "0C4E5AE0": "A8524E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "handler 40 after node 242, next 8C4E48C8",
+   "regs": {
+    "r4": "28"
+   },
+   "poke": {
+    "0C4E4AB8": "05000000C8484E8C0600000001000080",
+    "0C4E5758": "01000000B84A4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 3 first at 144, next 0",
+   "regs": {
+    "r4": "3"
+   },
+   "poke": {
+    "0C4E4868": "05000000000000000600000001000080",
+    "0C4E5A78": "68484E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 134 first at 144, next 8C4E48C8",
+   "regs": {
+    "r4": "86"
+   },
+   "poke": {
+    "0C4E5098": "05000000C8484E8C0600000001000080",
+    "0C4E5A78": "98504E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 197 first at 144, next 0",
+   "regs": {
+    "r4": "C5"
+   },
+   "poke": {
+    "0C4E5488": "05000000000000000600000001000080",
+    "0C4E5A78": "88544E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 235 after node 98, next 0",
+   "regs": {
+    "r4": "EB"
+   },
+   "poke": {
+    "0C4E56E8": "05000000000000000600000001000080",
+    "0C4E4E58": "01000000E8564E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 43 first at 146, next 0",
+   "regs": {
+    "r4": "2B"
+   },
+   "poke": {
+    "0C4E4AE8": "05000000000000000600000001000080",
+    "0C4E5A80": "E84A4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 64 first at 146, next 8C4E48C8",
+   "regs": {
+    "r4": "40"
+   },
+   "poke": {
+    "0C4E4C38": "05000000C8484E8C0600000001000080",
+    "0C4E5A80": "384C4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 31 first at 146, next 0",
+   "regs": {
+    "r4": "1F"
+   },
+   "poke": {
+    "0C4E4A28": "05000000000000000600000001000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 55 after node 1, next 0",
+   "regs": {
+    "r4": "37"
+   },
+   "poke": {
+    "0C4E4BA8": "05000000000000000600000001000080",
+    "0C4E4848": "01000000A84B4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 79 first at 162, next 0",
+   "regs": {
+    "r4": "4F"
+   },
+   "poke": {
+    "0C4E4D28": "05000000000000000600000001000080",
+    "0C4E5AC0": "284D4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 25 first at 162, next 0",
+   "regs": {
+    "r4": "19"
+   },
+   "poke": {
+    "0C4E49C8": "05000000000000000600000001000080",
+    "0C4E5AC0": "C8494E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 112 first at 162, next 0",
+   "regs": {
+    "r4": "70"
+   },
+   "poke": {
+    "0C4E4F38": "05000000000000000600000001000080",
+    "0C4E5AC0": "384F4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 248 after node 1, next 8C4E48C8",
+   "regs": {
+    "r4": "F8"
+   },
+   "poke": {
+    "0C4E57B8": "05000000C8484E8C0600000001000080",
+    "0C4E4848": "01000000B8574E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 181 first at 170, next 0",
+   "regs": {
+    "r4": "B5"
+   },
+   "poke": {
+    "0C4E5388": "05000000000000000600000001000080",
+    "0C4E5AE0": "88534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 50 first at 170, next 0",
+   "regs": {
+    "r4": "32"
+   },
+   "poke": {
+    "0C4E4B58": "05000000000000000600000001000080",
+    "0C4E5AE0": "584B4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 146 first at 170, next 8C4E48C8",
+   "regs": {
+    "r4": "92"
+   },
+   "poke": {
+    "0C4E5158": "05000000C8484E8C0600000001000080",
+    "0C4E5AE0": "58514E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 63 after node 162, next 0",
+   "regs": {
+    "r4": "3F"
+   },
+   "poke": {
+    "0C4E4C28": "05000000000000000600000001000080",
+    "0C4E5258": "01000000284C4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 56 first at 176, next 0",
+   "regs": {
+    "r4": "38"
+   },
+   "poke": {
+    "0C4E4BB8": "05000000000000000600000001000080",
+    "0C4E5AF8": "B84B4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 36 first at 176, next 8C4E48C8",
+   "regs": {
+    "r4": "24"
+   },
+   "poke": {
+    "0C4E4A78": "05000000C8484E8C0600000001000080",
+    "0C4E5AF8": "784A4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 21 first at 176, next 0",
+   "regs": {
+    "r4": "15"
+   },
+   "poke": {
+    "0C4E4988": "05000000000000000600000001000080",
+    "0C4E5AF8": "88494E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 228 after node 1, next 8C4E48C8",
+   "regs": {
+    "r4": "E4"
+   },
+   "poke": {
+    "0C4E5678": "05000000C8484E8C0600000001000080",
+    "0C4E4848": "0100000078564E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 92 first at 182, next 0",
+   "regs": {
+    "r4": "5C"
+   },
+   "poke": {
+    "0C4E4DF8": "05000000000000000600000001000080",
+    "0C4E5B10": "F84D4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 122 first at 182, next 0",
+   "regs": {
+    "r4": "7A"
+   },
+   "poke": {
+    "0C4E4FD8": "05000000000000000600000001000080",
+    "0C4E5B10": "D84F4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 208 first at 182, next 0",
+   "regs": {
+    "r4": "D0"
+   },
+   "poke": {
+    "0C4E5538": "05000000000000000600000001000080",
+    "0C4E5B10": "38554E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 234 after node 115, next 0",
+   "regs": {
+    "r4": "EA"
+   },
+   "poke": {
+    "0C4E56D8": "05000000000000000600000001000080",
+    "0C4E4F68": "01000000D8564E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 130 first at 190, next 0",
+   "regs": {
+    "r4": "82"
+   },
+   "poke": {
+    "0C4E5058": "05000000000000000600000001000080",
+    "0C4E5B30": "58504E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 140 first at 190, next 8C4E48C8",
+   "regs": {
+    "r4": "8C"
+   },
+   "poke": {
+    "0C4E50F8": "05000000C8484E8C0600000001000080",
+    "0C4E5B30": "F8504E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 214 first at 190, next 0",
+   "regs": {
+    "r4": "D6"
+   },
+   "poke": {
+    "0C4E5598": "05000000000000000600000001000080",
+    "0C4E5B30": "98554E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 7 after node 1, next 8C4E48C8",
+   "regs": {
+    "r4": "7"
+   },
+   "poke": {
+    "0C4E48A8": "05000000C8484E8C0600000001000080",
+    "0C4E4848": "01000000A8484E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 85 first at 40, next 0",
+   "regs": {
+    "r4": "55"
+   },
+   "poke": {
+    "0C4E4D88": "05000000000000000600000001000080",
+    "0C4E58D8": "884D4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 63 first at 40, next 0",
+   "regs": {
+    "r4": "3F"
+   },
+   "poke": {
+    "0C4E4C28": "05000000000000000600000001000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 213 first at 40, next 0",
+   "regs": {
+    "r4": "D5"
+   },
+   "poke": {
+    "0C4E5588": "05000000000000000600000001000080",
+    "0C4E58D8": "88554E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 63 after node 255, next 0",
+   "regs": {
+    "r4": "3F"
+   },
+   "poke": {
+    "0C4E4C28": "05000000000000000600000001000080",
+    "0C4E5828": "01000000284C4E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 74 first at 64, next 0",
+   "regs": {
+    "r4": "4A"
+   },
+   "poke": {
+    "0C4E4CD8": "05000000000000000600000001000080",
+    "0C4E5938": "D84C4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 176 first at 64, next 0",
+   "regs": {
+    "r4": "B0"
+   },
+   "poke": {
+    "0C4E5338": "05000000000000000600000001000080",
+    "0C4E5938": "38534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 170 first at 64, next 0",
+   "regs": {
+    "r4": "AA"
+   },
+   "poke": {
+    "0C4E52D8": "05000000000000000600000001000080",
+    "0C4E5938": "D8524E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 112 after node 169, next 8C4E48C8",
+   "regs": {
+    "r4": "70"
+   },
+   "poke": {
+    "0C4E4F38": "05000000C8484E8C0600000001000080",
+    "0C4E52C8": "01000000384F4E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 118 first at 160, next 0",
+   "regs": {
+    "r4": "76"
+   },
+   "poke": {
+    "0C4E4F98": "05000000000000000600000001000080",
+    "0C4E5AB8": "984F4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 246 first at 160, next 0",
+   "regs": {
+    "r4": "F6"
+   },
+   "poke": {
+    "0C4E5798": "05000000000000000600000001000080",
+    "0C4E5AB8": "98574E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 85 first at 160, next 8C4E48C8",
+   "regs": {
+    "r4": "55"
+   },
+   "poke": {
+    "0C4E4D88": "05000000C8484E8C0600000001000080",
+    "0C4E5AB8": "884D4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 247 after node 1, next 8C4E48C8",
+   "regs": {
+    "r4": "F7"
+   },
+   "poke": {
+    "0C4E57A8": "05000000C8484E8C0600000001000080",
+    "0C4E4848": "01000000A8574E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 241 first at 174, next 0",
+   "regs": {
+    "r4": "F1"
+   },
+   "poke": {
+    "0C4E5748": "05000000000000000600000001000080",
+    "0C4E5AF0": "48574E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 179 first at 174, next 8C4E48C8",
+   "regs": {
+    "r4": "B3"
+   },
+   "poke": {
+    "0C4E5368": "05000000C8484E8C0600000001000080",
+    "0C4E5AF0": "68534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 104 first at 174, next 8C4E48C8",
+   "regs": {
+    "r4": "68"
+   },
+   "poke": {
+    "0C4E4EB8": "05000000C8484E8C0600000001000080",
+    "0C4E5AF0": "B84E4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 96 after node 255, next 0",
+   "regs": {
+    "r4": "60"
+   },
+   "poke": {
+    "0C4E4E38": "05000000000000000600000001000080",
+    "0C4E5828": "01000000384E4E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 250 first at 144, next 0",
+   "regs": {
+    "r4": "FA"
+   },
+   "poke": {
+    "0C4E57D8": "05000000000000000600000001000080",
+    "0C4E5A78": "D8574E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 240 first at 144, next 0",
+   "regs": {
+    "r4": "F0"
+   },
+   "poke": {
+    "0C4E5738": "05000000000000000600000001000080",
+    "0C4E5A78": "38574E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 251 first at 144, next 8C4E48C8",
+   "regs": {
+    "r4": "FB"
+   },
+   "poke": {
+    "0C4E57E8": "05000000C8484E8C0600000001000080",
+    "0C4E5A78": "E8574E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 24 after node 255, next 0",
+   "regs": {
+    "r4": "18"
+   },
+   "poke": {
+    "0C4E49B8": "05000000000000000600000001000080",
+    "0C4E5828": "01000000B8494E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 122 first at 146, next 0",
+   "regs": {
+    "r4": "7A"
+   },
+   "poke": {
+    "0C4E4FD8": "05000000000000000600000001000080",
+    "0C4E5A80": "D84F4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 12 first at 146, next 8C4E48C8",
+   "regs": {
+    "r4": "C"
+   },
+   "poke": {
+    "0C4E48F8": "05000000C8484E8C0600000001000080",
+    "0C4E5A80": "F8484E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 170 first at 146, next 0",
+   "regs": {
+    "r4": "AA"
+   },
+   "poke": {
+    "0C4E52D8": "05000000000000000600000001000080",
+    "0C4E5A80": "D8524E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 251 after node 255, next 0",
+   "regs": {
+    "r4": "FB"
+   },
+   "poke": {
+    "0C4E57E8": "05000000000000000600000001000080",
+    "0C4E5828": "01000000E8574E8C0200000000000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 101 first at 162, next 0",
+   "regs": {
+    "r4": "65"
+   },
+   "poke": {
+    "0C4E4E88": "05000000000000000600000001000080"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 214 first at 162, next 8C4E48C8",
+   "regs": {
+    "r4": "D6"
+   },
+   "poke": {
+    "0C4E5598": "05000000C8484E8C0600000001000080",
+    "0C4E5AC0": "98554E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 157 first at 162, next 0",
+   "regs": {
+    "r4": "9D"
+   },
+   "poke": {
+    "0C4E5208": "05000000000000000600000001000080",
+    "0C4E5AC0": "08524E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 153 after node 152, next 0",
+   "regs": {
+    "r4": "99"
+   },
+   "poke": {
+    "0C4E51C8": "05000000000000000600000001000080",
+    "0C4E51B8": "01000000C8514E8C0200000000000000"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 193 first at 170, next 0",
+   "regs": {
+    "r4": "C1"
+   },
+   "poke": {
+    "0C4E5448": "05000000000000000600000001000080",
+    "0C4E5AE0": "48544E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 182 first at 170, next 8C4E48C8",
+   "regs": {
+    "r4": "B6"
+   },
+   "poke": {
+    "0C4E5398": "05000000C8484E8C0600000001000080",
+    "0C4E5AE0": "98534E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  },
+  {
+   "about": "handler 118 first at 170, next 8C4E48C8",
+   "regs": {
+    "r4": "76"
+   },
+   "poke": {
+    "0C4E4F98": "05000000C8484E8C0600000001000080",
+    "0C4E5AE0": "984F4E8C"
+   },
+   "device_reads": {
+    "A05F6920": [
+     "FFFFFFFF"
+    ],
+    "A05F6924": [
+     "FFFFFFFF"
+    ]
+   },
+   "calls": [
+    {}
+   ]
+  }
+ ]
+}

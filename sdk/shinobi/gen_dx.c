@@ -19,7 +19,7 @@ int get_fat(int, int, int, int);
 int game_memset(int, int, int);
 int search_fat_dir(int, int);
 int set_fat(int, int, int);
-int thunk_FUN_8c07428c(int, int, int);
+int vms_same_bytes(int, int, int);
 int vmsfs_write_retry(int, int, int);
 int write_fat(int);
 int write_sys(int);
@@ -302,7 +302,7 @@ int fmMngInit(int a4, int a5, int a6)
         if (t19 == -1) {
         } else {
             t20 = *(int *)0x8C091460;
-            t21 = thunk_FUN_8c07428c((t20 + 0x34), 0x8C090740, 0xC);
+            t21 = vms_same_bytes((t20 + 0x34), 0x8C090740, 0xC);
             t51 = 0xFFFFFFF8;
             if ((t21 != 0) && (t22 = *(int *)0x8C091460, t23 = *(signed char *)(((t20 + 0x34) + 0x10)), t24 = *(short *)((t22 + 0x0)), t24 == t23)) {
                 *(unsigned short *)((t22 + 0x2)) = (*(signed char *)(((t20 + 0x34) + 0x11)));

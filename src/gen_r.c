@@ -432,46 +432,6 @@ int FUN_8c0286fc(int a4)
     return t17;
 }
 
-int FUN_8c039406(int a4)
-{
-    register int t4;
-    register int t5;
-    int t2;
-    int t3;
-    register int t1;
-    register int t0;
-
-    t4 = (((struct o7C_int *)(a4))->v);
-    t5 = 0x0;
-    for (;;) {
-        if ((int)t5 >= (int)((((struct o7A_short *)(a4))->v))) {
-            break;
-        }
-        FUN_8c021272(((t5 << 2) + t4));
-        t5 = (t5 + 0x1);
-    }
-    FUN_8c03933a(a4);
-    (((struct o78_ushort *)(a4))->v) = (((((struct o78_short *)(a4))->v)) & 0xFFFFFFF0);
-    t4 = FUN_8c02038e((((((struct o44_int *)(a4))->v)) + 0xFFFC0000), ((*(int *)(((a4 + 0x44) + 0x4))) + 0x80000));
-    if ((t4 != 0) && ((t0 = *(short *)((t4 + 0x2)), t1 = *(short *)((a4 + 0x1E)), t0 != t1) && (t2 = *(signed char *)((t4 + 0x0)), t2 != 0))) {
-        (((struct o78_ushort *)(a4))->v) = (((((struct o78_short *)(a4))->v)) | 0x2);
-        return 0x78;
-    } else {
-        t1 = FUN_8c02038e((((((struct o44_int *)(a4))->v)) + 0x40000), ((*(int *)(((a4 + 0x44) + 0x4))) + 0x80000));
-        t2 = t1;
-        if (t1 != 0) {
-            t4 = *(short *)((a4 + 0x1E));
-            t5 = t4;
-            if (((*(short *)((t1 + 0x2))) != t4) && (t3 = *(signed char *)((t1 + 0x0)), t3 != 0)) {
-                (((struct o78_ushort *)(a4))->v) = (((((struct o78_short *)(a4))->v)) | 0x2);
-                t5 = 0x78;
-            }
-            t2 = t5;
-        }
-        return t2;
-    }
-    return t0;
-}
 
 int ntInfInit(int a4, int a5, int a6)
 {

@@ -77,12 +77,12 @@ def _choose(job):
             if best is None or len(json.dumps(e)) < len(json.dumps(best[2])):
                 best = [kind, passing, e]
         break
-    return name, best
+    return name, best or [None, False, edits('', ours)]         # the generator has no form for it: written by hand, whole
 
 
 def _write(job):
     name, (kind, passing, changes) = job
-    return name, edited(ask(name, kind, passing), changes)
+    return name, edited(ask(name, kind, passing) if kind else '', changes)
 
 
 def _start():
@@ -131,9 +131,6 @@ def main():
             generator.modules = generator()
             chosen = pooled(_choose, list(ours.items()), generator.modules[0].SPANS)
             os.chdir(os.path.dirname(HERE))
-        lost = [n for n, c in chosen.items() if c is None]
-        if lost:
-            sys.exit('c_recipe: the generator writes nothing for: ' + ' '.join(lost))
         json.dump(dict(recipe, functions=chosen), open(RECIPE, 'w'), indent=0, sort_keys=True)
         lines = [l for c in chosen.values() for e in c[2] for l in e[2]]
         print('%d files, %d functions, %d with edits, %d lines put in, %d bytes' % (

@@ -51,7 +51,7 @@ int mpdrv_make_deviceinfo(int, int, int);
 int sdUtilCalculationFade(int, int, int, int);
 int search_dir(int, int, int);
 int set_fat(int, int, int);
-int setjmp(int);
+int game_setjmp(int);
 int syG2DmaIsBusy(int, int);
 int vmsfs_c_init(int);
 int vmsfs_fclose(int, int);
@@ -195,7 +195,7 @@ int buFbrCreateServer(int a4)
         (((struct o204_uint *)(t2))->v) = 0x0;
         game_memset((0x210 + t2), 0x0, 0xB68);
         game_memset((0x104 + t2), 0x0, 0x100);
-        setjmp((0x104 + t2));
+        game_setjmp((0x104 + t2));
         *(unsigned int *)((t2 + 0x0)) = 0x1;
         *(unsigned int *)0x8C529258 = ((*(int *)0x8C529258) + 0x1);
         t1 = t2;

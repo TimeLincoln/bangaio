@@ -10309,6 +10309,35 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 59
 - the cases run 80 of 80 instructions
 
+### FUN_8c01c58c (`8C01C58C`, 6890 bytes, `src/map_objects.c`)
+- equivalent on 14 development and 10 holdout cases, in `tests/map_objects/FUN_8c01c58c.json`
+- every kind, in groups: 1
+- every kind, in groups: 2
+- every kind, in groups: 3
+- every kind, in groups: 4
+- every kind, in groups: 5
+- every kind, in groups: 6
+- every kind, in groups: 7
+- every kind, in groups: 8
+- every kind, in groups: 9
+- every kind, in groups: 10
+- every kind, in groups: 11
+- an empty map
+- one cell
+- only items
+- every kind, other groups and places: 1
+- every kind, other groups and places: 2
+- every kind, other groups and places: 3
+- every kind, other groups and places: 4
+- every kind, other groups and places: 5
+- every kind, other groups and places: 6
+- every kind, other groups and places: 7
+- every kind, other groups and places: 8
+- walls and doors by row
+- wide
+- the cases run 2867 of 2867 instructions
+- 5 cases compared without the values the original took from frame words it never set
+
 ### FUN_8c01e076 (`8C01E076`, 24 bytes, `src/gen_a.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_a/FUN_8c01e076.json`
 - case 0
@@ -20054,6 +20083,174 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 125
 - the cases run 18 of 18 instructions
 
+### FUN_8c02672c (`8C02672C`, 612 bytes, `src/game_hand.c`)
+- equivalent on 82 development and 82 holdout cases, in `tests/game_hand/FUN_8c02672c.json`
+- state 0, life 50 
+- state 0, life 50 
+- state 1, life 50 
+- state 1, life 50 
+- state 2, life 50 
+- state 2, life 50 
+- state 3, life 50 
+- state 3, life 50 
+- state 4, life 50 
+- state 4, life 50 
+- state 5, life 50 
+- state 5, life 50 
+- state 6, life 50 
+- state 6, life 50 
+- state 7, life 50 
+- state 7, life 50 
+- state 8, life 50 
+- state 8, life 50 
+- state 9, life 50 
+- state 9, life 50 
+- state 10, life 50 
+- state 10, life 50 
+- state 9, life 1 
+- state 6, life 1 
+- state 7, life 1 
+- state 8, life 3 
+- state 7, life -5 
+- state 10, life 99 
+- state 4, life -5 
+- state 8, life 1 
+- state 9, life 100 
+- state 5, life 99 
+- state 8, life 100 
+- state 2, life 500 
+- state 3, life 2 
+- state 2, life 100 
+- state 5, life 40 
+- state 0, life 1 
+- state 10, life 1 
+- state 0, life 40 
+- state 6, life 0 
+- state 8, life 500 
+- state 7, life 1 
+- state 2, life -5 
+- state 5, life 100 
+- state 8, life 0 
+- state 3, life 2 
+- state 2, life 40 
+- state 4, life 0 
+- state 9, life -5 
+- state 7, life 0 
+- state 7, life 2 
+- state 5, life 500 
+- state 3, life 2 
+- state 3, life 1 
+- state 4, life 40 
+- state 9, life 500 
+- state 1, life 0 
+- state 10, life 100 
+- state 2, life 1 
+- state 6, life 2 
+- state 4, life 100 
+- state 10, life -5 
+- state 4, life 2 
+- state 5, life 100 
+- state 3, life 99 
+- state 8, life 0 
+- state 9, life 99 
+- state 9, life 1 
+- state 8, life -5 
+- state 6, life 1 
+- state 9, life 40 
+- state 7, life 100 
+- state 8, life 0 
+- state 1, life 40 
+- state 10, life 2 
+- state 0, life 3 
+- state 7, life 500 
+- state 8, life 500 
+- state 0, life 100 
+- state 10, life 1 
+- state 9, life 0 
+- state 0, life 50 
+- state 0, life 50 
+- state 1, life 50 
+- state 1, life 50 
+- state 2, life 50 
+- state 2, life 50 
+- state 3, life 50 
+- state 3, life 50 
+- state 4, life 50 
+- state 4, life 50 
+- state 5, life 50 
+- state 5, life 50 
+- state 6, life 50 
+- state 6, life 50 
+- state 7, life 50 
+- state 7, life 50 
+- state 8, life 50 
+- state 8, life 50 
+- state 9, life 50 
+- state 9, life 50 
+- state 10, life 50 
+- state 10, life 50 
+- state 7, life 100 
+- state 8, life 0 
+- state 2, life 100 
+- state 7, life 40 
+- state 9, life 3 
+- state 4, life 2 
+- state 7, life 1 
+- state 0, life 0 
+- state 3, life 1 
+- state 1, life -5 
+- state 8, life 0 
+- state 4, life 0 
+- state 9, life 40 
+- state 8, life 0 
+- state 10, life 40 
+- state 7, life 0 
+- state 9, life 0 
+- state 2, life -5 
+- state 0, life 0 
+- state 10, life 100 
+- state 0, life 500 
+- state 9, life 0 
+- state 3, life 2 
+- state 0, life 2 
+- state 2, life 99 
+- state 3, life 40 
+- state 7, life 3 
+- state 6, life 2 
+- state 1, life 500 
+- state 6, life 2 
+- state 8, life 3 
+- state 2, life 500 
+- state 7, life -5 
+- state 5, life 100 
+- state 8, life 99 
+- state 6, life 0 
+- state 10, life 500 
+- state 0, life 3 
+- state 8, life 2 
+- state 7, life 0 
+- state 0, life 3 
+- state 4, life 100 
+- state 8, life 0 
+- state 7, life 1 
+- state 5, life 1 
+- state 7, life 0 
+- state 2, life 3 
+- state 8, life 500 
+- state 10, life 500 
+- state 2, life 0 
+- state 0, life 40 
+- state 3, life 3 
+- state 5, life 0 
+- state 0, life 500 
+- state 6, life 500 
+- state 8, life 100 
+- state 7, life 0 
+- state 4, life -5 
+- state 0, life 99 
+- state 8, life 1 
+- the cases run 279 of 279 instructions
+
 ### FUN_8c0269b0 (`8C0269B0`, 840 bytes, `src/gen_fh.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_fh/FUN_8c0269b0.json`
 - case 0
@@ -21300,6 +21497,270 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 121
 - case 154
 - the cases run 11 of 11 instructions
+
+### FUN_8c027906 (`8C027906`, 258 bytes, `src/game_hand.c`)
+- equivalent on 160 development and 100 holdout cases, in `tests/game_hand/FUN_8c027906.json`
+- state 0, flags 0
+- state 0, flags 1
+- state 0, flags 2
+- state 0, flags 3
+- state 0, flags 4
+- state 0, flags 5
+- state 0, flags 6
+- state 0, flags 7
+- state 0, flags 8
+- state 0, flags 9
+- state 0, flags A
+- state 0, flags B
+- state 0, flags C
+- state 0, flags D
+- state 0, flags E
+- state 0, flags F
+- state 1, flags 0
+- state 1, flags 1
+- state 1, flags 2
+- state 1, flags 3
+- state 1, flags 4
+- state 1, flags 5
+- state 1, flags 6
+- state 1, flags 7
+- state 1, flags 8
+- state 1, flags 9
+- state 1, flags A
+- state 1, flags B
+- state 1, flags C
+- state 1, flags D
+- state 1, flags E
+- state 1, flags F
+- state 2, flags 0
+- state 2, flags 1
+- state 2, flags 2
+- state 2, flags 3
+- state 2, flags 4
+- state 2, flags 5
+- state 2, flags 6
+- state 2, flags 7
+- state 2, flags 8
+- state 2, flags 9
+- state 2, flags A
+- state 2, flags B
+- state 2, flags C
+- state 2, flags D
+- state 2, flags E
+- state 2, flags F
+- state 3, flags 0
+- state 3, flags 1
+- state 3, flags 2
+- state 3, flags 3
+- state 3, flags 4
+- state 3, flags 5
+- state 3, flags 6
+- state 3, flags 7
+- state 3, flags 8
+- state 3, flags 9
+- state 3, flags A
+- state 3, flags B
+- state 3, flags C
+- state 3, flags D
+- state 3, flags E
+- state 3, flags F
+- state 4, flags 0
+- state 4, flags 1
+- state 4, flags 2
+- state 4, flags 3
+- state 4, flags 4
+- state 4, flags 5
+- state 4, flags 6
+- state 4, flags 7
+- state 4, flags 8
+- state 4, flags 9
+- state 4, flags A
+- state 4, flags B
+- state 4, flags C
+- state 4, flags D
+- state 4, flags E
+- state 4, flags F
+- state 5, flags 0
+- state 5, flags 1
+- state 5, flags 2
+- state 5, flags 3
+- state 5, flags 4
+- state 5, flags 5
+- state 5, flags 6
+- state 5, flags 7
+- state 5, flags 8
+- state 5, flags 9
+- state 5, flags A
+- state 5, flags B
+- state 5, flags C
+- state 5, flags D
+- state 5, flags E
+- state 5, flags F
+- state 6, flags 0
+- state 6, flags 1
+- state 6, flags 2
+- state 6, flags 3
+- state 6, flags 4
+- state 6, flags 5
+- state 6, flags 6
+- state 6, flags 7
+- state 6, flags 8
+- state 6, flags 9
+- state 6, flags A
+- state 6, flags B
+- state 6, flags C
+- state 6, flags D
+- state 6, flags E
+- state 6, flags F
+- state 7, flags 0
+- state 7, flags 1
+- state 7, flags 2
+- state 7, flags 3
+- state 7, flags 4
+- state 7, flags 5
+- state 7, flags 6
+- state 7, flags 7
+- state 7, flags 8
+- state 7, flags 9
+- state 7, flags A
+- state 7, flags B
+- state 7, flags C
+- state 7, flags D
+- state 7, flags E
+- state 7, flags F
+- state 8, flags 0
+- state 8, flags 1
+- state 8, flags 2
+- state 8, flags 3
+- state 8, flags 4
+- state 8, flags 5
+- state 8, flags 6
+- state 8, flags 7
+- state 8, flags 8
+- state 8, flags 9
+- state 8, flags A
+- state 8, flags B
+- state 8, flags C
+- state 8, flags D
+- state 8, flags E
+- state 8, flags F
+- state -1, flags 0
+- state -1, flags 1
+- state -1, flags 2
+- state -1, flags 3
+- state -1, flags 4
+- state -1, flags 5
+- state -1, flags 6
+- state -1, flags 7
+- state -1, flags 8
+- state -1, flags 9
+- state -1, flags A
+- state -1, flags B
+- state -1, flags C
+- state -1, flags D
+- state -1, flags E
+- state -1, flags F
+- state 0, flags 0
+- state 0, flags 1
+- state 0, flags 2
+- state 0, flags 3
+- state 0, flags 4
+- state 0, flags 5
+- state 0, flags 9
+- state 0, flags A
+- state 0, flags C
+- state 0, flags F
+- state 1, flags 0
+- state 1, flags 1
+- state 1, flags 3
+- state 1, flags 4
+- state 1, flags 5
+- state 1, flags 6
+- state 1, flags 7
+- state 1, flags 8
+- state 1, flags A
+- state 1, flags B
+- state 1, flags C
+- state 1, flags E
+- state 1, flags F
+- state 2, flags 1
+- state 2, flags 2
+- state 2, flags 3
+- state 2, flags 4
+- state 2, flags 6
+- state 2, flags 7
+- state 2, flags A
+- state 2, flags B
+- state 2, flags C
+- state 2, flags E
+- state 3, flags 0
+- state 3, flags 1
+- state 3, flags 2
+- state 3, flags 3
+- state 3, flags 5
+- state 3, flags 7
+- state 3, flags 9
+- state 3, flags A
+- state 3, flags B
+- state 3, flags E
+- state 4, flags 0
+- state 4, flags 3
+- state 4, flags 5
+- state 4, flags 6
+- state 4, flags 7
+- state 4, flags A
+- state 4, flags D
+- state 5, flags 1
+- state 5, flags 4
+- state 5, flags 5
+- state 5, flags 6
+- state 5, flags 7
+- state 5, flags B
+- state 5, flags D
+- state 5, flags F
+- state 6, flags 0
+- state 6, flags 1
+- state 6, flags 3
+- state 6, flags 5
+- state 6, flags 7
+- state 6, flags 8
+- state 6, flags 9
+- state 6, flags A
+- state 6, flags C
+- state 6, flags E
+- state 6, flags F
+- state 7, flags 0
+- state 7, flags 1
+- state 7, flags 2
+- state 7, flags 3
+- state 7, flags 5
+- state 7, flags 7
+- state 7, flags 9
+- state 7, flags A
+- state 7, flags C
+- state 8, flags 0
+- state 8, flags 1
+- state 8, flags 2
+- state 8, flags 3
+- state 8, flags 5
+- state 8, flags 8
+- state 8, flags 9
+- state 8, flags B
+- state 8, flags E
+- state 8, flags F
+- state -1, flags 0
+- state -1, flags 1
+- state -1, flags 2
+- state -1, flags 3
+- state -1, flags 5
+- state -1, flags 6
+- state -1, flags 8
+- state -1, flags 9
+- state -1, flags B
+- state -1, flags C
+- state -1, flags E
+- state -1, flags F
+- the cases run 129 of 129 instructions
 
 ### FUN_8c027a14 (`8C027A14`, 258 bytes, `src/gen_dz.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_dz/FUN_8c027a14.json`
@@ -33323,6 +33784,16 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 101
 - the cases run 42 of 42 instructions
 
+### FUN_8c032f80 (`8C032F80`, 38 bytes, `src/game_hand.c`)
+- equivalent on 3 development and 3 holdout cases, in `tests/game_hand/FUN_8c032f80.json`
+- copies the 28 bytes
+- copies the 28 bytes
+- copies the 28 bytes
+- copies the 28 bytes
+- copies the 28 bytes
+- copies the 28 bytes
+- the cases run 19 of 19 instructions
+
 ### FUN_8c032fa6 (`8C032FA6`, 314 bytes, `src/gen_dl.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_dl/FUN_8c032fa6.json`
 - case 34
@@ -36982,6 +37453,13 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 123
 - the cases run 55 of 55 instructions
 
+### FUN_8c0361cc (`8C0361CC`, 110 bytes, `src/game_hand.c`)
+- equivalent on 2 development and 1 holdout cases, in `tests/game_hand/FUN_8c0361cc.json`
+- slot and place
+- slot and place
+- slot and place
+- the cases run 55 of 55 instructions
+
 ### FUN_8c03623a (`8C03623A`, 110 bytes, `src/gen_fl.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_fl/FUN_8c03623a.json`
 - case 0
@@ -39864,6 +40342,18 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 121
 - the cases run 62 of 62 instructions
 
+### FUN_8c037e8a (`8C037E8A`, 60 bytes, `src/game_hand.c`)
+- equivalent on 4 development and 4 holdout cases, in `tests/game_hand/FUN_8c037e8a.json`
+- 0 parts
+- 1 parts
+- 3 parts
+- -1 parts
+- 0 parts
+- 1 parts
+- 8 parts
+- -1 parts
+- the cases run 30 of 30 instructions
+
 ### FUN_8c037f00 (`8C037F00`, 66 bytes, `src/gen_bg.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bg/FUN_8c037f00.json`
 - case 0
@@ -41110,11 +41600,53 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 93
 - the cases run 62 of 62 instructions
 
-### FUN_8c039406 (`8C039406`, 172 bytes, `src/gen_r.c`)
-- equivalent on 1 development and 0 holdout cases, in `tests/gen_r/FUN_8c039406.json`
-- rescue: empty case, a null pointer given a block
-- the cases run 60 of 86 instructions
-- not run: 8c03941c-8c039424 (5), 8c03946a-8c039478 (8), 8c039490-8c0394a8 (13)
+### FUN_8c039406 (`8C039406`, 56 bytes, `src/game_hand.c`)
+- equivalent on 4 development and 4 holdout cases, in `tests/game_hand/FUN_8c039406.json`
+- 0 parts
+- 1 parts
+- 3 parts
+- -1 parts
+- 0 parts
+- 1 parts
+- 8 parts
+- -1 parts
+- the cases run 28 of 28 instructions
+
+### FUN_8c03943e (`8C03943E`, 116 bytes, `src/game_hand.c`)
+- equivalent on 16 development and 16 holdout cases, in `tests/game_hand/FUN_8c03943e.json`
+- left 0, right 0
+- left 0, right 1
+- left 0, right 2
+- left 0, right 3
+- left 1, right 0
+- left 1, right 1
+- left 1, right 2
+- left 1, right 3
+- left 2, right 0
+- left 2, right 1
+- left 2, right 2
+- left 2, right 3
+- left 3, right 0
+- left 3, right 1
+- left 3, right 2
+- left 3, right 3
+- left 0, right 0
+- left 0, right 1
+- left 0, right 2
+- left 0, right 3
+- left 1, right 0
+- left 1, right 1
+- left 1, right 2
+- left 1, right 3
+- left 2, right 0
+- left 2, right 1
+- left 2, right 2
+- left 2, right 3
+- left 3, right 0
+- left 3, right 1
+- left 3, right 2
+- left 3, right 3
+- the cases run 58 of 58 instructions
 
 ### FUN_8c0394c8 (`8C0394C8`, 66 bytes, `src/gen_bg.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bg/FUN_8c0394c8.json`
@@ -46697,6 +47229,20 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 92
 - case 107
 - the cases run 76 of 76 instructions
+
+### FUN_8c04082c (`8C04082C`, 304 bytes, `src/game_hand.c`)
+- equivalent on 6 development and 3 holdout cases, in `tests/game_hand/FUN_8c04082c.json`
+- kind 173
+- kind 174
+- kind 175
+- kind 176
+- kind 177
+- kind 178
+- kind 178
+- kind 173
+- kind 176
+- the cases run 121 of 123 instructions
+- not run: 8c04087e-8c040880 (2)
 
 ### FUN_8c04095c (`8C04095C`, 44 bytes, `src/gen_bp.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bp/FUN_8c04095c.json`
@@ -59104,6 +59650,125 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 159
 - the cases run 26 of 26 instructions
 
+### FUN_8c053490 (`8C053490`, 54 bytes, `src/libc_hand.c`)
+- equivalent on 1 development and 1 holdout cases, in `tests/libc_hand/FUN_8c053490.json`
+- format and values on the stack
+- another
+- the cases run 23 of 27 instructions
+- not run: 8c0534a2-8c0534a8 (4)
+
+### FUN_8c05359c (`8C05359C`, 168 bytes, `src/libc_hand.c`)
+- equivalent on 54 development and 54 holdout cases, in `tests/libc_hand/FUN_8c05359c.json`
+- 0 and 0 bytes, +0 +0
+- 0 and 0 bytes, +2 +2
+- 1 and 0 bytes, +0 +0
+- 1 and 0 bytes, +3 +2
+- 0 and 1 bytes, +0 +0
+- 0 and 1 bytes, +3 +3
+- 4 and 4 bytes, +0 +0
+- 4 and 4 bytes, +0 +0
+- 8 and 8 bytes, +0 +0
+- 8 and 8 bytes, +2 +3
+- 18 and 18 bytes, +0 +0
+- 18 and 18 bytes, +2 +3
+- 16 and 17 bytes, +0 +0
+- 16 and 17 bytes, +1 +2
+- 2 and 2 bytes, +0 +0
+- 2 and 2 bytes, +0 +2
+- 1 and 1 bytes, +0 +0
+- 1 and 1 bytes, +1 +3
+- 2 and 2 bytes, +0 +0
+- 2 and 2 bytes, +0 +1
+- 3 and 3 bytes, +0 +0
+- 3 and 3 bytes, +0 +3
+- 4 and 4 bytes, +0 +0
+- 4 and 4 bytes, +1 +0
+- 5 and 5 bytes, +0 +0
+- 5 and 5 bytes, +1 +3
+- 6 and 6 bytes, +0 +0
+- 6 and 6 bytes, +3 +1
+- 7 and 7 bytes, +0 +0
+- 7 and 7 bytes, +3 +1
+- 8 and 8 bytes, +0 +0
+- 8 and 8 bytes, +0 +3
+- 9 and 9 bytes, +0 +0
+- 9 and 9 bytes, +2 +3
+- 10 and 10 bytes, +0 +0
+- 10 and 10 bytes, +0 +2
+- 11 and 11 bytes, +0 +0
+- 11 and 11 bytes, +1 +1
+- 12 and 12 bytes, +0 +0
+- 12 and 12 bytes, +0 +2
+- 13 and 13 bytes, +0 +0
+- 13 and 13 bytes, +0 +0
+- 14 and 14 bytes, +0 +0
+- 14 and 14 bytes, +2 +2
+- 15 and 15 bytes, +0 +0
+- 15 and 15 bytes, +1 +3
+- 16 and 16 bytes, +0 +0
+- 16 and 16 bytes, +2 +1
+- 17 and 17 bytes, +0 +0
+- 17 and 17 bytes, +0 +0
+- 18 and 18 bytes, +0 +0
+- 18 and 18 bytes, +1 +3
+- 19 and 19 bytes, +0 +0
+- 19 and 19 bytes, +1 +0
+- 0 and 0 bytes, +0 +0
+- 0 and 0 bytes, +3 +1
+- 1 and 0 bytes, +0 +0
+- 1 and 0 bytes, +3 +1
+- 0 and 1 bytes, +0 +0
+- 0 and 1 bytes, +0 +2
+- 4 and 4 bytes, +0 +0
+- 4 and 4 bytes, +0 +0
+- 8 and 8 bytes, +0 +0
+- 8 and 8 bytes, +3 +1
+- 18 and 18 bytes, +0 +0
+- 18 and 18 bytes, +3 +3
+- 16 and 17 bytes, +0 +0
+- 16 and 17 bytes, +2 +1
+- 2 and 2 bytes, +0 +0
+- 2 and 2 bytes, +2 +2
+- 1 and 1 bytes, +0 +0
+- 1 and 1 bytes, +2 +3
+- 2 and 2 bytes, +0 +0
+- 2 and 2 bytes, +0 +1
+- 3 and 3 bytes, +0 +0
+- 3 and 3 bytes, +0 +2
+- 4 and 4 bytes, +0 +0
+- 4 and 4 bytes, +0 +1
+- 5 and 5 bytes, +0 +0
+- 5 and 5 bytes, +1 +1
+- 6 and 6 bytes, +0 +0
+- 6 and 6 bytes, +0 +3
+- 7 and 7 bytes, +0 +0
+- 7 and 7 bytes, +1 +0
+- 8 and 8 bytes, +0 +0
+- 8 and 8 bytes, +1 +1
+- 9 and 9 bytes, +0 +0
+- 9 and 9 bytes, +3 +0
+- 10 and 10 bytes, +0 +0
+- 10 and 10 bytes, +2 +0
+- 11 and 11 bytes, +0 +0
+- 11 and 11 bytes, +1 +2
+- 12 and 12 bytes, +0 +0
+- 12 and 12 bytes, +2 +3
+- 13 and 13 bytes, +0 +0
+- 13 and 13 bytes, +2 +0
+- 14 and 14 bytes, +0 +0
+- 14 and 14 bytes, +1 +0
+- 15 and 15 bytes, +0 +0
+- 15 and 15 bytes, +3 +3
+- 16 and 16 bytes, +0 +0
+- 16 and 16 bytes, +1 +0
+- 17 and 17 bytes, +0 +0
+- 17 and 17 bytes, +0 +1
+- 18 and 18 bytes, +0 +0
+- 18 and 18 bytes, +0 +0
+- 19 and 19 bytes, +0 +0
+- 19 and 19 bytes, +0 +1
+- the cases run 81 of 81 instructions
+
 ### FUN_8c053d84 (`8C053D84`, 522 bytes, `src/gen_cp.c`)
 - equivalent on 1 development and 0 holdout cases, in `tests/gen_cp/FUN_8c053d84.json`
 - rescue: empty case, a null pointer given a block
@@ -59229,6 +59894,64 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 73
 - case 102
 - the cases run 11 of 11 instructions
+
+### FUN_8c05472e (`8C05472E`, 96 bytes, `src/libc_hand.c`)
+- equivalent on 33 development and 20 holdout cases, in `tests/libc_hand/FUN_8c05472e.json`
+- 0005 at 1
+- 0005 at 2
+- 0005 at 3
+- 0004 at 1
+- 0004 at 2
+- 0004 at 3
+- 0995 at 1
+- 0995 at 2
+- 0995 at 3
+- 09999 at 1
+- 09999 at 2
+- 09999 at 4
+- 0:95 at 1
+- 0:95 at 2
+- 0:95 at 3
+- 01239999 at 1
+- 01239999 at 4
+- 01239999 at 7
+- 137 at 1
+- 137 at 2
+- 74606 at 1
+- 74606 at 2
+- 74606 at 4
+- 909925047 at 1
+- 909925047 at 4
+- 909925047 at 8
+- 4594915198092497 at 1
+- 4594915198092497 at 8
+- 4594915198092497 at 15
+- carry into the first digit: 0995
+- carry into the first digit: 099
+- a second digit above 9
+- a second digit above 9
+- 0099997 at 1
+- 0099997 at 3
+- 0099997 at 6
+- 0::5 at 1
+- 0::5 at 2
+- 0::5 at 3
+- 04 at 1
+- 06 at 1
+- 978 at 1
+- 978 at 2
+- 07412 at 1
+- 07412 at 2
+- 07412 at 4
+- 098338420 at 1
+- 098338420 at 4
+- 098338420 at 8
+- 6504230118108125 at 1
+- 6504230118108125 at 8
+- 6504230118108125 at 15
+- carry into the first digit: 19999
+- the cases run 42 of 48 instructions
+- not run: 8c05477e-8c054788 (6)
 
 ### FUN_8c054798 (`8C054798`, 14 bytes, `src/gen_g.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_g/FUN_8c054798.json`
@@ -62000,6 +62723,14 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 117
 - the cases run 29 of 29 instructions
 
+### FUN_8c066ac6 (`8C066AC6`, 28 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 2 development and 2 holdout cases, in `tests/kamui_hand/FUN_8c066ac6.json`
+- two colours
+- two colours
+- two colours
+- two colours
+- the cases run 14 of 14 instructions
+
 ### FUN_8c066ae8 (`8C066AE8`, 24 bytes, `sdk/kamui/gen_d.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_d/FUN_8c066ae8.json`
 - case 0
@@ -64304,6 +65035,51 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - rescue: empty case
 - the cases run 50 of 50 instructions
 
+### FUN_8c068e4c (`8C068E4C`, 3742 bytes, `sdk/kamui/scroll_hand.c`)
+- equivalent on 24 development and 16 holdout cases, in `tests/scroll_hand/FUN_8c068e4c.json`
+- cells of 52, 3 by 1, scaled 0, turned 0
+- cells of 32, 2 by 2, scaled 0, turned 1
+- cells of 64, 4 by 1, scaled 1, turned 0
+- cells of 8, 3 by 3, scaled 1, turned 1
+- cells of 16, 3 by 2, scaled 0, turned 0
+- cells of 57, 3 by 2, scaled 0, turned 1
+- cells of 64, 4 by 2, scaled 1, turned 0
+- cells of 8, 3 by 1, scaled 1, turned 1
+- cells of 16, 4 by 4, scaled 0, turned 0
+- cells of 32, 1 by 4, scaled 0, turned 1
+- cells of 41, 4 by 4, scaled 1, turned 0
+- cells of 8, 1 by 3, scaled 1, turned 1
+- cells of 16, 1 by 1, scaled 0, turned 0
+- cells of 32, 3 by 3, scaled 0, turned 1
+- cells of 64, 2 by 1, scaled 1, turned 0
+- cells of 23, 2 by 1, scaled 1, turned 1
+- cells of 16, 3 by 1, scaled 0, turned 0
+- cells of 32, 3 by 4, scaled 0, turned 1
+- cells of 64, 3 by 2, scaled 1, turned 0
+- cells of 8, 1 by 2, scaled 1, turned 1
+- cells of 33, 2 by 4, scaled 0, turned 0
+- cells of 32, 1 by 1, scaled 0, turned 1
+- cells of 64, 4 by 3, scaled 1, turned 0
+- cells of 8, 4 by 2, scaled 1, turned 1
+- cells of 30, 4 by 3, scaled 0, turned 0
+- cells of 32, 3 by 4, scaled 0, turned 1
+- cells of 64, 4 by 1, scaled 1, turned 0
+- cells of 8, 4 by 4, scaled 1, turned 1
+- cells of 16, 1 by 4, scaled 0, turned 0
+- cells of 77, 3 by 4, scaled 0, turned 1
+- cells of 64, 2 by 2, scaled 1, turned 0
+- cells of 8, 2 by 4, scaled 1, turned 1
+- cells of 16, 1 by 3, scaled 0, turned 0
+- cells of 32, 2 by 2, scaled 0, turned 1
+- cells of 73, 3 by 3, scaled 1, turned 0
+- cells of 8, 1 by 2, scaled 1, turned 1
+- cells of 16, 1 by 4, scaled 0, turned 0
+- cells of 32, 2 by 2, scaled 0, turned 1
+- cells of 64, 2 by 2, scaled 1, turned 0
+- cells of 32, 4 by 2, scaled 1, turned 1
+- the cases run 1772 of 1776 instructions
+- not run: 8c0693ee-8c0693f0 (2), 8c069b54-8c069b56 (2)
+
 ### FUN_8c069d0c (`8C069D0C`, 4 bytes, `sdk/kamui/gen_h.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_h/FUN_8c069d0c.json`
 - case 0
@@ -64821,6 +65597,34 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 147
 - case 152
 - the cases run 136 of 136 instructions
+
+### FUN_8c06b1f0 (`8C06B1F0`, 396 bytes, `sdk/kamui/scroll_hand.c`)
+- equivalent on 12 development and 12 holdout cases, in `tests/scroll_hand/FUN_8c06b1f0.json`
+- 0.0 in 5 places
+- -1.5 in 3 places
+- 12.25 in 8 places
+- 123456.0 in 0 places
+- -99.0 in 2 places
+- 7.0 in 12 places
+- 2693.425 in 5 places
+- 154.702 in 3 places
+- 7979.415 in 8 places
+- 9164.052 in 0 places
+- 9615.125 in 2 places
+- 7955.568 in 12 places
+- 0.0 in 5 places
+- -1.5 in 3 places
+- 12.25 in 8 places
+- 123456.0 in 0 places
+- -99.0 in 2 places
+- 7.0 in 12 places
+- 4376.652 in 5 places
+- 7403.748 in 3 places
+- 8398.723 in 8 places
+- 8815.519 in 0 places
+- 4365.859 in 2 places
+- 1122.4 in 12 places
+- the cases run 198 of 198 instructions
 
 ### FUN_8c06be78 (`8C06BE78`, 80 bytes, `sdk/kamui/gen_bb.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bb/FUN_8c06be78.json`
@@ -68374,6 +69178,476 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - not run: 8c075d62-8c075e18 (92), 8c075e70-8c075f7c (135), 8c075fc0-8c0760c6 (132), 8c076104-8c0761d4 (105), 8c076208-8c07632e (148), 8c076368-8c07646c (131), 8c0764ac-8c0765cc (145), 8c076604-8c076700 (127) and 5 more
 - 1 cases compared without the values the original took from frame words it never set
 
+### FUN_8c076b4e (`8C076B4E`, 2240 bytes, `sdk/kamui/texload_hand.c`)
+- equivalent on 260 development and 160 holdout cases, in `tests/texload_hand/FUN_8c076b4e.json`
+- texture 3, flags A0010000, place 3
+- texture 0, flags 800000, place 4
+- texture 3, flags 1000000, place 1
+- texture 3, flags 0, place 3
+- texture 1, flags 80010000, place 1
+- texture 2, flags 80800000, place 3
+- texture 2, flags 81000000, place 4
+- texture 1, flags 80000000, place 1
+- texture 3, flags 20010000, place 3
+- texture 0, flags 20800000, place 4
+- texture 2, flags 21000000, place 0
+- texture 1, flags 20000000, place 3
+- texture 1, flags A0010000, place 3
+- texture 3, flags A0800000, place 4
+- texture 1, flags A1000000, place 0
+- texture 2, flags A0000000, place 0
+- texture 1, flags 10000, place 3
+- texture 0, flags 800000, place 1
+- texture 1, flags 1000000, place 0
+- texture 1, flags 0, place 1
+- texture 1, flags 80010000, place 2
+- texture 3, flags 80800000, place 1
+- texture 0, flags 81000000, place 1
+- texture 1, flags 80000000, place 3
+- texture 0, flags 20000000, place 0
+- texture 1, flags 20800000, place 0
+- texture 2, flags 21000000, place 2
+- texture 0, flags 20000000, place 0
+- texture 1, flags A0010000, place 2
+- texture 3, flags A0800000, place 2
+- texture 3, flags A1000000, place 0
+- texture 1, flags A0000000, place 3
+- texture 2, flags 10000, place 1
+- texture 0, flags 800000, place 2
+- texture 2, flags 1000000, place 1
+- texture 2, flags 0, place 3
+- texture 1, flags 80010000, place 3
+- texture 2, flags A0800000, place 0
+- texture 0, flags 81000000, place 1
+- texture 3, flags 80000000, place 3
+- texture 1, flags 20010000, place 0
+- texture 3, flags 20800000, place 0
+- texture 3, flags 21000000, place 1
+- texture 2, flags 20000000, place 3
+- texture 2, flags A0010000, place 2
+- texture 0, flags A0800000, place 0
+- texture 2, flags A1000000, place 2
+- texture 3, flags A0000000, place 3
+- texture 2, flags 10000, place 3
+- texture 0, flags 800000, place 1
+- texture 3, flags 1000000, place 0
+- texture 3, flags 0, place 3
+- texture 1, flags 80010000, place 0
+- texture 2, flags 80800000, place 4
+- texture 0, flags 81000000, place 4
+- texture 2, flags 80000000, place 1
+- texture 1, flags 20010000, place 2
+- texture 3, flags 20800000, place 2
+- texture 0, flags 21000000, place 2
+- texture 1, flags 20000000, place 3
+- texture 2, flags A0010000, place 1
+- texture 3, flags A0800000, place 0
+- texture 1, flags A1000000, place 0
+- texture 2, flags A0000000, place 1
+- texture 1, flags 10000, place 4
+- texture 3, flags 800000, place 2
+- texture 2, flags 1000000, place 0
+- texture 0, flags 0, place 0
+- texture 1, flags 80010000, place 2
+- texture 2, flags 80800000, place 1
+- texture 1, flags 81000000, place 0
+- texture 0, flags 80000000, place 3
+- texture 0, flags 20000000, place 1
+- texture 3, flags 20800000, place 3
+- texture 2, flags A1000000, place 2
+- texture 1, flags 20000000, place 1
+- texture 3, flags A0010000, place 3
+- texture 2, flags A0800000, place 3
+- texture 3, flags A1000000, place 1
+- texture 3, flags A0000000, place 1
+- texture 2, flags 10000, place 4
+- texture 1, flags 800000, place 1
+- texture 2, flags 1000000, place 0
+- texture 2, flags 0, place 3
+- texture 1, flags 80010000, place 3
+- texture 1, flags 80800000, place 0
+- texture 1, flags 81000000, place 3
+- texture 2, flags 80000000, place 3
+- texture 3, flags 20010000, place 2
+- texture 1, flags 20800000, place 2
+- texture 0, flags 21000000, place 0
+- texture 2, flags 20000000, place 3
+- texture 2, flags A0010000, place 0
+- texture 2, flags A0800000, place 3
+- texture 0, flags A1000000, place 0
+- texture 2, flags A0000000, place 2
+- texture 3, flags 10000, place 3
+- texture 0, flags 800000, place 3
+- texture 2, flags 1000000, place 0
+- texture 3, flags 0, place 4
+- texture 1, flags 80010000, place 0
+- texture 3, flags 80800000, place 4
+- texture 2, flags 81000000, place 0
+- texture 3, flags 80000000, place 4
+- texture 1, flags 20010000, place 1
+- texture 0, flags 20800000, place 0
+- texture 1, flags 21000000, place 3
+- texture 1, flags 20000000, place 0
+- texture 2, flags A0010000, place 2
+- texture 3, flags A0800000, place 0
+- texture 2, flags A1000000, place 0
+- texture 0, flags A0000000, place 4
+- texture 1, flags 10000, place 4
+- texture 2, flags 800000, place 2
+- texture 3, flags 1000000, place 1
+- texture 1, flags 0, place 3
+- texture 2, flags 80010000, place 0
+- texture 1, flags 80800000, place 0
+- texture 2, flags 81000000, place 0
+- texture 2, flags 80000000, place 1
+- texture 1, flags 20010000, place 3
+- texture 3, flags 20800000, place 1
+- texture 3, flags 21000000, place 4
+- texture 3, flags 20000000, place 4
+- texture 1, flags A0010000, place 3
+- texture 0, flags A0800000, place 1
+- texture 3, flags A1000000, place 2
+- texture 0, flags A0000000, place 1
+- texture 1, flags 10000, place 4
+- texture 2, flags 800000, place 3
+- texture 1, flags 1000000, place 1
+- texture 1, flags 0, place 1
+- texture 0, flags 80000000, place 4
+- texture 3, flags 80800000, place 4
+- texture 1, flags 81000000, place 3
+- texture 2, flags 80000000, place 4
+- texture 1, flags 20010000, place 3
+- texture 2, flags 20800000, place 1
+- texture 3, flags 21000000, place 4
+- texture 1, flags 20000000, place 2
+- texture 1, flags A0010000, place 0
+- texture 0, flags A0800000, place 0
+- texture 2, flags A1000000, place 1
+- texture 3, flags A0000000, place 1
+- texture 0, flags 0, place 3
+- texture 1, flags 800000, place 2
+- texture 1, flags 1000000, place 0
+- texture 3, flags 0, place 2
+- texture 1, flags A0010000, place 2
+- texture 1, flags 80800000, place 0
+- texture 1, flags 81000000, place 3
+- texture 2, flags 80000000, place 4
+- texture 3, flags 20010000, place 1
+- texture 3, flags 20800000, place 2
+- texture 1, flags 21000000, place 0
+- texture 3, flags 20000000, place 0
+- texture 0, flags A0000000, place 4
+- texture 0, flags A0800000, place 4
+- texture 0, flags A1000000, place 3
+- texture 0, flags A0000000, place 1
+- texture 1, flags 10000, place 1
+- texture 1, flags 800000, place 4
+- texture 3, flags 1000000, place 4
+- texture 1, flags 0, place 1
+- texture 3, flags 80010000, place 3
+- texture 1, flags 80800000, place 3
+- texture 2, flags 81000000, place 0
+- texture 1, flags 80000000, place 4
+- texture 3, flags 20010000, place 2
+- texture 1, flags 20800000, place 1
+- texture 3, flags 21000000, place 1
+- texture 2, flags 20000000, place 0
+- texture 2, flags A0010000, place 1
+- texture 1, flags A0800000, place 2
+- texture 3, flags A1000000, place 3
+- texture 2, flags A0000000, place 2
+- texture 1, flags 10000, place 1
+- texture 1, flags 800000, place 1
+- texture 0, flags 1000000, place 2
+- texture 0, flags 0, place 1
+- texture 0, flags 80000000, place 1
+- texture 3, flags 80800000, place 4
+- texture 3, flags 81000000, place 3
+- texture 0, flags 80000000, place 3
+- texture 1, flags 20010000, place 0
+- texture 3, flags A0800000, place 0
+- texture 1, flags 21000000, place 1
+- texture 3, flags 20000000, place 2
+- texture 1, flags A0010000, place 4
+- texture 2, flags A0800000, place 0
+- texture 0, flags A1000000, place 1
+- texture 0, flags A0000000, place 4
+- texture 3, flags 10000, place 4
+- texture 0, flags 800000, place 0
+- texture 2, flags 1000000, place 4
+- texture 2, flags 0, place 1
+- texture 1, flags 80010000, place 2
+- texture 2, flags 80800000, place 4
+- texture 2, flags 81000000, place 1
+- texture 2, flags 80000000, place 1
+- texture 1, flags 20010000, place 4
+- texture 2, flags 20800000, place 2
+- texture 0, flags 21000000, place 4
+- texture 2, flags 20000000, place 1
+- texture 2, flags A0010000, place 2
+- texture 1, flags A0800000, place 0
+- texture 0, flags A1000000, place 3
+- texture 0, flags A0000000, place 1
+- texture 2, flags 10000, place 0
+- texture 2, flags 800000, place 0
+- texture 0, flags 1000000, place 2
+- texture 1, flags 0, place 1
+- texture 2, flags 80010000, place 2
+- texture 0, flags 80800000, place 1
+- texture 0, flags 81000000, place 2
+- texture 3, flags 80000000, place 1
+- texture 2, flags 20010000, place 4
+- texture 3, flags 20800000, place 4
+- texture 1, flags 21000000, place 0
+- texture 1, flags 20000000, place 0
+- texture 1, flags A0010000, place 3
+- texture 0, flags A0800000, place 0
+- texture 0, flags A1000000, place 0
+- texture 2, flags A0000000, place 0
+- texture 1, flags 10000, place 2
+- texture 2, flags 800000, place 3
+- texture 0, flags 1000000, place 1
+- texture 2, flags 0, place 1
+- texture 3, flags 80010000, place 1
+- texture 0, flags 80800000, place 2
+- texture 0, flags 81000000, place 4
+- texture 3, flags 80000000, place 1
+- texture 1, flags 20010000, place 4
+- texture 1, flags 20800000, place 1
+- texture 2, flags 21000000, place 0
+- texture 3, flags 20000000, place 1
+- texture 1, flags A0010000, place 3
+- texture 1, flags A0800000, place 3
+- texture 2, flags A1000000, place 4
+- texture 1, flags A0000000, place 2
+- texture 2, flags 10000, place 1
+- texture 3, flags 800000, place 2
+- texture 2, flags 1000000, place 3
+- texture 1, flags 0, place 4
+- texture 3, flags 80010000, place 0
+- texture 3, flags 80800000, place 0
+- texture 3, flags 81000000, place 0
+- texture 0, flags 80000000, place 0
+- texture 2, flags 20010000, place 0
+- texture 2, flags 20800000, place 2
+- texture 1, flags 21000000, place 2
+- texture 0, flags 20000000, place 3
+- texture 0, flags A0000000, place 2
+- texture 2, flags A0800000, place 4
+- texture 0, flags A1000000, place 0
+- texture 2, flags A0000000, place 1
+- texture 2, flags 10000, place 4
+- texture 3, flags 800000, place 4
+- texture 0, flags 1000000, place 1
+- texture 3, flags A0000000, place 0
+- texture 3, flags A0010000, place 2
+- texture 3, flags 800000, place 0
+- texture 2, flags 1000000, place 1
+- texture 3, flags 0, place 1
+- texture 3, flags 80010000, place 2
+- texture 3, flags 80800000, place 1
+- texture 2, flags 81000000, place 3
+- texture 3, flags 80000000, place 2
+- texture 1, flags 20010000, place 2
+- texture 2, flags 20800000, place 2
+- texture 2, flags 21000000, place 2
+- texture 3, flags 20000000, place 4
+- texture 3, flags A0010000, place 1
+- texture 2, flags A0800000, place 1
+- texture 1, flags A1000000, place 1
+- texture 0, flags A0000000, place 0
+- texture 2, flags 10000, place 1
+- texture 1, flags 800000, place 0
+- texture 0, flags 1000000, place 1
+- texture 0, flags 0, place 1
+- texture 1, flags 80010000, place 4
+- texture 2, flags 80800000, place 0
+- texture 1, flags 81000000, place 0
+- texture 0, flags 80000000, place 2
+- texture 2, flags 20010000, place 0
+- texture 0, flags 20800000, place 3
+- texture 0, flags 21000000, place 3
+- texture 1, flags 20000000, place 3
+- texture 2, flags A0010000, place 2
+- texture 1, flags A0800000, place 1
+- texture 3, flags A1000000, place 4
+- texture 0, flags A0000000, place 4
+- texture 3, flags 10000, place 0
+- texture 3, flags 800000, place 4
+- texture 3, flags 1000000, place 4
+- texture 2, flags 0, place 1
+- texture 1, flags 80010000, place 2
+- texture 1, flags A0800000, place 4
+- texture 0, flags 81000000, place 4
+- texture 2, flags 80000000, place 1
+- texture 3, flags 20010000, place 3
+- texture 0, flags 20800000, place 0
+- texture 2, flags 21000000, place 1
+- texture 2, flags 20000000, place 0
+- texture 2, flags A0010000, place 2
+- texture 2, flags A0800000, place 2
+- texture 0, flags A1000000, place 2
+- texture 0, flags A0000000, place 1
+- texture 1, flags 10000, place 3
+- texture 1, flags 800000, place 1
+- texture 0, flags 1000000, place 4
+- texture 3, flags 0, place 0
+- texture 3, flags 80010000, place 2
+- texture 2, flags 80800000, place 2
+- texture 3, flags 81000000, place 0
+- texture 2, flags 80000000, place 3
+- texture 2, flags 20010000, place 2
+- texture 3, flags 20800000, place 4
+- texture 0, flags 21000000, place 0
+- texture 1, flags 20000000, place 4
+- texture 2, flags A0010000, place 2
+- texture 1, flags A0800000, place 0
+- texture 0, flags A1000000, place 4
+- texture 0, flags A0000000, place 0
+- texture 3, flags 10000, place 3
+- texture 0, flags 800000, place 2
+- texture 1, flags 1000000, place 4
+- texture 1, flags 0, place 3
+- texture 2, flags 80010000, place 0
+- texture 2, flags 80800000, place 2
+- texture 2, flags 81000000, place 4
+- texture 2, flags 80000000, place 3
+- texture 3, flags 20010000, place 1
+- texture 1, flags 20800000, place 1
+- texture 0, flags A1000000, place 0
+- texture 1, flags 20000000, place 0
+- texture 1, flags A0010000, place 3
+- texture 1, flags A0800000, place 0
+- texture 0, flags A1000000, place 0
+- texture 2, flags A0000000, place 3
+- texture 1, flags 10000, place 3
+- texture 2, flags 800000, place 3
+- texture 0, flags 1000000, place 1
+- texture 2, flags 0, place 2
+- texture 1, flags 80010000, place 4
+- texture 0, flags 80800000, place 3
+- texture 1, flags 81000000, place 0
+- texture 3, flags 80000000, place 0
+- texture 1, flags 20010000, place 0
+- texture 2, flags 20800000, place 0
+- texture 2, flags 21000000, place 2
+- texture 1, flags 20000000, place 4
+- texture 3, flags A0010000, place 0
+- texture 3, flags A0800000, place 4
+- texture 3, flags A1000000, place 4
+- texture 2, flags A0000000, place 2
+- texture 3, flags 10000, place 2
+- texture 2, flags 800000, place 3
+- texture 1, flags 1000000, place 1
+- texture 3, flags 0, place 2
+- texture 3, flags 80010000, place 0
+- texture 3, flags 80800000, place 0
+- texture 0, flags 81000000, place 4
+- texture 1, flags 80000000, place 1
+- texture 1, flags 20010000, place 3
+- texture 2, flags 20800000, place 2
+- texture 0, flags 21000000, place 2
+- texture 3, flags 20000000, place 4
+- texture 1, flags A0010000, place 2
+- texture 3, flags A0800000, place 3
+- texture 3, flags A1000000, place 2
+- texture 1, flags A0000000, place 2
+- texture 3, flags 10000, place 0
+- texture 1, flags 800000, place 0
+- texture 3, flags 1000000, place 1
+- texture 0, flags 0, place 4
+- texture 1, flags 80010000, place 3
+- texture 1, flags 80800000, place 2
+- texture 1, flags 81000000, place 4
+- texture 2, flags 80000000, place 3
+- texture 0, flags 20000000, place 3
+- texture 1, flags 20800000, place 3
+- texture 0, flags 21000000, place 4
+- texture 1, flags 20000000, place 4
+- texture 3, flags A0010000, place 3
+- texture 3, flags A0800000, place 4
+- texture 0, flags A1000000, place 2
+- texture 3, flags A0000000, place 4
+- texture 3, flags 10000, place 2
+- texture 3, flags 800000, place 0
+- texture 3, flags 1000000, place 0
+- texture 0, flags 0, place 0
+- texture 2, flags 80010000, place 0
+- texture 0, flags 80800000, place 2
+- texture 0, flags 81000000, place 1
+- texture 0, flags 80000000, place 3
+- texture 2, flags 20010000, place 2
+- texture 1, flags 20800000, place 1
+- texture 1, flags 21000000, place 1
+- texture 2, flags 20000000, place 4
+- texture 2, flags A0010000, place 4
+- texture 2, flags A0800000, place 4
+- texture 3, flags A1000000, place 4
+- texture 0, flags A0000000, place 1
+- texture 2, flags 10000, place 3
+- texture 0, flags 800000, place 3
+- texture 0, flags 1000000, place 0
+- texture 2, flags 0, place 3
+- texture 3, flags A0010000, place 0
+- texture 3, flags 80800000, place 1
+- texture 2, flags 81000000, place 2
+- texture 1, flags 80000000, place 0
+- texture 1, flags 20010000, place 1
+- texture 0, flags 20800000, place 2
+- texture 0, flags 21000000, place 2
+- texture 1, flags 20000000, place 4
+- texture 3, flags A0010000, place 1
+- texture 0, flags A0800000, place 1
+- texture 0, flags A1000000, place 4
+- texture 2, flags A0000000, place 4
+- the cases run 1008 of 1010 instructions
+- not run: 8c076f6e-8c076f70 (2)
+- 105 cases compared without the values the original took from frame words it never set
+
+### FUN_8c077438 (`8C077438`, 174 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 20 development and 20 holdout cases, in `tests/kamui_hand/FUN_8c077438.json`
+- index 18, the same, place 0
+- index 82, another, place 1
+- index 90, another, place 3
+- index 65, the same, place -1
+- index 28, another, place 2
+- index 15, another, place 0
+- index 88, the same, place 1
+- index 55, another, place 3
+- index 95, another, place -1
+- index 3, the same, place 2
+- index 26, another, place 0
+- index 14, another, place 1
+- index 72, the same, place 3
+- index 7, another, place -1
+- index 83, another, place 2
+- index 39, the same, place 0
+- index 42, another, place 1
+- index 57, another, place 3
+- index 19, the same, place -1
+- index 94, another, place 2
+- index 8, the same, place 0
+- index 53, another, place 1
+- index 71, another, place 3
+- index 73, the same, place -1
+- index 43, another, place 2
+- index 41, another, place 0
+- index 23, the same, place 1
+- index 38, another, place 3
+- index 10, another, place -1
+- index 1, the same, place 2
+- index 83, another, place 0
+- index 80, another, place 1
+- index 39, the same, place 3
+- index 40, another, place -1
+- index 9, another, place 2
+- index 49, the same, place 0
+- index 38, another, place 1
+- index 76, another, place 3
+- index 16, the same, place -1
+- index 4, another, place 2
+- the cases run 87 of 87 instructions
+
 ### FUN_8c077508 (`8C077508`, 78 bytes, `sdk/shinobi/gen_ba.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_ba/FUN_8c077508.json`
 - case 81
@@ -69303,6 +70577,50 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 51
 - the cases run 52 of 52 instructions
 
+### FUN_8c0785c8 (`8C0785C8`, 168 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 20 development and 20 holdout cases, in `tests/kamui_hand/FUN_8c0785c8.json`
+- stage01.pvr
+- abc.x
+- pic.raw
+- tex7.pvz
+- bg.vq1
+- stage01.pvr
+- abc.x
+- pic.raw
+- tex7.pvz
+- bg.vq1
+- stage01.pvr
+- abc.x
+- pic.raw
+- tex7.pvz
+- bg.vq1
+- stage01.pvr
+- abc.x
+- pic.raw
+- tex7.pvz
+- bg.vq1
+- stage01.pvr
+- abc.x
+- pic.raw
+- tex7.pvz
+- bg.vq1
+- stage01.pvr
+- abc.x
+- pic.raw
+- tex7.pvz
+- bg.vq1
+- stage01.pvr
+- abc.x
+- pic.raw
+- tex7.pvz
+- bg.vq1
+- stage01.pvr
+- abc.x
+- pic.raw
+- tex7.pvz
+- bg.vq1
+- the cases run 84 of 84 instructions
+
 ### FUN_8c078670 (`8C078670`, 302 bytes, `sdk/shinobi/gen_dp.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_dp/FUN_8c078670.json`
 - case 0
@@ -69823,6 +71141,19 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 89
 - case 92
 - the cases run 2 of 2 instructions
+
+### FUN_8c078e54 (`8C078E54`, 62 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 4 development and 4 holdout cases, in `tests/kamui_hand/FUN_8c078e54.json`
+- colour 1
+- colour 2
+- colour 3
+- colour 4
+- colour 1
+- colour 2
+- colour 3
+- colour 4
+- the cases run 29 of 31 instructions
+- not run: 8c078e6a-8c078e6c (2)
 
 ### FUN_8c078e92 (`8C078E92`, 6 bytes, `sdk/kamui/gen_h.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_h/FUN_8c078e92.json`
@@ -72111,6 +73442,17 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 19 of 22 instructions
 - not run: 8c0882c6-8c0882ca (3)
 
+### FUN_8c0882cc (`8C0882CC`, 38 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 4 development and 3 holdout cases, in `tests/kamui_hand/FUN_8c0882cc.json`
+- entry 0
+- entry 4095
+- entry 4096
+- entry 965
+- entry 0
+- entry 4095
+- entry 4096
+- the cases run 19 of 19 instructions
+
 ### FUN_8c0882f2 (`8C0882F2`, 36 bytes, `sdk/kamui/gen_br.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_br/FUN_8c0882f2.json`
 - case 1
@@ -72393,6 +73735,17 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 99
 - the cases run 19 of 22 instructions
 - not run: 8c088bee-8c088bf2 (3)
+
+### FUN_8c088c20 (`8C088C20`, 38 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 4 development and 3 holdout cases, in `tests/kamui_hand/FUN_8c088c20.json`
+- entry 0
+- entry 1023
+- entry 1024
+- entry 241
+- entry 0
+- entry 1023
+- entry 1024
+- the cases run 19 of 19 instructions
 
 ### FUN_8c088c46 (`8C088C46`, 18 bytes, `sdk/kamui/gen_h.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_h/FUN_8c088c46.json`
@@ -74222,6 +75575,19 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 92
 - the cases run 4 of 4 instructions
 
+### _INITSCT (`8C05F8D8`, 90 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 5 development and 4 holdout cases, in `tests/sdk_hand/_INITSCT.json`
+- 1 words, 4, 0 and 2 bytes
+- 3 words, 0, 1 and 1 bytes
+- 0 words, 3, 1 and 0 bytes
+- 4 words, 0, 4 and 3 bytes
+- 2 words, 3, 0 and 3 bytes
+- 0 words, 0, 0 and 2 bytes
+- 0 words, 3, 4 and 1 bytes
+- 1 words, 2, 4 and 1 bytes
+- 4 words, 4, 0 and 1 bytes
+- the cases run 45 of 45 instructions
+
 ### _add (`8C055948`, 66 bytes, `src/gen_bp.c`)
 - equivalent on 1 development and 0 holdout cases, in `tests/gen_bp/_add.json`
 - rescue: flips 8C05597E
@@ -74348,6 +75714,15 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 51
 - the cases run 17 of 17 instructions
 
+### _div64 (`8C0553BC`, 402 bytes, `src/libc_hand.c`)
+- equivalent on 3 development and 2 holdout cases, in `tests/libc_hand/_div64.json`
+- 8000000000000000 / 8000000000000000, 0 shifts
+- 80000000000003e7 / 8000000000003039, 1 shifts
+- 0 / 8000000000000000, 0 shifts
+- ca14876aeaff1a09 / 8512bd1311072231, 0 shifts
+- 8000000000000000 / ffffffffffffffff, 1 shifts
+- the cases run 189 of 189 instructions
+
 ### _duchek (`8C055550`, 58 bytes, `src/gen_bk.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bk/_duchek.json`
 - case 0
@@ -74469,6 +75844,23 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 44
 - the cases run 112 of 121 instructions
 - not run: 8c0559c2-8c0559c6 (3), 8c0559cc (1), 8c0559f4 (1), 8c055a08-8c055a0e (4)
+
+### _its (`8C0547C8`, 278 bytes, `src/libc_hand.c`)
+- equivalent on 8 development and 5 holdout cases, in `tests/libc_hand/_its.json`
+- 0 in 1 digits
+- 5 in 1 digits
+- 1234 in 4 digits
+- 1000 in 4 digits
+- 1234567 in 9 digits
+- 99999999 in 8 digits
+- 1000000000000000 in 16 digits
+- 0 in 0 digits
+- 241 in 3 digits
+- 318031 in 6 digits
+- 790717077191 in 12 digits
+- 8626705508078249 in 16 digits
+- 12984812082840410 in 17 digits
+- the cases run 139 of 139 instructions
 
 ### _lsft (`8C0555B0`, 68 bytes, `src/gen_bl.c`)
 - equivalent on 1 development and 0 holdout cases, in `tests/gen_bl/_lsft.json`
@@ -75095,6 +76487,138 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 99
 - the cases run 62 of 62 instructions
 
+### _sub (`8C0551B8`, 118 bytes, `src/libc_hand.c`)
+- equivalent on 64 development and 64 holdout cases, in `tests/libc_hand/_sub.json`
+- 0 bytes, carry 0
+- 0 bytes, carry 1
+- 0 bytes, carry 0
+- 0 bytes, carry 1
+- 0 bytes, carry 0
+- 0 bytes, carry 1
+- 0 bytes, carry 0
+- 0 bytes, carry 1
+- 1 bytes, carry 0
+- 1 bytes, carry 1
+- 1 bytes, carry 0
+- 1 bytes, carry 1
+- 1 bytes, carry 0
+- 1 bytes, carry 1
+- 1 bytes, carry 0
+- 1 bytes, carry 1
+- 2 bytes, carry 0
+- 2 bytes, carry 1
+- 2 bytes, carry 0
+- 2 bytes, carry 1
+- 2 bytes, carry 0
+- 2 bytes, carry 1
+- 2 bytes, carry 0
+- 2 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 0 bytes, carry 0
+- 0 bytes, carry 1
+- 0 bytes, carry 0
+- 0 bytes, carry 1
+- 0 bytes, carry 0
+- 0 bytes, carry 1
+- 0 bytes, carry 0
+- 0 bytes, carry 1
+- 1 bytes, carry 0
+- 1 bytes, carry 1
+- 1 bytes, carry 0
+- 1 bytes, carry 1
+- 1 bytes, carry 0
+- 1 bytes, carry 1
+- 1 bytes, carry 0
+- 1 bytes, carry 1
+- 2 bytes, carry 0
+- 2 bytes, carry 1
+- 2 bytes, carry 0
+- 2 bytes, carry 1
+- 2 bytes, carry 0
+- 2 bytes, carry 1
+- 2 bytes, carry 0
+- 2 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 12 bytes, carry 0
+- 12 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- 8 bytes, carry 0
+- 8 bytes, carry 1
+- the cases run 59 of 59 instructions
+
 ### _unpack (`8C055264`, 240 bytes, `src/gen_ee.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_ee/_unpack.json`
 - case 14
@@ -75656,6 +77180,17 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 43
 - the cases run 152 of 152 instructions
 
+### buExit (`8C0640EA`, 114 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 4 development and 3 holdout cases, in `tests/fiber_hand/buExit.json`
+- busy at 0
+- busy at 1
+- busy at 2
+- busy at 3
+- busy at 0
+- busy at 1
+- busy at 2
+- the cases run 26 of 26 instructions
+
 ### buExitForce (`8C0640CC`, 30 bytes, `sdk/shinobi/gen_b.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_b/buExitForce.json`
 - case 0
@@ -75817,6 +77352,69 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 28 of 31 instructions
 - not run: 8c08e06c-8c08e070 (3)
 
+### buFbrEndFiber (`8C08E092`, 58 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 2 development and 2 holdout cases, in `tests/fiber_hand/buFbrEndFiber.json`
+- ends
+- ends
+- ends
+- ends
+- the cases run 8 of 8 instructions
+
+### buFbrExecFiberServer (`8C08E19C`, 206 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 20 development and 20 holdout cases, in `tests/fiber_hand/buFbrExecFiberServer.json`
+- 0 fibers
+- 1 fibers
+- 4 fibers
+- 6 fibers
+- 5 fibers
+- 0 fibers
+- 1 fibers
+- 4 fibers
+- 6 fibers
+- 5 fibers
+- 0 fibers
+- 1 fibers
+- 4 fibers
+- 6 fibers
+- 5 fibers
+- 0 fibers
+- 1 fibers
+- 4 fibers
+- 6 fibers
+- 5 fibers
+- 0 fibers
+- 1 fibers
+- 4 fibers
+- 6 fibers
+- 5 fibers
+- 0 fibers
+- 1 fibers
+- 4 fibers
+- 6 fibers
+- 5 fibers
+- 0 fibers
+- 1 fibers
+- 4 fibers
+- 6 fibers
+- 5 fibers
+- 0 fibers
+- 1 fibers
+- 4 fibers
+- 6 fibers
+- 5 fibers
+- the cases run 85 of 85 instructions
+
+### buFbrExit (`8C08E028`, 44 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 4 development and 3 holdout cases, in `tests/fiber_hand/buFbrExit.json`
+- servers 0
+- servers 1
+- servers 2
+- servers 3
+- servers 0
+- servers 1
+- servers 2
+- the cases run 22 of 22 instructions
+
 ### buFbrInit (`8C08DE74`, 32 bytes, `sdk/shinobi/gen_b.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_b/buFbrInit.json`
 - case 0
@@ -75937,6 +77535,32 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 75
 - the cases run 27 of 34 instructions
 - not run: 8c08e116-8c08e122 (7)
+
+### buFbrSleepFiber (`8C08E15A`, 62 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 8 development and 8 holdout cases, in `tests/fiber_hand/buFbrSleepFiber.json`
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- sleep
+- the cases run 31 of 31 instructions
+
+### buFbrSleepVFiber (`8C08E198`, 4 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 1 development and 1 holdout cases, in `tests/fiber_hand/buFbrSleepVFiber.json`
+- one frame
+- one frame
+- the cases run 2 of 2 instructions
 
 ### buFbrWakeupFiber (`8C08E13E`, 28 bytes, `sdk/shinobi/gen_b.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_b/buFbrWakeupFiber.json`
@@ -78790,6 +80414,21 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 135
 - the cases run 15 of 15 instructions
 
+### game_strcpy (`8C0533C4`, 16 bytes, `src/libc_hand.c`)
+- equivalent on 8 development and 3 holdout cases, in `tests/libc_hand/game_strcpy.json`
+- 0 bytes, at +0 from +0
+- 1 bytes, at +0 from +0
+- 3 bytes, at +0 from +0
+- 4 bytes, at +0 from +0
+- 11 bytes, at +0 from +0
+- 5 bytes, at +1 from +0
+- 7 bytes, at +0 from +3
+- 0 bytes, at +2 from +1
+- 12 bytes, at +0 from +0
+- 5 bytes, at +3 from +2
+- 2 bytes, at +1 from +1
+- the cases run 8 of 8 instructions
+
 ### game_strlen (`8C0534CC`, 16 bytes, `src/gen_g.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_g/game_strlen.json`
 - case 1
@@ -80512,6 +82151,14 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 115 of 130 instructions
 - not run: 8c06103c-8c061046 (6), 8c06104e-8c061050 (2), 8c061130-8c06113c (7)
 
+### gdFsInitOvl_8c062600 (`8C062600`, 28 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 2 development and 2 holdout cases, in `tests/fiber_hand/gdFsInitOvl_8c062600.json`
+- starts the overlay
+- starts the overlay
+- starts the overlay
+- starts the overlay
+- the cases run 14 of 14 instructions
+
 ### gdFsIsTrayOpenG (`8C061C98`, 52 bytes, `sdk/shinobi/gen_bm.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bm/gdFsIsTrayOpenG.json`
 - case 18
@@ -80913,6 +82560,38 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 57
 - case 97
 - the cases run 2 of 2 instructions
+
+### gdFsOpenG (`8C0614BC`, 120 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 16 development and 12 holdout cases, in `tests/sdk_hand/gdFsOpenG.json`
+- 0 handles, 0 in use, entry 3
+- 1 handles, 1 in use, entry 1
+- 2 handles, 0 in use, entry 0
+- 3 handles, 3 in use, entry 2
+- 4 handles, 4 in use, entry 3
+- 0 handles, 0 in use, entry 1
+- 1 handles, 1 in use, entry 0
+- 2 handles, 0 in use, entry 2
+- 3 handles, 2 in use, entry 3
+- 4 handles, 4 in use, entry 1
+- 0 handles, 0 in use, entry 0
+- 1 handles, 0 in use, entry 2
+- 2 handles, 2 in use, entry 3
+- 3 handles, 2 in use, entry 1
+- 4 handles, 0 in use, entry 0
+- 0 handles, 0 in use, entry 2
+- 0 handles, 0 in use, entry 3
+- 1 handles, 0 in use, entry 1
+- 2 handles, 0 in use, entry 0
+- 3 handles, 3 in use, entry 2
+- 4 handles, 2 in use, entry 3
+- 0 handles, 0 in use, entry 1
+- 1 handles, 1 in use, entry 0
+- 2 handles, 1 in use, entry 2
+- 3 handles, 2 in use, entry 3
+- 4 handles, 4 in use, entry 1
+- 0 handles, 0 in use, entry 0
+- 1 handles, 0 in use, entry 2
+- the cases run 60 of 60 instructions
 
 ### gdFsOpenRange (`8C0626EC`, 24 bytes, `sdk/shinobi/gen_b.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_b/gdFsOpenRange.json`
@@ -81699,6 +83378,42 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - rescue: empty case
 - the cases run 35 of 73 instructions
 - not run: 8c061d0a-8c061d24 (14), 8c061d2a-8c061d58 (24)
+
+### gd_same_string (`8C06C814`, 34 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 16 development and 16 holdout cases, in `tests/sdk_hand/gd_same_string.json`
+- 0 and 0 bytes
+- 1 and 1 bytes
+- 5 and 5 bytes
+- 9 and 9 bytes
+- 0 and 1 bytes
+- 1 and 2 bytes
+- 5 and 6 bytes
+- 9 and 10 bytes
+- 0 and 0 bytes
+- 1 and 0 bytes
+- 5 and 4 bytes
+- 9 and 8 bytes
+- 0 and 1 bytes
+- 1 and 1 bytes
+- 5 and 5 bytes
+- 9 and 9 bytes
+- 0 and 0 bytes
+- 1 and 1 bytes
+- 5 and 5 bytes
+- 9 and 9 bytes
+- 0 and 1 bytes
+- 1 and 2 bytes
+- 5 and 6 bytes
+- 9 and 10 bytes
+- 0 and 0 bytes
+- 1 and 0 bytes
+- 5 and 4 bytes
+- 9 and 8 bytes
+- 0 and 1 bytes
+- 1 and 1 bytes
+- 5 and 5 bytes
+- 9 and 9 bytes
+- the cases run 17 of 17 instructions
 
 ### get_data (`8C083126`, 72 bytes, `sdk/shinobi/gen_bf.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bf/get_data.json`
@@ -83155,6 +84870,16 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 137
 - the cases run 46 of 46 instructions
 
+### kdSetBlockRead (`8C06EC68`, 44 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 3 development and 3 holdout cases, in `tests/fiber_hand/kdSetBlockRead.json`
+- server 0
+- server 1
+- server 0
+- server 0
+- server 1
+- server 0
+- the cases run 22 of 22 instructions
+
 ### kdSetBlockReadEx (`8C06F494`, 96 bytes, `sdk/shinobi/gen_au.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_au/kdSetBlockReadEx.json`
 - case 0
@@ -83194,6 +84919,16 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 57
 - case 66
 - the cases run 48 of 48 instructions
+
+### kdSetBlockWrite (`8C06EC94`, 52 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 3 development and 3 holdout cases, in `tests/fiber_hand/kdSetBlockWrite.json`
+- server 0
+- server 1
+- server 0
+- server 0
+- server 1
+- server 0
+- the cases run 26 of 26 instructions
 
 ### kdSetBlockWriteEx (`8C06F4F4`, 132 bytes, `sdk/shinobi/gen_ae.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_ae/kdSetBlockWriteEx.json`
@@ -83715,6 +85450,16 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 63
 - the cases run 46 of 46 instructions
 
+### kdSetGetLastError (`8C06ECC8`, 44 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 3 development and 3 holdout cases, in `tests/fiber_hand/kdSetGetLastError.json`
+- server 0
+- server 1
+- server 0
+- server 0
+- server 1
+- server 0
+- the cases run 22 of 22 instructions
+
 ### kdSetGetLastErrorEx (`8C06F578`, 96 bytes, `sdk/shinobi/gen_au.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_au/kdSetGetLastErrorEx.json`
 - case 0
@@ -84154,6 +85899,14 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 42
 - case 96
 - the cases run 6 of 6 instructions
+
+### kdVbOverHandler (`8C06E3BA`, 110 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 2 development and 2 holdout cases, in `tests/sdk_hand/kdVbOverHandler.json`
+- counts
+- counts
+- counts
+- counts
+- the cases run 17 of 17 instructions
 
 ### kmActivateFrameBuffer (`8C07A2F6`, 446 bytes, `sdk/kamui/gen_cs.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_cs/kmActivateFrameBuffer.json`
@@ -84717,6 +86470,22 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 67
 - the cases run 15 of 15 instructions
 
+### kmChangeContextSuperSample (`8C07E55A`, 88 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 6 development and 6 holdout cases, in `tests/kamui_hand/kmChangeContextSuperSample.json`
+- off
+- on
+- off
+- on
+- off
+- on
+- off
+- on
+- off
+- on
+- off
+- on
+- the cases run 19 of 19 instructions
+
 ### kmChangeContextUserClipMode (`8C07E676`, 106 bytes, `sdk/kamui/gen_ao.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_ao/kmChangeContextUserClipMode.json`
 - case 0
@@ -85164,6 +86933,23 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 41
 - the cases run 124 of 267 instructions
 - not run: 8c07a602-8c07a672 (57), 8c07a6e0-8c07a728 (37), 8c07a738-8c07a75e (20), 8c07a764-8c07a78a (20), 8c07a7e0-8c07a7f0 (9)
+
+### kmFlushVertexBuffer (`8C07EB40`, 124 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 6 development and 6 holdout cases, in `tests/kamui_hand/kmFlushVertexBuffer.json`
+- list 0, 64 bytes
+- list 1, -5 bytes
+- list 2, 0 bytes
+- list 3, 4097 bytes
+- list 4, 30 bytes
+- list 0, 64 bytes
+- list 0, 64 bytes
+- list 1, -5 bytes
+- list 2, 0 bytes
+- list 3, 4097 bytes
+- list 4, 30 bytes
+- list 0, 64 bytes
+- the cases run 62 of 62 instructions
+- 2 cases compared without the values the original took from frame words it never set
 
 ### kmFreeTexture (`8C07C308`, 36 bytes, `sdk/kamui/gen_br.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_br/kmFreeTexture.json`
@@ -87696,6 +89482,15 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 103
 - the cases run 3 of 3 instructions
 
+### kmStopDisplayFrameBuffer_8c0794a0 (`8C0794A0`, 92 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 2 development and 3 holdout cases, in `tests/kamui_hand/kmStopDisplayFrameBuffer_8c0794a0.json`
+- waits for the blank
+- waits for the blank
+- waits for the blank
+- waits for the blank
+- waits for the blank
+- the cases run 46 of 46 instructions
+
 ### kmUseAnotherModifier (`8C079D60`, 38 bytes, `sdk/kamui/gen_br.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_br/kmUseAnotherModifier.json`
 - case 0
@@ -88660,6 +90455,121 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 41
 - the cases run 188 of 253 instructions
 - not run: 8c07d23c-8c07d23e (2), 8c07d340-8c07d3bc (63)
+
+### kmiCreateRegionArray (`8C08B040`, 1714 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 60 development and 50 holdout cases, in `tests/kamui_hand/kmiCreateRegionArray.json`
+- 1 by 3, flags 0, order 0
+- 2 by 3, flags 32, order 1
+- 3 by 1, flags 160, order 0
+- 3 by 3, flags 128, order 1
+- 2 by 3, flags 32, order 2
+- 1 by 2, flags 40, order 0
+- 3 by 1, flags 0, order 1
+- 0 by 2, flags 32, order 0
+- 1 by 1, flags 160, order 1
+- 2 by 1, flags 128, order 2
+- 1 by 1, flags 32, order 0
+- 2 by 1, flags 40, order 1
+- 1 by 2, flags 0, order 0
+- 3 by 1, flags 32, order 1
+- 1 by 2, flags 160, order 2
+- 3 by 2, flags 128, order 0
+- 1 by 3, flags 32, order 1
+- 3 by 3, flags 40, order 0
+- 2 by 1, flags 0, order 1
+- 2 by 1, flags 32, order 2
+- 3 by 1, flags 160, order 0
+- 3 by 3, flags 128, order 1
+- 1 by 3, flags 32, order 0
+- 3 by 3, flags 40, order 1
+- 2 by 3, flags 0, order 2
+- 2 by 3, flags 32, order 0
+- 1 by 1, flags 160, order 1
+- 3 by 1, flags 128, order 0
+- 3 by 3, flags 32, order 1
+- 2 by 3, flags 40, order 2
+- 2 by 3, flags 0, order 0
+- 2 by 3, flags 32, order 1
+- 2 by 2, flags 160, order 0
+- 3 by 2, flags 128, order 1
+- 2 by 1, flags 32, order 2
+- 2 by 2, flags 40, order 0
+- 0 by 3, flags 0, order 1
+- 1 by 2, flags 32, order 0
+- 2 by 1, flags 160, order 1
+- 1 by 3, flags 128, order 2
+- 2 by 1, flags 32, order 0
+- 3 by 3, flags 40, order 1
+- 1 by 3, flags 0, order 0
+- 3 by 3, flags 32, order 1
+- 3 by 3, flags 160, order 2
+- 2 by 3, flags 128, order 0
+- 3 by 1, flags 32, order 1
+- 3 by 3, flags 40, order 0
+- 3 by 2, flags 0, order 1
+- 3 by 1, flags 32, order 2
+- 3 by 1, flags 160, order 0
+- 3 by 3, flags 128, order 1
+- 3 by 1, flags 32, order 0
+- 2 by 3, flags 40, order 1
+- 1 by 3, flags 0, order 2
+- 3 by 1, flags 32, order 0
+- 2 by 1, flags 160, order 1
+- 1 by 3, flags 128, order 0
+- 1 by 3, flags 32, order 1
+- 3 by 3, flags 40, order 2
+- 1 by 1, flags 0, order 0
+- 3 by 1, flags 32, order 1
+- 3 by 2, flags 160, order 0
+- 1 by 3, flags 128, order 1
+- 3 by 1, flags 32, order 2
+- 2 by 3, flags 40, order 0
+- 1 by 1, flags 0, order 1
+- 0 by 3, flags 32, order 0
+- 2 by 1, flags 160, order 1
+- 1 by 2, flags 128, order 2
+- 2 by 1, flags 32, order 0
+- 2 by 1, flags 40, order 1
+- 2 by 3, flags 0, order 0
+- 3 by 3, flags 32, order 1
+- 3 by 2, flags 160, order 2
+- 1 by 3, flags 128, order 0
+- 3 by 2, flags 32, order 1
+- 2 by 1, flags 40, order 0
+- 2 by 1, flags 0, order 1
+- 2 by 2, flags 32, order 2
+- 3 by 3, flags 160, order 0
+- 2 by 2, flags 128, order 1
+- 3 by 1, flags 32, order 0
+- 2 by 1, flags 40, order 1
+- 3 by 2, flags 0, order 2
+- 3 by 1, flags 32, order 0
+- 1 by 1, flags 160, order 1
+- 1 by 1, flags 128, order 0
+- 2 by 1, flags 32, order 1
+- 3 by 3, flags 40, order 2
+- 3 by 1, flags 0, order 0
+- 3 by 1, flags 32, order 1
+- 1 by 2, flags 160, order 0
+- 2 by 1, flags 128, order 1
+- 3 by 3, flags 32, order 2
+- 2 by 3, flags 40, order 0
+- 0 by 2, flags 0, order 1
+- 1 by 3, flags 32, order 0
+- 3 by 1, flags 160, order 1
+- 3 by 3, flags 128, order 2
+- 1 by 2, flags 32, order 0
+- 1 by 1, flags 40, order 1
+- 3 by 2, flags 0, order 0
+- 2 by 1, flags 32, order 1
+- 2 by 1, flags 160, order 2
+- 3 by 1, flags 128, order 0
+- 3 by 2, flags 32, order 1
+- 1 by 3, flags 40, order 0
+- 3 by 1, flags 0, order 1
+- 3 by 3, flags 32, order 2
+- the cases run 647 of 647 instructions
+- 22 cases compared without the values the original took from frame words it never set
 
 ### kmiDACControl (`8C08C1C2`, 62 bytes, `sdk/kamui/gen_bj.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bj/kmiDACControl.json`
@@ -90050,6 +91960,27 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 48
 - case 130
 - the cases run 56 of 56 instructions
+
+### kmiInitializeDevice (`8C088EC2`, 714 bytes, `sdk/kamui/kamui_hand.c`)
+- equivalent on 13 development and 3 holdout cases, in `tests/kamui_hand/kmiInitializeDevice.json`
+- chip 17FD11DB revision 17, board 0
+- chip 17FD11DB revision 17, board 1
+- chip 17FD11DB revision 20, board 2
+- chip 17FD11DB revision 17, board 4
+- chip 17FD11DB revision 99, board 5
+- chip 17FD11DB revision 17, board 6
+- chip 17FD11DB revision 17, board 8
+- chip 17FD11DB revision 17, board 9
+- chip 17FD11DB revision 17, board 3
+- chip 17FD11DB revision 17, board 77
+- chip 17FD11DB revision 1, board 0, an older chip: stays
+- chip 17FD11DB revision 5, board 0, an older chip: stays
+- chip 5 revision 17, board 0, an older chip: stays
+- chip 17FD11DB revision 17, board 4
+- chip 17FD11DB revision 17, board 3
+- chip 17FD11DB revision 5, board 0, an older chip: stays
+- the cases run 227 of 236 instructions
+- not run: 8c08915c (1), 8c08917c-8c08918a (8)
 
 ### kmiInitializeDriver (`8C0892C4`, 738 bytes, `sdk/kamui/gen_bz.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bz/kmiInitializeDriver.json`
@@ -96297,6 +98228,14 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 151
 - the cases run 13 of 13 instructions
 
+### pdExecPeripheralServer (`8C062C52`, 50 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 2 development and 2 holdout cases, in `tests/fiber_hand/pdExecPeripheralServer.json`
+- mode 0
+- mode 1
+- mode 0
+- mode 1
+- the cases run 6 of 6 instructions
+
 ### pdExecPeripheralServerUser (`8C062C84`, 212 bytes, `sdk/shinobi/gen_el.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_el/pdExecPeripheralServerUser.json`
 - case 0
@@ -96818,6 +98757,12 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 115
 - case 116
 - the cases run 19 of 19 instructions
+
+### pdGunSetCallback (`8C062F10`, 16 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 1 development and 1 holdout cases, in `tests/sdk_hand/pdGunSetCallback.json`
+- a callback
+- none
+- the cases run 3 of 3 instructions
 
 ### pdGunSetFlashColor (`8C062E64`, 12 bytes, `sdk/shinobi/gen_i.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_i/pdGunSetFlashColor.json`
@@ -99415,6 +101360,42 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 61 of 253 instructions
 - not run: 8c08d4c4-8c08d558 (75), 8c08d588-8c08d670 (117)
 
+### sdPstmGetCurAdr (`8C08F784`, 204 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 18 development and 14 holdout cases, in `tests/sdk_hand/sdPstmGetCurAdr.json`
+- mode 0
+- mode 1
+- mode 2
+- mode 3
+- mode 4
+- mode 0
+- mode 1
+- mode 2
+- mode 3
+- mode 4
+- mode 0
+- mode 1
+- mode 2
+- mode 3
+- mode 4
+- mode 0
+- mode 1
+- mode 2
+- mode 0
+- mode 1
+- mode 2
+- mode 3
+- mode 4
+- mode 0
+- mode 1
+- mode 2
+- mode 3
+- mode 4
+- mode 0
+- mode 1
+- mode 2
+- mode 3
+- the cases run 102 of 102 instructions
+
 ### sdPstmIsTransferWaveData (`8C08E35C`, 308 bytes, `sdk/shinobi/gen_dp.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_dp/sdPstmIsTransferWaveData.json`
 - case 1
@@ -100541,6 +102522,30 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 38 of 41 instructions
 - not run: 8c070d44-8c070d48 (3)
 
+### search_fat_dir (`8C070C7E`, 102 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 12 development and 8 holdout cases, in `tests/sdk_hand/search_fat_dir.json`
+- port 0, answers (5, 0)
+- port 1, answers (0, 7)
+- port 2, answers (-1, 9)
+- port 3, answers (-1, -1)
+- port 0, answers (0, 0)
+- port 1, answers (-3, 0)
+- port 2, answers (5, 0)
+- port 3, answers (0, 7)
+- port 0, answers (-1, 9)
+- port 1, answers (-1, -1)
+- port 2, answers (0, 0)
+- port 3, answers (-3, 0)
+- port 0, answers (5, 0)
+- port 1, answers (0, 7)
+- port 2, answers (-1, 9)
+- port 3, answers (-1, -1)
+- port 0, answers (0, 0)
+- port 1, answers (-3, 0)
+- port 2, answers (5, 0)
+- port 3, answers (0, 7)
+- the cases run 51 of 51 instructions
+
 ### search_fat_free (`8C072A30`, 82 bytes, `sdk/shinobi/gen_bf.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bf/search_fat_free.json`
 - case 0
@@ -101325,6 +103330,62 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 10 of 35 instructions
 - not run: 8c0651d2-8c065202 (25)
 
+### syCfgGetLanguage (`8C06510C`, 94 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 14 development and 14 holdout cases, in `tests/sdk_hand/syCfgGetLanguage.json`
+- language 255
+- language 0
+- language 3
+- language 255
+- language 1
+- language 255
+- language 255
+- language 0
+- language 3
+- language 255
+- language 1
+- language 255
+- language 255
+- language 0
+- language 255
+- language 0
+- language 3
+- language 255
+- language 1
+- language 255
+- language 255
+- language 0
+- language 3
+- language 255
+- language 1
+- language 255
+- language 255
+- language 0
+- the cases run 47 of 47 instructions
+
+### syCfgGetSoundMode (`8C06508E`, 78 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 10 development and 10 holdout cases, in `tests/sdk_hand/syCfgGetSoundMode.json`
+- mode 0
+- mode 1
+- mode 2
+- mode 255
+- mode 0
+- mode 1
+- mode 127
+- mode 0
+- mode 1
+- mode 2
+- mode 0
+- mode 1
+- mode 2
+- mode 255
+- mode 0
+- mode 1
+- mode 127
+- mode 0
+- mode 1
+- mode 2
+- the cases run 39 of 39 instructions
+
 ### syCfgIIDCheckSum (`8C065240`, 68 bytes, `sdk/shinobi/gen_bf.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bf/syCfgIIDCheckSum.json`
 - case 11
@@ -101405,6 +103466,26 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 111
 - case 82
 - the cases run 9 of 9 instructions
+
+### syCfgSetSoundMode (`8C065058`, 54 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 10 development and 6 holdout cases, in `tests/sdk_hand/syCfgSetSoundMode.json`
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- set
+- the cases run 27 of 27 instructions
 
 ### syChainAddHandler (`8C06D630`, 430 bytes, `sdk/shinobi/gen_cv.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_cv/syChainAddHandler.json`
@@ -101487,6 +103568,130 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 159
 - the cases run 24 of 85 instructions
 - not run: 8c06d894-8c06d90c (61)
+
+### syChainDeleteHandler (`8C06D938`, 362 bytes, `sdk/shinobi/vmsfs_hand.c`)
+- equivalent on 60 development and 60 holdout cases, in `tests/vmsfs_hand/syChainDeleteHandler.json`
+- handler 56 after node 255, next 0
+- handler 232 first at 144, next 0
+- handler 16 first at 144, next 0
+- handler 225 first at 144, next 8C4E48C8
+- handler 38 after node 255, next 0
+- handler 39 first at 146, next 0
+- handler 12 first at 146, next 8C4E48C8
+- handler 74 first at 146, next 0
+- handler 15 after node 255, next 8C4E48C8
+- handler 52 first at 162, next 0
+- handler 171 first at 162, next 0
+- handler 31 first at 162, next 0
+- handler 52 after node 192, next 0
+- handler 30 first at 170, next 0
+- handler 244 first at 170, next 8C4E48C8
+- handler 57 first at 170, next 0
+- handler 183 after node 255, next 0
+- handler 224 first at 176, next 0
+- handler 185 first at 176, next 0
+- handler 186 first at 176, next 0
+- handler 196 after node 255, next 0
+- handler 92 first at 182, next 0
+- handler 196 first at 182, next 8C4E48C8
+- handler 223 first at 182, next 8C4E48C8
+- handler 98 after node 1, next 8C4E48C8
+- handler 110 first at 190, next 0
+- handler 213 first at 190, next 0
+- handler 225 first at 190, next 0
+- handler 234 after node 155, next 0
+- handler 30 first at 40, next 0
+- handler 19 first at 40, next 0
+- handler 227 first at 40, next 0
+- handler 137 after node 255, next 0
+- handler 194 first at 64, next 0
+- handler 105 first at 64, next 0
+- handler 94 first at 64, next 0
+- handler 81 after node 255, next 0
+- handler 131 first at 160, next 0
+- handler 95 first at 160, next 0
+- handler 78 first at 160, next 0
+- handler 78 after node 33, next 8C4E48C8
+- handler 183 first at 174, next 0
+- handler 39 first at 174, next 0
+- handler 118 first at 174, next 8C4E48C8
+- handler 161 after node 1, next 0
+- handler 21 first at 144, next 0
+- handler 65 first at 144, next 0
+- handler 92 first at 144, next 8C4E48C8
+- handler 81 after node 255, next 0
+- handler 80 first at 146, next 0
+- handler 110 first at 146, next 0
+- handler 141 first at 146, next 0
+- handler 227 after node 1, next 0
+- handler 217 first at 162, next 0
+- handler 176 first at 162, next 0
+- handler 18 first at 162, next 8C4E48C8
+- handler 48 after node 1, next 0
+- handler 253 first at 170, next 0
+- handler 186 first at 170, next 0
+- handler 167 first at 170, next 0
+- handler 40 after node 242, next 8C4E48C8
+- handler 3 first at 144, next 0
+- handler 134 first at 144, next 8C4E48C8
+- handler 197 first at 144, next 0
+- handler 235 after node 98, next 0
+- handler 43 first at 146, next 0
+- handler 64 first at 146, next 8C4E48C8
+- handler 31 first at 146, next 0
+- handler 55 after node 1, next 0
+- handler 79 first at 162, next 0
+- handler 25 first at 162, next 0
+- handler 112 first at 162, next 0
+- handler 248 after node 1, next 8C4E48C8
+- handler 181 first at 170, next 0
+- handler 50 first at 170, next 0
+- handler 146 first at 170, next 8C4E48C8
+- handler 63 after node 162, next 0
+- handler 56 first at 176, next 0
+- handler 36 first at 176, next 8C4E48C8
+- handler 21 first at 176, next 0
+- handler 228 after node 1, next 8C4E48C8
+- handler 92 first at 182, next 0
+- handler 122 first at 182, next 0
+- handler 208 first at 182, next 0
+- handler 234 after node 115, next 0
+- handler 130 first at 190, next 0
+- handler 140 first at 190, next 8C4E48C8
+- handler 214 first at 190, next 0
+- handler 7 after node 1, next 8C4E48C8
+- handler 85 first at 40, next 0
+- handler 63 first at 40, next 0
+- handler 213 first at 40, next 0
+- handler 63 after node 255, next 0
+- handler 74 first at 64, next 0
+- handler 176 first at 64, next 0
+- handler 170 first at 64, next 0
+- handler 112 after node 169, next 8C4E48C8
+- handler 118 first at 160, next 0
+- handler 246 first at 160, next 0
+- handler 85 first at 160, next 8C4E48C8
+- handler 247 after node 1, next 8C4E48C8
+- handler 241 first at 174, next 0
+- handler 179 first at 174, next 8C4E48C8
+- handler 104 first at 174, next 8C4E48C8
+- handler 96 after node 255, next 0
+- handler 250 first at 144, next 0
+- handler 240 first at 144, next 0
+- handler 251 first at 144, next 8C4E48C8
+- handler 24 after node 255, next 0
+- handler 122 first at 146, next 0
+- handler 12 first at 146, next 8C4E48C8
+- handler 170 first at 146, next 0
+- handler 251 after node 255, next 0
+- handler 101 first at 162, next 0
+- handler 214 first at 162, next 8C4E48C8
+- handler 157 first at 162, next 0
+- handler 153 after node 152, next 0
+- handler 193 first at 170, next 0
+- handler 182 first at 170, next 8C4E48C8
+- handler 118 first at 170, next 8C4E48C8
+- the cases run 157 of 157 instructions
 
 ### syChainInit (`8C06D5E0`, 80 bytes, `sdk/shinobi/gen_ba.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_ba/syChainInit.json`
@@ -104506,126 +106711,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 38
 - the cases run 2 of 2 instructions
 
-### thunk_FUN_8c06c820 (`8C06C814`, 4 bytes, `sdk/shinobi/gen_i.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_i/thunk_FUN_8c06c820.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 105
-- case 46
-- case 57
-- case 44
-- case 55
-- case 62
-- case 70
-- case 82
-- case 116
-- case 42
-- case 92
-- case 73
-- case 91
-- case 41
-- case 90
-- case 74
-- case 89
-- case 93
-- the cases run 2 of 2 instructions
-
-### thunk_FUN_8c07428c (`8C07427C`, 4 bytes, `sdk/kamui/gen_h.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_h/thunk_FUN_8c07428c.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 37
-- case 50
-- case 102
-- case 89
-- case 43
-- case 68
-- case 45
-- case 114
-- case 104
-- case 108
-- case 48
-- case 62
-- case 116
-- case 41
-- case 119
-- case 84
-- case 39
-- case 63
-- the cases run 2 of 2 instructions
-
-### thunk_FUN_8c0742be (`8C0742B4`, 4 bytes, `sdk/kamui/gen_h.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_h/thunk_FUN_8c0742be.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 79
-- case 108
-- case 103
-- case 60
-- case 92
-- case 52
-- case 102
-- case 40
-- case 106
-- case 39
-- case 111
-- case 118
-- case 41
-- case 62
-- case 71
-- case 97
-- case 101
-- case 107
-- the cases run 2 of 2 instructions
-
 ### trigger (`8C06E812`, 202 bytes, `sdk/shinobi/gen_el.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_el/trigger.json`
 - case 0
@@ -104667,6 +106752,54 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 42 of 84 instructions
 - not run: 8c06e84a-8c06e89c (42)
 
+### vms_copy_bytes (`8C0742B4`, 20 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 8 development and 8 holdout cases, in `tests/sdk_hand/vms_copy_bytes.json`
+- 0 bytes
+- 1 bytes
+- 12 bytes
+- 7 bytes
+- -3 bytes
+- 0 bytes
+- 1 bytes
+- 12 bytes
+- 0 bytes
+- 1 bytes
+- 12 bytes
+- 7 bytes
+- -3 bytes
+- 0 bytes
+- 1 bytes
+- 12 bytes
+- the cases run 10 of 10 instructions
+
+### vms_same_bytes (`8C07427C`, 28 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 12 development and 12 holdout cases, in `tests/sdk_hand/vms_same_bytes.json`
+- 0 bytes
+- 1 bytes
+- 12 bytes
+- 7 bytes
+- -3 bytes
+- 0 bytes
+- 1 bytes
+- 12 bytes
+- 7 bytes
+- -3 bytes
+- 0 bytes
+- 1 bytes
+- 0 bytes
+- 1 bytes
+- 12 bytes
+- 7 bytes
+- -3 bytes
+- 0 bytes
+- 1 bytes
+- 12 bytes
+- 7 bytes
+- -3 bytes
+- 0 bytes
+- 1 bytes
+- the cases run 14 of 14 instructions
+
 ### vmsfb_create (`8C083A56`, 24 bytes, `sdk/shinobi/gen_b.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_b/vmsfb_create.json`
 - case 0
@@ -104707,6 +106840,28 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 47
 - the cases run 12 of 12 instructions
 
+### vmsfb_end (`8C083A84`, 40 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 1 development and 1 holdout cases, in `tests/fiber_hand/vmsfb_end.json`
+- calls
+- calls
+- the cases run 3 of 3 instructions
+
+### vmsfb_exec (`8C083A6E`, 8 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 2 development and 2 holdout cases, in `tests/fiber_hand/vmsfb_exec.json`
+- the server
+- the server
+- the server
+- the server
+- the cases run 4 of 4 instructions
+
+### vmsfb_exit (`8C083A76`, 8 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 2 development and 2 holdout cases, in `tests/fiber_hand/vmsfb_exit.json`
+- the server
+- the server
+- the server
+- the server
+- the cases run 4 of 4 instructions
+
 ### vmsfb_init (`8C083A40`, 22 bytes, `sdk/shinobi/gen_b.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_b/vmsfb_init.json`
 - case 0
@@ -104746,6 +106901,108 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 48
 - case 40
 - the cases run 11 of 11 instructions
+
+### vmsfb_sleep (`8C083A7E`, 6 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 1 development and 1 holdout cases, in `tests/fiber_hand/vmsfb_sleep.json`
+- calls
+- calls
+- the cases run 3 of 3 instructions
+
+### vmsfs_c_dispatch (`8C06FCB6`, 566 bytes, `sdk/shinobi/vmsfs_hand.c`)
+- equivalent on 46 development and 46 holdout cases, in `tests/vmsfs_hand/vmsfs_c_dispatch.json`
+- request 0, answer -255
+- request 1, answer 66
+- request 2, answer 93
+- request 3, answer 17
+- request 4, answer -255
+- request 5, answer -255
+- request 6, answer -255
+- request 7, answer -255
+- request 8, answer -255
+- request 9, answer -255
+- request 10, answer 19
+- request 11, answer 8
+- request 12, answer 97
+- request 13, answer 26
+- request 14, answer 25
+- request 15, answer 19
+- request 16, answer -7
+- request 17, answer 65
+- request 18, answer 73
+- request 19, answer 48
+- request 20, answer -255
+- request 21, answer 38
+- request 22, answer 15
+- request 0, answer 38
+- request 1, answer 18
+- request 2, answer 2
+- request 3, answer -255
+- request 4, answer -3
+- request 5, answer -255
+- request 6, answer -255
+- request 7, answer 45
+- request 8, answer 93
+- request 9, answer 4
+- request 10, answer 63
+- request 11, answer -255
+- request 12, answer 19
+- request 13, answer 75
+- request 14, answer 66
+- request 15, answer 3
+- request 16, answer 43
+- request 17, answer 37
+- request 18, answer 75
+- request 19, answer 23
+- request 20, answer 17
+- request 21, answer -255
+- request 22, answer -255
+- request 0, answer 44
+- request 1, answer -255
+- request 2, answer -255
+- request 3, answer -255
+- request 4, answer 78
+- request 5, answer 0
+- request 6, answer -255
+- request 7, answer 9
+- request 8, answer 65
+- request 9, answer -9
+- request 10, answer -255
+- request 11, answer -255
+- request 12, answer 22
+- request 13, answer -255
+- request 14, answer -255
+- request 15, answer -255
+- request 16, answer -255
+- request 17, answer -6
+- request 18, answer -255
+- request 19, answer -255
+- request 20, answer 89
+- request 21, answer 38
+- request 22, answer 37
+- request 0, answer 42
+- request 1, answer 33
+- request 2, answer 72
+- request 3, answer 80
+- request 4, answer -255
+- request 5, answer 83
+- request 6, answer 50
+- request 7, answer 65
+- request 8, answer -255
+- request 9, answer 88
+- request 10, answer 60
+- request 11, answer 30
+- request 12, answer -255
+- request 13, answer -9
+- request 14, answer 76
+- request 15, answer -255
+- request 16, answer 81
+- request 17, answer -9
+- request 18, answer 1
+- request 19, answer 26
+- request 20, answer -255
+- request 21, answer -255
+- request 22, answer 44
+- the cases run 254 of 254 instructions
 
 ### vmsfs_c_execcallback (`8C06FEEC`, 38 bytes, `sdk/shinobi/gen_bq.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bq/vmsfs_c_execcallback.json`
@@ -105586,6 +107843,12 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 86
 - case 51
 - the cases run 18 of 18 instructions
+
+### vmsfs_c_synch (`8C06FC3E`, 6 bytes, `sdk/shinobi/fiber_hand.c`)
+- equivalent on 1 development and 1 holdout cases, in `tests/fiber_hand/vmsfs_c_synch.json`
+- calls
+- calls
+- the cases run 3 of 3 instructions
 
 ### vmsfs_connect (`8C0706CE`, 214 bytes, `sdk/shinobi/gen_el.c`)
 - equivalent on 18 development and 17 holdout cases, in `tests/gen_el/vmsfs_connect.json`
@@ -107506,6 +109769,50 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 115 of 120 instructions
 - not run: 8c073c28-8c073c30 (5)
 
+### vmsfs_scanfile (`8C073FA0`, 106 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 20 development and 20 holdout cases, in `tests/sdk_hand/vmsfs_scanfile.json`
+- 0 blocks more, place -2, check 0
+- 1 blocks more, place 0, check 0
+- 3 blocks more, place -1, check -3
+- 6 blocks more, place 9, check 0
+- -1 blocks more, place 4, check 0
+- 0 blocks more, place 0, check -3
+- 1 blocks more, place -1, check 0
+- 3 blocks more, place -2, check 0
+- 6 blocks more, place 4, check -3
+- -1 blocks more, place 0, check 0
+- 0 blocks more, place -1, check 0
+- 1 blocks more, place 9, check -3
+- 3 blocks more, place 4, check 0
+- 6 blocks more, place 0, check 0
+- -1 blocks more, place -2, check -3
+- 0 blocks more, place 9, check 0
+- 1 blocks more, place 4, check 0
+- 3 blocks more, place 0, check -3
+- 6 blocks more, place -1, check 0
+- -1 blocks more, place 9, check 0
+- 0 blocks more, place -2, check 0
+- 1 blocks more, place 0, check 0
+- 3 blocks more, place -1, check -3
+- 6 blocks more, place 9, check 0
+- -1 blocks more, place 4, check 0
+- 0 blocks more, place 0, check -3
+- 1 blocks more, place -1, check 0
+- 3 blocks more, place -2, check 0
+- 6 blocks more, place 4, check -3
+- -1 blocks more, place 0, check 0
+- 0 blocks more, place -1, check 0
+- 1 blocks more, place 9, check -3
+- 3 blocks more, place 4, check 0
+- 6 blocks more, place 0, check 0
+- -1 blocks more, place -2, check -3
+- 0 blocks more, place 9, check 0
+- 1 blocks more, place 4, check 0
+- 3 blocks more, place 0, check -3
+- 6 blocks more, place -1, check 0
+- -1 blocks more, place 9, check 0
+- the cases run 53 of 53 instructions
+
 ### vmsfs_setdevicetype (`8C07011C`, 46 bytes, `sdk/shinobi/gen_bm.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bm/vmsfs_setdevicetype.json`
 - case 3
@@ -108314,6 +110621,106 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 92
 - case 81
 - the cases run 32 of 32 instructions
+
+### vsprintf (`8C05350C`, 34 bytes, `src/libc_hand.c`)
+- equivalent on 1 development and 1 holdout cases, in `tests/libc_hand/vsprintf.json`
+- arguments
+- arguments
+- the cases run 17 of 17 instructions
+
+### wait_done (`8C0526D4`, 30 bytes, `src/libc_hand.c`)
+- equivalent on 4 development and 2 holdout cases, in `tests/libc_hand/wait_done.json`
+- [1]
+- [3]
+- [2, 1]
+- [0, 2, 5, 3]
+- [0, 0, 0, 1]
+- [65537, 3]
+- the cases run 15 of 15 instructions
+
+### write_dir (`8C072E6A`, 300 bytes, `sdk/shinobi/sdk_hand.c`)
+- equivalent on 40 development and 40 holdout cases, in `tests/sdk_hand/write_dir.json`
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 2 changed
+- 5 blocks, 1 changed
+- 13 blocks, 4 changed
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 2 changed
+- 5 blocks, 2 changed
+- 13 blocks, 10 changed
+- 0 blocks, 0 changed
+- 1 blocks, 0 changed
+- 2 blocks, 0 changed
+- 5 blocks, 3 changed
+- 13 blocks, 7 changed
+- 0 blocks, 0 changed
+- 1 blocks, 0 changed
+- 2 blocks, 2 changed
+- 5 blocks, 2 changed
+- 13 blocks, 9 changed
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 0 changed
+- 5 blocks, 2 changed
+- 13 blocks, 9 changed
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 1 changed
+- 5 blocks, 4 changed
+- 13 blocks, 8 changed
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 2 changed
+- 5 blocks, 2 changed
+- 13 blocks, 6 changed
+- 0 blocks, 0 changed
+- 1 blocks, 0 changed
+- 2 blocks, 1 changed
+- 5 blocks, 4 changed
+- 13 blocks, 8 changed
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 2 changed
+- 5 blocks, 2 changed
+- 13 blocks, 8 changed
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 2 changed
+- 5 blocks, 3 changed
+- 13 blocks, 5 changed
+- 0 blocks, 0 changed
+- 1 blocks, 0 changed
+- 2 blocks, 2 changed
+- 5 blocks, 3 changed
+- 13 blocks, 9 changed
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 1 changed
+- 5 blocks, 2 changed
+- 13 blocks, 6 changed
+- 0 blocks, 0 changed
+- 1 blocks, 0 changed
+- 2 blocks, 2 changed
+- 5 blocks, 4 changed
+- 13 blocks, 8 changed
+- 0 blocks, 0 changed
+- 1 blocks, 1 changed
+- 2 blocks, 2 changed
+- 5 blocks, 2 changed
+- 13 blocks, 9 changed
+- 0 blocks, 0 changed
+- 1 blocks, 0 changed
+- 2 blocks, 1 changed
+- 5 blocks, 3 changed
+- 13 blocks, 8 changed
+- 0 blocks, 0 changed
+- 1 blocks, 0 changed
+- 2 blocks, 2 changed
+- 5 blocks, 2 changed
+- 13 blocks, 9 changed
+- the cases run 137 of 137 instructions
 
 ### write_dir_all (`8C072D4A`, 288 bytes, `sdk/shinobi/gen_dx.c`)
 - equivalent on 11 development and 11 holdout cases, in `tests/gen_dx/write_dir_all.json`

@@ -1,0 +1,94 @@
+{
+ "dev": [
+  {
+   "about": "colour 1",
+   "regs": {
+    "r4": "1"
+   },
+   "calls": [
+    {}
+   ],
+   "endless": true,
+   "steps": 2000
+  },
+  {
+   "about": "colour 2",
+   "regs": {
+    "r4": "2"
+   },
+   "calls": [
+    {}
+   ],
+   "endless": true,
+   "steps": 2000
+  },
+  {
+   "about": "colour 3",
+   "regs": {
+    "r4": "3"
+   },
+   "calls": [
+    {}
+   ],
+   "endless": true,
+   "steps": 2000
+  },
+  {
+   "about": "colour 4",
+   "regs": {
+    "r4": "4"
+   },
+   "calls": [
+    {}
+   ],
+   "endless": true,
+   "steps": 2000
+  }
+ ],
+ "holdout": [
+  {
+   "about": "colour 1",
+   "regs": {
+    "r4": "1"
+   },
+   "calls": [
+    {}
+   ],
+   "endless": true,
+   "steps": 2000
+  },
+  {
+   "about": "colour 2",
+   "regs": {
+    "r4": "2"
+   },
+   "calls": [
+    {}
+   ],
+   "endless": true,
+   "steps": 2000
+  },
+  {
+   "about": "colour 3",
+   "regs": {
+    "r4": "3"
+   },
+   "calls": [
+    {}
+   ],
+   "endless": true,
+   "steps": 2000
+  },
+  {
+   "about": "colour 4",
+   "regs": {
+    "r4": "4"
+   },
+   "calls": [
+    {}
+   ],
+   "endless": true,
+   "steps": 2000
+  }
+ ]
+}

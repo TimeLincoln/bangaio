@@ -146,7 +146,7 @@ int gdFsOpenFastG(int a4, int a5);
 int gdFsLoadDirFastG(int a4, int a5);
 int buRemount(int a4);
 int buInterruptHandler(int a4, int a5, int a6, int a7);
-int thunk_FUN_8c06c820(int a4, int a5);
+int gd_same_string(int a4, int a5);
 void pdLcdInit(void);
 int vmsfs_stat(void);
 int check_isopen(void);
@@ -898,10 +898,6 @@ int buInterruptHandler(int a4, int a5, int a6, int a7)
     return buExecServer(a4, a5, a6, a7);
 }
 
-int thunk_FUN_8c06c820(int a4, int a5)
-{
-    return FUN_8c06c820(a4, a5);
-}
 
 void pdLcdInit(void)
 {

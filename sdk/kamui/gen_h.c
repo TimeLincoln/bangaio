@@ -73,8 +73,8 @@ int kmiGetSysConfigFlag(void);
 int kmiWriteRegister(int a4, int a5);
 int kmiReadRegister(int a4);
 void FUN_8c069d0c(void);
-int thunk_FUN_8c07428c(int a4, int a5, int a6);
-int thunk_FUN_8c0742be(int a4, int a5, int a6);
+int vms_same_bytes(int a4, int a5, int a6);
+int vms_copy_bytes(int a4, int a5, int a6);
 void FUN_8c078e12(void);
 void FUN_8c078e16(void);
 void FUN_8c078e1a(void);
@@ -432,15 +432,7 @@ void FUN_8c069d0c(void)
     
 }
 
-int thunk_FUN_8c07428c(int a4, int a5, int a6)
-{
-    return FUN_8c07428c(a4, a5, a6);
-}
 
-int thunk_FUN_8c0742be(int a4, int a5, int a6)
-{
-    return FUN_8c0742be(a4, a5, a6);
-}
 
 void FUN_8c078e12(void)
 {

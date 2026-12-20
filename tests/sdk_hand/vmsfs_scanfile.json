@@ -1,0 +1,1032 @@
+{
+ "dev": [
+  {
+   "about": "0 blocks more, place -2, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFE",
+     "poke_arg": {
+      "r6": "B64C0400F804020086290800FDC503009ADA0F003B620E00A21C0F00CE250C00F3B70600E500030000000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "1 blocks more, place 0, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "859C0F0038E8000050790C003AD90D00401100009C400E00C7850800055207007145030062280A0001000000"
+     }
+    },
+    {},
+    {
+     "r0": "3EA5"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "3 blocks more, place -1, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFF",
+     "poke_arg": {
+      "r6": "DCB6000073D00000684B0000D3320C0061EE0600FA810D00E6ED0000191807002C030E00B1DD0F0003000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "6 blocks more, place 9, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "9",
+     "poke_arg": {
+      "r6": "6D750700FA0F0B00426307004100070012B50E00E44509000BB0000058510D0033330300F1F2050006000000"
+     }
+    },
+    {},
+    {
+     "r0": "25F01"
+    },
+    {
+     "r0": "F795"
+    },
+    {
+     "r0": "2A95C"
+    },
+    {
+     "r0": "36079"
+    },
+    {
+     "r0": "184CF"
+    },
+    {
+     "r0": "26D4C"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "-1 blocks more, place 4, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "4",
+     "poke_arg": {
+      "r6": "D5170900C6FA0F005A960C00D51A0100045E0F0086C40700EDEF0C000F420D00468905007ABF0B00FFFFFFFF"
+     }
+    },
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "0 blocks more, place 0, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "91FD0B0057C40200F90B0E002C740300043D05008B950C0052DB0B0091AB0F0047F20000AB040F0000000000"
+     }
+    },
+    {},
+    {
+     "r0": "FFFFFFFD"
+    }
+   ]
+  },
+  {
+   "about": "1 blocks more, place -1, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFF",
+     "poke_arg": {
+      "r6": "3F64010079DF09005E980C00807305001F65050012430700C664000070620600FC6D07004BF10C0001000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "3 blocks more, place -2, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFE",
+     "poke_arg": {
+      "r6": "9F000B00054E0B0035B10E00EF9D0800C42E00002F470C00CF2204005593060088A20D00C3CB010003000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "6 blocks more, place 4, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "4",
+     "poke_arg": {
+      "r6": "2F650F00EAAB0B0015650600923A0D0081840F00D26A0B00F7420D0012130B00FB0C0000AD980A0006000000"
+     }
+    },
+    {},
+    {
+     "r0": "3AA48"
+    },
+    {
+     "r0": "394A"
+    },
+    {
+     "r0": "1D63B"
+    },
+    {
+     "r0": "16AED"
+    },
+    {
+     "r0": "1723E"
+    },
+    {
+     "r0": "BB99"
+    },
+    {
+     "r0": "FFFFFFFD"
+    }
+   ]
+  },
+  {
+   "about": "-1 blocks more, place 0, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "5E2B0800E709010027410200DAA90200BA880000F77E0E004677000090FF080063FC0700B6980800FFFFFFFF"
+     }
+    },
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "0 blocks more, place -1, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFF",
+     "poke_arg": {
+      "r6": "EE80030053E8050083050B00024A090078390200EA5B0500A61B0500BA2A080071610500B7BB080000000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "1 blocks more, place 9, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "9",
+     "poke_arg": {
+      "r6": "7C6C0900EA8C0E00D64D0A0046E30F0021290F0073A703009DC10000F1FB0900AD5E0C00A9FC0A0001000000"
+     }
+    },
+    {},
+    {
+     "r0": "35E0A"
+    },
+    {
+     "r0": "FFFFFFFD"
+    }
+   ]
+  },
+  {
+   "about": "3 blocks more, place 4, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "4",
+     "poke_arg": {
+      "r6": "6B040600FB440800F97A0300541C0800DFB006001FD00D008AAA00004336070058920000CEB60C0003000000"
+     }
+    },
+    {},
+    {
+     "r0": "12BF4"
+    },
+    {
+     "r0": "4859"
+    },
+    {
+     "r0": "14825"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "6 blocks more, place 0, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "EA420E003DA70D00270F0700526D0E006B2407007FFB000001A30C00A5470A003EA40D0091E1010006000000"
+     }
+    },
+    {},
+    {
+     "r0": "2638B"
+    },
+    {
+     "r0": "10166"
+    },
+    {
+     "r0": "1B272"
+    },
+    {
+     "r0": "6128"
+    },
+    {
+     "r0": "2737A"
+    },
+    {
+     "r0": "90D9"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "-1 blocks more, place -2, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFE",
+     "poke_arg": {
+      "r6": "3F7202007FEE09003B8809000810050048510D00511308002A2C0400784500009C36010080F60600FFFFFFFF"
+     }
+    }
+   ]
+  },
+  {
+   "about": "0 blocks more, place 9, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "9",
+     "poke_arg": {
+      "r6": "4DBF0E00117D05009232010052180C00BC6906000E1A0B00372B030099950600BADA0D003836060000000000"
+     }
+    },
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "1 blocks more, place 4, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "4",
+     "poke_arg": {
+      "r6": "56C10F0071570300607B0C006D7909005CFE0F00E78C00003B690A00D8DF0C00D50009003794000001000000"
+     }
+    },
+    {},
+    {
+     "r0": "14177"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "3 blocks more, place 0, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "636D0600DA7C0A0017530400DFD90A0056BC0D0023D1060075870800C0150300AE220C00D1000B0003000000"
+     }
+    },
+    {},
+    {
+     "r0": "3E040"
+    },
+    {
+     "r0": "1E08B"
+    },
+    {
+     "r0": "85C7"
+    },
+    {
+     "r0": "FFFFFFFD"
+    }
+   ]
+  },
+  {
+   "about": "6 blocks more, place -1, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFF",
+     "poke_arg": {
+      "r6": "F54A0100B3B50200AC410400226E050066540500A2D0060089930800A8A10A00582B08008AC70B0006000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "-1 blocks more, place 9, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "9",
+     "poke_arg": {
+      "r6": "DFD70A009DE30A002CA50300A2510900AC86070030A40F00C15404003856030063430A009D400100FFFFFFFF"
+     }
+    },
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "0 blocks more, place -2, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFE",
+     "poke_arg": {
+      "r6": "44CF010043EE020045B70200C88D0B002269050040DC0900F80C08007FCA0600BC2401007811050000000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "1 blocks more, place 0, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "0BC80D00D0970C00EAE70B003E3C0E006D9508004A260100D4E0000001A60B0069E00E00DD300A0001000000"
+     }
+    },
+    {},
+    {
+     "r0": "30A45"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "3 blocks more, place -1, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFF",
+     "poke_arg": {
+      "r6": "388E0D007D4305008FAD0500528E07001861070072C30000B0A7050092670A000A8E0500D35F040003000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "6 blocks more, place 9, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "9",
+     "poke_arg": {
+      "r6": "97820B00A9D10500A9420E00FC440D00FBA70B0039520B0092940B00BD430E006C280500AECB0C0006000000"
+     }
+    },
+    {},
+    {
+     "r0": "3B0F5"
+    },
+    {
+     "r0": "1FFCC"
+    },
+    {
+     "r0": "3EB8C"
+    },
+    {
+     "r0": "23B99"
+    },
+    {
+     "r0": "3FC09"
+    },
+    {
+     "r0": "2D4D6"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "-1 blocks more, place 4, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "4",
+     "poke_arg": {
+      "r6": "CF8C0E009CC00E008C390B00119C0E004C920F0013190700AC630A0071500500959408003E5A0F00FFFFFFFF"
+     }
+    },
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "0 blocks more, place 0, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "F0E709009BB4090071030D00A0FA090072A606001FA50F002CBB0B00796902003BED0A00FD44000000000000"
+     }
+    },
+    {},
+    {
+     "r0": "FFFFFFFD"
+    }
+   ]
+  },
+  {
+   "about": "1 blocks more, place -1, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFF",
+     "poke_arg": {
+      "r6": "F81F0600A36503005AE10100AB9001003BBD08007140070087660300355E0400C5810800A9D5070001000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "3 blocks more, place -2, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFE",
+     "poke_arg": {
+      "r6": "3EBC0600ACEE01008A880D001A05010046D101006D980B00E8860B000C800500EAFB07000AC0000003000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "6 blocks more, place 4, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "4",
+     "poke_arg": {
+      "r6": "24A70200E8AF0300AF2802009FCF0000D84E010038AD000069F00B009C2E0800D51604001C07050006000000"
+     }
+    },
+    {},
+    {
+     "r0": "1784C"
+    },
+    {
+     "r0": "3F7"
+    },
+    {
+     "r0": "315A3"
+    },
+    {
+     "r0": "5864"
+    },
+    {
+     "r0": "1FB8C"
+    },
+    {
+     "r0": "1361B"
+    },
+    {
+     "r0": "FFFFFFFD"
+    }
+   ]
+  },
+  {
+   "about": "-1 blocks more, place 0, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "1D2901005F220000B1030B00A39E03002127090074CA0A00EEA30F0067FC00004BDE09005E5B0E00FFFFFFFF"
+     }
+    },
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "0 blocks more, place -1, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFF",
+     "poke_arg": {
+      "r6": "F776010036720800FCDB0C001BE9040002210F008537070092FD02002D1F0A00FC43030047C6000000000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "1 blocks more, place 9, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "9",
+     "poke_arg": {
+      "r6": "8E540E00C714040011930C00DC940F00A77E0A00409A0400E3E90A00844A0800F8600800A36E0D0001000000"
+     }
+    },
+    {},
+    {
+     "r0": "24EE"
+    },
+    {
+     "r0": "FFFFFFFD"
+    }
+   ]
+  },
+  {
+   "about": "3 blocks more, place 4, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "4",
+     "poke_arg": {
+      "r6": "8B7F040026D101004E180800E4120100E63604004328050076760500621103002B820E00B769070003000000"
+     }
+    },
+    {},
+    {
+     "r0": "404F"
+    },
+    {
+     "r0": "1F95D"
+    },
+    {
+     "r0": "1DC1B"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "6 blocks more, place 0, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "F63A0E00805A020065060800E0920200704D0700B8830B00243608005A890D006AEB08008627000006000000"
+     }
+    },
+    {},
+    {
+     "r0": "1357C"
+    },
+    {
+     "r0": "48B3"
+    },
+    {
+     "r0": "313F9"
+    },
+    {
+     "r0": "34512"
+    },
+    {
+     "r0": "14829"
+    },
+    {
+     "r0": "E3AF"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "-1 blocks more, place -2, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFE",
+     "poke_arg": {
+      "r6": "6ECF02002BB50700DB4203005731030037A20000FAD00500A8680700FF5D03008FF4060036C80000FFFFFFFF"
+     }
+    }
+   ]
+  },
+  {
+   "about": "0 blocks more, place 9, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "9",
+     "poke_arg": {
+      "r6": "63DC0E0000860E0046E90900FB280C0063CC060078B9060025E10D00819E0D00ACAE0000B7A3010000000000"
+     }
+    },
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "1 blocks more, place 4, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "4",
+     "poke_arg": {
+      "r6": "63600D0098CC05004D0003008B5A0F00C7B70B009A9F00007FCB03003ABA0B003E44090047E90B0001000000"
+     }
+    },
+    {},
+    {
+     "r0": "27758"
+    },
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "3 blocks more, place 0, check -3",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "0",
+     "poke_arg": {
+      "r6": "199C00002F310D00B73C03004B5C03001DCA090038590600CB8000000F720E0071EB01003E240D0003000000"
+     }
+    },
+    {},
+    {
+     "r0": "3E30C"
+    },
+    {
+     "r0": "3B4EB"
+    },
+    {
+     "r0": "1AA7D"
+    },
+    {
+     "r0": "FFFFFFFD"
+    }
+   ]
+  },
+  {
+   "about": "6 blocks more, place -1, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "FFFFFFFF",
+     "poke_arg": {
+      "r6": "7B5C0200A62B000078190900C5C50000D0EE0B0049C909001573020066030700BAB10F00CE27060006000000"
+     }
+    }
+   ]
+  },
+  {
+   "about": "-1 blocks more, place 9, check 0",
+   "regs": {
+    "r4": "1",
+    "r5": "0C350000",
+    "r6": "0C360000"
+   },
+   "poke": {
+    "0C360000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+   },
+   "calls": [
+    {
+     "r0": "9",
+     "poke_arg": {
+      "r6": "5FB40300D9F20B0078890C00BBD20E0023780400BD090B0030A40C0035E50300182208008AE50300FFFFFFFF"
+     }
+    },
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  }
+ ]
+}

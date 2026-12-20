@@ -1,0 +1,76 @@
+{
+ "dev": [
+  {
+   "about": "entry 0",
+   "regs": {
+    "r4": "8C51414C"
+   },
+   "poke": {
+    "0C51414C": "FFFF1234"
+   },
+   "calls": []
+  },
+  {
+   "about": "entry 1023",
+   "regs": {
+    "r4": "8C527100"
+   },
+   "poke": {
+    "0C527100": "FFFF1234"
+   },
+   "calls": []
+  },
+  {
+   "about": "entry 1024",
+   "regs": {
+    "r4": "8C52714C"
+   },
+   "poke": {
+    "0C52714C": "FFFF1234"
+   },
+   "calls": []
+  },
+  {
+   "about": "entry 241",
+   "regs": {
+    "r4": "8C5188DA"
+   },
+   "poke": {
+    "0C5188D8": "FFFF1234"
+   },
+   "calls": []
+  }
+ ],
+ "holdout": [
+  {
+   "about": "entry 0",
+   "regs": {
+    "r4": "8C51414C"
+   },
+   "poke": {
+    "0C51414C": "FFFF1234"
+   },
+   "calls": []
+  },
+  {
+   "about": "entry 1023",
+   "regs": {
+    "r4": "8C527100"
+   },
+   "poke": {
+    "0C527100": "FFFF1234"
+   },
+   "calls": []
+  },
+  {
+   "about": "entry 1024",
+   "regs": {
+    "r4": "8C52714C"
+   },
+   "poke": {
+    "0C52714C": "FFFF1234"
+   },
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "dev": [
+  {
+   "about": "a callback",
+   "regs": {
+    "r4": "8C012345"
+   },
+   "calls": [
+    {}
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "none",
+   "regs": {
+    "r4": "0"
+   },
+   "calls": [
+    {}
+   ]
+  }
+ ]
+}

@@ -38,7 +38,7 @@ int kmiWriteRegister_8c08aba4(int, int);
 int sdHostCmdSet(int);
 int syG2DmaEndIntrruptHandler(int);
 int syG2DmaIsBusy(int, int);
-int thunk_FUN_8c0742be(int, int, int);
+int vms_copy_bytes(int, int, int);
 int FUN_8c066ccc(int a4);
 int sdMemBlkServer(void);
 int FUN_8c078ec0(void);
@@ -160,7 +160,7 @@ int FUN_8c07461c(int a4)
     if ((*(short *)((a4 + 0x2))) == 0) {
         t1 = *(int *)((a4 + 0x28));
         t2 = *(int *)((a4 + 0xC));
-        thunk_FUN_8c0742be(((((((t1 + 0x1) << 2) << 2) << 2) + t2) + 0x2), (*(int *)((a4 + 0x30))), 0x3C);
+        vms_copy_bytes(((((((t1 + 0x1) << 2) << 2) << 2) + t2) + 0x2), (*(int *)((a4 + 0x30))), 0x3C);
         t15 = 0x0;
         if ((unsigned short)(*(short *)(((((((t1 + 0x1) << 2) << 2) << 2) + t2) + 0x0))) != 0xFFFF) {
             t6 = fmcalccrc(0x3E, (((((t1 + 0x1) << 2) << 2) << 2) + t2));

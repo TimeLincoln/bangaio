@@ -272,6 +272,7 @@ FUN_8c01c048
 FUN_8c01c0a4
 FUN_8c01c226
 FUN_8c01c4ec
+FUN_8c01c58c
 FUN_8c01e076
 FUN_8c01e08e
 FUN_8c01e312
@@ -517,6 +518,7 @@ FUN_8c0265e4
 FUN_8c026642
 FUN_8c026676
 FUN_8c0266b6
+FUN_8c02672c
 FUN_8c0269b0
 FUN_8c026cf8
 FUN_8c026d28
@@ -548,6 +550,7 @@ FUN_8c02786e
 FUN_8c0278a2
 FUN_8c0278ae
 FUN_8c0278f0
+FUN_8c027906
 FUN_8c027a14
 FUN_8c027b16
 FUN_8c027b88
@@ -849,6 +852,7 @@ FUN_8c032b90
 FUN_8c032d50
 FUN_8c032eae
 FUN_8c032f2c
+FUN_8c032f80
 FUN_8c032fa6
 FUN_8c0330e0
 FUN_8c033114
@@ -940,6 +944,7 @@ FUN_8c035fb0
 FUN_8c03603c
 FUN_8c0360f0
 FUN_8c03615e
+FUN_8c0361cc
 FUN_8c03623a
 FUN_8c0362a8
 FUN_8c036316
@@ -1012,6 +1017,7 @@ FUN_8c037c30
 FUN_8c037ccc
 FUN_8c037d94
 FUN_8c037e0e
+FUN_8c037e8a
 FUN_8c037f00
 FUN_8c037f42
 FUN_8c037fb4
@@ -1044,6 +1050,7 @@ FUN_8c039188
 FUN_8c0392b0
 FUN_8c03933a
 FUN_8c039406
+FUN_8c03943e
 FUN_8c0394c8
 FUN_8c03950a
 FUN_8c039662
@@ -1183,6 +1190,7 @@ FUN_8c0405b8
 FUN_8c040634
 FUN_8c0406a8
 FUN_8c040794
+FUN_8c04082c
 FUN_8c04095c
 FUN_8c0409c0
 FUN_8c040a02
@@ -1496,19 +1504,19 @@ FUN_8c0525b8
 FUN_8c0526a0
 FUN_8c0526b8
 FUN_8c0532b8
+FUN_8c053490
+FUN_8c05359c
 FUN_8c053d84
 FUN_8c053f8e
 FUN_8c053fe6
 FUN_8c053ff6
+FUN_8c05472e
 FUN_8c054798
 FUN_8c0547ac
 FUN_8c054e52
 FUN_8c054fd0
 FUN_8c055230
 FUN_8c05536c
-FUN_8c05b8a0
-FUN_8c05d8ec
-FUN_8c05dbc0
 FUN_8c05f8a0
 FUN_8c05f8d0
 FUN_8c05fa84
@@ -1573,6 +1581,7 @@ FUN_8c066676
 FUN_8c066a34
 FUN_8c066a54
 FUN_8c066a8c
+FUN_8c066ac6
 FUN_8c066ae8
 FUN_8c066b3c
 FUN_8c066ca4
@@ -1634,6 +1643,7 @@ FUN_8c068898
 FUN_8c068986
 FUN_8c068a5e
 FUN_8c068b64
+FUN_8c068e4c
 FUN_8c069d0c
 FUN_8c06a8b4
 FUN_8c06a8e4
@@ -1647,6 +1657,7 @@ FUN_8c06abd8
 FUN_8c06ad38
 FUN_8c06afa0
 FUN_8c06b09a
+FUN_8c06b1f0
 FUN_8c06be78
 FUN_8c06bef0
 FUN_8c06c06c
@@ -1739,6 +1750,8 @@ FUN_8c075c86
 FUN_8c075ce8
 FUN_8c075cf4
 FUN_8c075d1c
+FUN_8c076b4e
+FUN_8c077438
 FUN_8c077508
 FUN_8c07755e
 FUN_8c07764c
@@ -1762,6 +1775,7 @@ FUN_8c07842e
 FUN_8c078488
 FUN_8c078504
 FUN_8c078560
+FUN_8c0785c8
 FUN_8c078670
 FUN_8c07879e
 FUN_8c078802
@@ -1775,6 +1789,7 @@ FUN_8c078e44
 FUN_8c078e48
 FUN_8c078e4c
 FUN_8c078e50
+FUN_8c078e54
 FUN_8c078e92
 FUN_8c078ec0
 FUN_8c0794fc
@@ -1832,6 +1847,7 @@ FUN_8c088060
 FUN_8c088120
 FUN_8c08815c
 FUN_8c0882a0
+FUN_8c0882cc
 FUN_8c0882f2
 FUN_8c08838a
 FUN_8c088480
@@ -1839,6 +1855,7 @@ FUN_8c08852c
 FUN_8c088752
 FUN_8c088aa0
 FUN_8c088bc8
+FUN_8c088c20
 FUN_8c088c46
 FUN_8c088c58
 FUN_8c088e40
@@ -1890,13 +1907,16 @@ FUN_8c08f72c
 LoadLoader
 SwitchToPassport
 _INITLIBH
+_INITSCT
 _add
 _allzero
 _calcnpw
 _destructFiber
+_div64
 _duchek
 _in_log10s
 _in_logs
+_its
 _lsft
 _lsfts
 _mult
@@ -1914,6 +1934,7 @@ _rnd
 _rsft
 _rsfts
 _setsbit
+_sub
 _unpack
 amMemSh4Free
 buAnalyzeBackupFileImage
@@ -1928,13 +1949,19 @@ buDeleteFile
 buDeleteFileEx
 buDisableServer
 buExecServer
+buExit
 buExitForce
 buFbrCreateFiber
 buFbrCreateServer
 buFbrDestroyServer
+buFbrEndFiber
+buFbrExecFiberServer
+buFbrExit
 buFbrInit
 buFbrKillFiber
 buFbrKillFiberLevel
+buFbrSleepFiber
+buFbrSleepVFiber
 buFbrWakeupFiber
 buFindExecFile
 buFindFirstFile
@@ -2006,6 +2033,7 @@ game_memcpy
 game_memset
 game_realloc
 game_strcat
+game_strcpy
 game_strlen
 game_strncpy
 gdDecSubcode
@@ -2055,6 +2083,7 @@ gdFsGetWorkHn
 gdFsGetWorkHnG
 gdFsInit
 gdFsInitG
+gdFsInitOvl_8c062600
 gdFsIsTrayOpenG
 gdFsLoadDir
 gdFsLoadDirFast
@@ -2065,6 +2094,7 @@ gdFsMovePickup
 gdFsOpen
 gdFsOpenFast
 gdFsOpenFastG
+gdFsOpenG
 gdFsOpenRange
 gdFsOpenRangeG
 gdFsRead
@@ -2087,6 +2117,7 @@ gdFsStopRd
 gdFsTell
 gdFsTrans32
 gdFsWaitCompleteReq
+gd_same_string
 get_data
 get_fat
 get_vmstime
@@ -2125,7 +2156,9 @@ kdSetARControl
 kdSetARControlEx
 kdSetAllStatusRequest
 kdSetAllStatusRequestEx
+kdSetBlockRead
 kdSetBlockReadEx
+kdSetBlockWrite
 kdSetBlockWriteEx
 kdSetCallback
 kdSetDeviceKill
@@ -2139,6 +2172,7 @@ kdSetFT4Control
 kdSetFT4ControlEx
 kdSetGetCondition
 kdSetGetConditionEx
+kdSetGetLastError
 kdSetGetLastErrorEx
 kdSetGetMediaInfo
 kdSetGetMediaInfoEx
@@ -2150,6 +2184,7 @@ kdSetSetCondition
 kdSetSetConditionEx
 kdSetTransmitAgain
 kdVbInHandler
+kdVbOverHandler
 kmActivateFrameBuffer
 kmBlankScreen
 kmChangeContextClampUV
@@ -2164,6 +2199,7 @@ kmChangeContextFogMode
 kmChangeContextPaletteBank
 kmChangeContextSRCBlendMode
 kmChangeContextStripLength
+kmChangeContextSuperSample
 kmChangeContextUserClipMode
 kmChangeContextZWriteDisable
 kmChangeLatencyModel
@@ -2176,6 +2212,7 @@ kmCreateTextureSurface
 kmCreateVertexBuffer
 kmDiscardVertexBuffer
 kmFlipFrameBuffer
+kmFlushVertexBuffer
 kmFreeTexture
 kmGarbageCollectTexture
 kmGetCurrentScanline
@@ -2240,6 +2277,7 @@ kmSetWaitVsyncCallback
 kmSetWaitVsyncCount
 kmStartVertexStrip
 kmStopDisplayFrameBuffer
+kmStopDisplayFrameBuffer_8c0794a0
 kmUseAnotherModifier
 kmfGetInternalSystemMetrics
 kmfInitializeYUVConverter
@@ -2264,6 +2302,7 @@ kmiCopyToPVRMemory
 kmiCreateDummyRegionforAvoidCacheBug
 kmiCreateDummyTranslucentObject
 kmiCreateGlobalParameter
+kmiCreateRegionArray
 kmiDACControl
 kmiDMAHazardReset
 kmiDMAtoTARequest
@@ -2302,6 +2341,7 @@ kmiInitTimer
 kmiInitVGA
 kmiInitializeBackGroundPlane
 kmiInitializeDMA
+kmiInitializeDevice
 kmiInitializeDriver
 kmiInitializeFog
 kmiInitializeHardware
@@ -2462,6 +2502,7 @@ ovLibOpen
 ovSearchLib
 ovSearchLibByUuid
 p2_cache_set
+pdExecPeripheralServer
 pdExecPeripheralServerUser
 pdExitPeripheral
 pdGetMode
@@ -2475,6 +2516,7 @@ pdGunGetFlashColor
 pdGunGetLatchedPort
 pdGunGetPosition
 pdGunLeave
+pdGunSetCallback
 pdGunSetFlashColor
 pdGunSetTrigger
 pdInitPeripheral
@@ -2541,6 +2583,7 @@ sdModuleOpenPort
 sdMoveWrkMemToSndMem
 sdPstmDcpReadHeader
 sdPstmDcpServer
+sdPstmGetCurAdr
 sdPstmIsTransferWaveData
 sdPstmOnMemPlay
 sdPstmOnMemServer
@@ -2569,6 +2612,7 @@ search_dir_by_startfat
 search_exec_file
 search_fat
 search_fat_backward
+search_fat_dir
 search_fat_free
 search_fat_free_xross
 search_fat_used
@@ -2591,10 +2635,14 @@ syCfgGetCountryCode
 syCfgGetDefaultLanguage
 syCfgGetIDAddress
 syCfgGetIndividualID
+syCfgGetLanguage
+syCfgGetSoundMode
 syCfgIIDCheckSum
 syCfgInit
+syCfgSetSoundMode
 syChainAddHandler
 syChainClx1Handler
+syChainDeleteHandler
 syChainInit
 syChainMasterHandler
 syChainMasterHandlerPVR_H
@@ -2672,12 +2720,16 @@ thunk_FUN_8c0215f0
 thunk_FUN_8c0216b4
 thunk_FUN_8c0218d6
 thunk_FUN_8c051c24
-thunk_FUN_8c06c820
-thunk_FUN_8c07428c
-thunk_FUN_8c0742be
 trigger
+vms_copy_bytes
+vms_same_bytes
 vmsfb_create
+vmsfb_end
+vmsfb_exec
+vmsfb_exit
 vmsfb_init
+vmsfb_sleep
+vmsfs_c_dispatch
 vmsfs_c_execcallback
 vmsfs_c_exit
 vmsfs_c_fiber0
@@ -2699,6 +2751,7 @@ vmsfs_c_setparam
 vmsfs_c_setprogresscallback
 vmsfs_c_settime
 vmsfs_c_setvolume
+vmsfs_c_synch
 vmsfs_connect
 vmsfs_diskfree
 vmsfs_dpf
@@ -2748,6 +2801,7 @@ vmsfs_save_exec_file
 vmsfs_save_exec_file_verify
 vmsfs_save_file
 vmsfs_save_file_verify
+vmsfs_scanfile
 vmsfs_setdevicetype
 vmsfs_setretry
 vmsfs_setvolume
@@ -2768,6 +2822,9 @@ vmsio_get_media_info
 vmsio_init
 vmsio_ismount
 vmsio_isready
+vsprintf
+wait_done
+write_dir
 write_dir_all
 write_fat
 write_fat_1

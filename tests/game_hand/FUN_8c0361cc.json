@@ -1,0 +1,54 @@
+{
+ "dev": [
+  {
+   "about": "slot and place",
+   "regs": {
+    "r4": "8C099BE8",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+   },
+   "calls": [
+    {},
+    {
+     "r0": "1"
+    }
+   ]
+  },
+  {
+   "about": "slot and place",
+   "regs": {
+    "r4": "8C099BF0",
+    "r5": "0C300100"
+   },
+   "poke": {
+    "0C300100": "5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+   },
+   "calls": [
+    {},
+    {
+     "r0": "0"
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "slot and place",
+   "regs": {
+    "r4": "8C09A000",
+    "r5": "0C310000"
+   },
+   "poke": {
+    "0C310000": "5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A"
+   },
+   "calls": [
+    {},
+    {
+     "r0": "8C123456"
+    }
+   ]
+  }
+ ]
+}

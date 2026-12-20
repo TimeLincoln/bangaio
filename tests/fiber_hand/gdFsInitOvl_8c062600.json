@@ -1,0 +1,74 @@
+{
+ "dev": [
+  {
+   "about": "starts the overlay",
+   "regs": {
+    "r4": "C386BBC4",
+    "r5": "414C343C",
+    "r6": "7311D8A3",
+    "r7": "A6CECC1B"
+   },
+   "poke": {
+    "0C08FAFC": "00F0088C"
+   },
+   "calls": [
+    {
+     "r0": "C9E9C616"
+    }
+   ]
+  },
+  {
+   "about": "starts the overlay",
+   "regs": {
+    "r4": "18072E8C",
+    "r5": "D5F4B3B2",
+    "r6": "7204E52D",
+    "r7": "F1FD42A2"
+   },
+   "poke": {
+    "0C08FAFC": "00F0088C"
+   },
+   "calls": [
+    {
+     "r0": "E6C3F339"
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "starts the overlay",
+   "regs": {
+    "r4": "E7A269F",
+    "r5": "15BA2BDD",
+    "r6": "D5E34124",
+    "r7": "4EE207F8"
+   },
+   "poke": {
+    "0C08FAFC": "00F0088C"
+   },
+   "calls": [
+    {
+     "r0": "9B1F282E"
+    }
+   ]
+  },
+  {
+   "about": "starts the overlay",
+   "regs": {
+    "r4": "9B575BD1",
+    "r5": "F30B94FA",
+    "r6": "706A045",
+    "r7": "6148A86F"
+   },
+   "poke": {
+    "0C08FAFC": "00F0088C"
+   },
+   "calls": [
+    {
+     "r0": "8697BBD0"
+    }
+   ]
+  }
+ ]
+}

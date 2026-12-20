@@ -1,0 +1,54 @@
+{
+ "dev": [
+  {
+   "about": "two colours",
+   "regs": {
+    "r4": "C386BBC4",
+    "r5": "414C343C"
+   },
+   "calls": [
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "two colours",
+   "regs": {
+    "r4": "7311D8A3",
+    "r5": "A6CECC1B"
+   },
+   "calls": [
+    {
+     "r0": "1"
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "two colours",
+   "regs": {
+    "r4": "E7A269F",
+    "r5": "15BA2BDD"
+   },
+   "calls": [
+    {
+     "r0": "0"
+    }
+   ]
+  },
+  {
+   "about": "two colours",
+   "regs": {
+    "r4": "D5E34124",
+    "r5": "4EE207F8"
+   },
+   "calls": [
+    {
+     "r0": "1"
+    }
+   ]
+  }
+ ]
+}

@@ -994,17 +994,5 @@ void FUN_8c052274(void)
     
 }
 
-void FUN_8c05b8a0(void)
-{
-    
-}
 
-void FUN_8c05d8ec(void)
-{
-    
-}
 
-void FUN_8c05dbc0(void)
-{
-    
-}

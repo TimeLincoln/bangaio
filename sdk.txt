@@ -38,8 +38,8 @@ func 8c054010 game_strcat
 func 8c054030 _xtostr
 func 8c0547c8 _its
 func 8c0548f8 _xti
-func 8c054c0c longjmp
-func 8c054c80 setjmp
+func 8c054c0c game_longjmp
+func 8c054c80 game_setjmp
 func 8c054ce8 _allzero
 func 8c054d08 _calcnpw
 func 8c054e08 _log10

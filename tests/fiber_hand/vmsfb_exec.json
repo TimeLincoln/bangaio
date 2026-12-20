@@ -1,0 +1,70 @@
+{
+ "dev": [
+  {
+   "about": "the server",
+   "regs": {
+    "r5": "1",
+    "r6": "2",
+    "r7": "3"
+   },
+   "poke": {
+    "0C4FBF2C": "C4BB86C3"
+   },
+   "calls": [
+    {
+     "r0": "414C343C"
+    }
+   ]
+  },
+  {
+   "about": "the server",
+   "regs": {
+    "r5": "1",
+    "r6": "2",
+    "r7": "3"
+   },
+   "poke": {
+    "0C4FBF2C": "A3D81173"
+   },
+   "calls": [
+    {
+     "r0": "A6CECC1B"
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "the server",
+   "regs": {
+    "r5": "1",
+    "r6": "2",
+    "r7": "3"
+   },
+   "poke": {
+    "0C4FBF2C": "9F267A0E"
+   },
+   "calls": [
+    {
+     "r0": "15BA2BDD"
+    }
+   ]
+  },
+  {
+   "about": "the server",
+   "regs": {
+    "r5": "1",
+    "r6": "2",
+    "r7": "3"
+   },
+   "poke": {
+    "0C4FBF2C": "2441E3D5"
+   },
+   "calls": [
+    {
+     "r0": "4EE207F8"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "dev": [
+  {
+   "about": "chip 17FD11DB revision 17, board 0",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "0"
+    ]
+   },
+   "poke": {
+    "0C52716C": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 17, board 1",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "1"
+    ]
+   },
+   "poke": {
+    "0C52716C": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 20, board 2",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "2"
+    ]
+   },
+   "poke": {
+    "0C52716C": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "14"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 17, board 4",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "4"
+    ]
+   },
+   "poke": {
+    "0C52716C": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 99, board 5",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "5"
+    ]
+   },
+   "poke": {
+    "0C52716C": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "63"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 17, board 6",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "6"
+    ]
+   },
+   "poke": {
+    "0C52716C": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 17, board 8",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "8"
+    ]
+   },
+   "poke": {
+    "0C52716C": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 17, board 9",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "9"
+    ]
+   },
+   "poke": {
+    "0C52716C": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 17, board 3",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "3"
+    ]
+   },
+   "poke": {
+    "0C52716C": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 17, board 77",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "4D"
+    ]
+   },
+   "poke": {
+    "0C52716C": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 1, board 0, an older chip: stays",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "0"
+    ]
+   },
+   "poke": {
+    "0C52716C": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "1"
+    }
+   ],
+   "endless": true,
+   "steps": 3000
+  },
+  {
+   "about": "chip 17FD11DB revision 5, board 0, an older chip: stays",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "0"
+    ]
+   },
+   "poke": {
+    "0C52716C": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "5"
+    }
+   ],
+   "endless": true,
+   "steps": 3000
+  },
+  {
+   "about": "chip 5 revision 17, board 0, an older chip: stays",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "0"
+    ]
+   },
+   "poke": {
+    "0C52716C": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "endless": true,
+   "steps": 3000
+  }
+ ],
+ "holdout": [
+  {
+   "about": "chip 17FD11DB revision 17, board 4",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "4"
+    ]
+   },
+   "poke": {
+    "0C52716C": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 17, board 3",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "3"
+    ]
+   },
+   "poke": {
+    "0C52716C": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "11"
+    }
+   ],
+   "steps": 4000,
+   "endless": true
+  },
+  {
+   "about": "chip 17FD11DB revision 5, board 0, an older chip: stays",
+   "regs": {},
+   "device_reads": {
+    "A05F689C": [
+     "0"
+    ]
+   },
+   "poke": {
+    "0C52716C": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "17FD11DB"
+    },
+    {
+     "r0": "5"
+    }
+   ],
+   "endless": true,
+   "steps": 3000
+  }
+ ]
+}

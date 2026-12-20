@@ -1,0 +1,1342 @@
+{
+ "dev": [
+  {
+   "about": "stage01.pvr",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "737461676530312E70767200",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F323230312F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "B"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565200"
+     }
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "abc.x",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "116162632E7800",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F393332352F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "poke_arg": {
+      "r4": "432E5800"
+     }
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "pic.raw",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "11117069632E72617700",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F313033332F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "7"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E52415700"
+     }
+    },
+    {
+     "r0": "FFFFFFFF"
+    },
+    {
+     "r0": "2"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "tex7.pvz",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "111111746578372E70767A00",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F343137392F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "8"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565A00"
+     }
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "FFFFFFFB"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "bg.vq1",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "62672E76713100",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F313933312F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "6"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E56513100"
+     }
+    },
+    {
+     "r0": "3"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "stage01.pvr",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "11737461676530312E70767200",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F383131372F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "B"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565200"
+     }
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "abc.x",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "11116162632E7800",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F373336342F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "poke_arg": {
+      "r4": "432E5800"
+     }
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "pic.raw",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "1111117069632E72617700",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F373733372F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "7"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E52415700"
+     }
+    },
+    {
+     "r0": "FFFFFFFF"
+    },
+    {
+     "r0": "2"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "tex7.pvz",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "746578372E70767A00",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F363231392F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "8"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565A00"
+     }
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "FFFFFFFB"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "bg.vq1",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "1162672E76713100",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F333433392F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "6"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E56513100"
+     }
+    },
+    {
+     "r0": "3"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "stage01.pvr",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "1111737461676530312E70767200",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F313533372F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "B"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565200"
+     }
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "abc.x",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "1111116162632E7800",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F373939332F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "poke_arg": {
+      "r4": "432E5800"
+     }
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "pic.raw",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "7069632E72617700",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F3436342F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "7"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E52415700"
+     }
+    },
+    {
+     "r0": "FFFFFFFF"
+    },
+    {
+     "r0": "2"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "tex7.pvz",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "11746578372E70767A00",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F363338362F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "8"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565A00"
+     }
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "FFFFFFFB"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "bg.vq1",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "111162672E76713100",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F373039302F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "6"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E56513100"
+     }
+    },
+    {
+     "r0": "3"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "stage01.pvr",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "111111737461676530312E70767200",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F393935322F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "B"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565200"
+     }
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "abc.x",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "6162632E7800",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F33342F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "poke_arg": {
+      "r4": "432E5800"
+     }
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "pic.raw",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "117069632E72617700",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F373239372F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "7"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E52415700"
+     }
+    },
+    {
+     "r0": "FFFFFFFF"
+    },
+    {
+     "r0": "2"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "tex7.pvz",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "1111746578372E70767A00",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F343336332F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "8"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565A00"
+     }
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "FFFFFFFB"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "bg.vq1",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "11111162672E76713100",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F333734382F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "6"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E56513100"
+     }
+    },
+    {
+     "r0": "3"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "stage01.pvr",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "737461676530312E70767200",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F3932362F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "B"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565200"
+     }
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "abc.x",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "116162632E7800",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F313530302F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "poke_arg": {
+      "r4": "432E5800"
+     }
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "pic.raw",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "11117069632E72617700",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F313339302F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "7"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E52415700"
+     }
+    },
+    {
+     "r0": "FFFFFFFF"
+    },
+    {
+     "r0": "2"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "tex7.pvz",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "111111746578372E70767A00",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F353931352F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "8"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565A00"
+     }
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "FFFFFFFB"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "bg.vq1",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "62672E76713100",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F323737302F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "6"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E56513100"
+     }
+    },
+    {
+     "r0": "3"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "stage01.pvr",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "11737461676530312E70767200",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F353034382F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "B"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565200"
+     }
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "abc.x",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "11116162632E7800",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F343132312F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "poke_arg": {
+      "r4": "432E5800"
+     }
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "pic.raw",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "1111117069632E72617700",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F393932372F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "7"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E52415700"
+     }
+    },
+    {
+     "r0": "FFFFFFFF"
+    },
+    {
+     "r0": "2"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "tex7.pvz",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "746578372E70767A00",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F333437362F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "8"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565A00"
+     }
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "FFFFFFFB"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "bg.vq1",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "1162672E76713100",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F393934312F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "6"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E56513100"
+     }
+    },
+    {
+     "r0": "3"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "stage01.pvr",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "1111737461676530312E70767200",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F3538352F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "B"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565200"
+     }
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "abc.x",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "1111116162632E7800",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F393532322F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "poke_arg": {
+      "r4": "432E5800"
+     }
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "pic.raw",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "7069632E72617700",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F323539342F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "7"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E52415700"
+     }
+    },
+    {
+     "r0": "FFFFFFFF"
+    },
+    {
+     "r0": "2"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "tex7.pvz",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "11746578372E70767A00",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F373035362F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "8"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565A00"
+     }
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "FFFFFFFB"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "bg.vq1",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "111162672E76713100",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F363434372F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "6"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E56513100"
+     }
+    },
+    {
+     "r0": "3"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "stage01.pvr",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "111111737461676530312E70767200",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F383334302F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "B"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565200"
+     }
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "abc.x",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300000"
+   },
+   "poke": {
+    "0C300000": "6162632E7800",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F363039352F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "5"
+    },
+    {
+     "poke_arg": {
+      "r4": "432E5800"
+     }
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "pic.raw",
+   "regs": {
+    "r4": "0C310003",
+    "r5": "0C300001"
+   },
+   "poke": {
+    "0C300000": "117069632E72617700",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F383931352F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "7"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E52415700"
+     }
+    },
+    {
+     "r0": "FFFFFFFF"
+    },
+    {
+     "r0": "2"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "tex7.pvz",
+   "regs": {
+    "r4": "0C310001",
+    "r5": "0C300002"
+   },
+   "poke": {
+    "0C300000": "1111746578372E70767A00",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F373238382F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "8"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E50565A00"
+     }
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "1"
+    },
+    {
+     "r0": "FFFFFFFB"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  },
+  {
+   "about": "bg.vq1",
+   "regs": {
+    "r4": "0C310002",
+    "r5": "0C300003"
+   },
+   "poke": {
+    "0C300000": "11111162672E76713100",
+    "0C310000": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "0C4EEA28": "444154412F383232352F00",
+    "0C4EF42C": "77777777"
+   },
+   "calls": [
+    {
+     "r0": "6"
+    },
+    {
+     "poke_arg": {
+      "r4": "2E56513100"
+     }
+    },
+    {
+     "r0": "3"
+    },
+    {
+     "r0": "0"
+    },
+    {},
+    {}
+   ],
+   "real": [
+    "quick_strcpy1"
+   ]
+  }
+ ]
+}

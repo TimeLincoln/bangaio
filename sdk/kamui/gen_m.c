@@ -16,7 +16,7 @@ int FUN_8c074314(int, int, int);
 int FUN_8c074362(int, int);
 int FUN_8c084094(int, int, int);
 int fmcalccrc(int, int);
-int thunk_FUN_8c0742be(int, int, int);
+int vms_copy_bytes(int, int, int);
 int FUN_8c074554(int a4);
 int FUN_8c0897b0(void);
 int FUN_8c074498(int a4);
@@ -31,7 +31,7 @@ int FUN_8c074554(int a4)
     t0 = 0xFFFFFFFA;
     if ((*(short *)((a4 + 0x2))) == 0) {
         (((struct o34_ushort *)(a4))->v) = (*(int *)((a4 + 0x28)));
-        thunk_FUN_8c0742be((*(int *)((a4 + 0x30))), ((a4 + 0x34) + 0x2), 0x3C);
+        vms_copy_bytes((*(int *)((a4 + 0x30))), ((a4 + 0x34) + 0x2), 0x3C);
         (((struct o3E_ushort *)((a4 + 0x34)))->v) = (fmcalccrc(0x3E, (a4 + 0x34)));
         FUN_8c074298((a4 + 0x34), ((*(int *)((a4 + 0xC))) + (((((*(int *)((a4 + 0x28))) + 0x1) << 2) << 2) << 2)), 0x40);
         t0 = 0xFFFFFFF6;

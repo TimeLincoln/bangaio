@@ -56,8 +56,8 @@ int syRtcGetCountForce(void);
 int syRtcMakeDayOfWeek(int, int, int);
 int syTmrDiffCount(int, int);
 int syTmrGetCount(void);
-int thunk_FUN_8c06c820(int, int);
-int thunk_FUN_8c0742be(int, int, int);
+int gd_same_string(int, int);
+int vms_copy_bytes(int, int, int);
 int vsprintf(int, int, int);
 int gdFsWaitCompleteReq(int a4, int a5, int a6, int a7);
 int syMalloc_default_calloc(int a4, int a5);
@@ -197,7 +197,7 @@ int fmMngFormat(int a4, int a5, int a6)
             if (t3 != 0) {
             } else {
                 t3 = *(int *)0x8C091460;
-                thunk_FUN_8c0742be(0x8C090740, (t3 + 0x34), 0x10);
+                vms_copy_bytes(0x8C090740, (t3 + 0x34), 0x10);
                 *(unsigned short *)(((*(int *)0x8C091460) + 0x2)) = a4;
                 (((struct o11_uchar *)((t3 + 0x34)))->v) = a4;
                 (((struct o10_uchar *)((t3 + 0x34)))->v) = (*(signed char *)(((*(int *)0x8C091460) + 0x0)));
@@ -499,7 +499,7 @@ int gdFsSearchName(int a4, int a5, int a6)
         for (;;) {
             if ((unsigned char)(*(signed char *)((t4 + 0x9))) == (unsigned char)t1) {
                 if (a6 == 1) {
-                    t5 = thunk_FUN_8c06c820(a4, (t4 + 0xA));
+                    t5 = gd_same_string(a4, (t4 + 0xA));
                     if (t5 != 1) {
                     } else {
                         break;
