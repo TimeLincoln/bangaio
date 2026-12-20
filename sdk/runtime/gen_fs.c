@@ -1,10 +1,10 @@
 /* Straight-line functions with calls and guards (batch gen_fs): generated from the code and checked by tests. Calls are
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
-int malloc(int a4, int a5, int a6, int a7);
-int free(int a4, int a5, int a6, int a7);
+int game_malloc(int a4, int a5, int a6, int a7);
+int game_free(int a4, int a5, int a6, int a7);
 
-int malloc(int a4, int a5, int a6, int a7)
+int game_malloc(int a4, int a5, int a6, int a7)
 {
     register int t1;
 
@@ -12,7 +12,7 @@ int malloc(int a4, int a5, int a6, int a7)
     return ((int (*)(int, int, int, int))(t1))(a4, a5, a6, a7);
 }
 
-int free(int a4, int a5, int a6, int a7)
+int game_free(int a4, int a5, int a6, int a7)
 {
     register int t1;
 

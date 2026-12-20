@@ -106,7 +106,7 @@ int buIsExistFile(int, int);
 int check_valid(int);
 int fmMngFormat(int);
 int fmMngInit(int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int sdGddaSetVol(int, int);
 int syTmrCountToMicro(int);
 int syTmrDiffCount(int, int);
@@ -114,7 +114,7 @@ int syTmrGetCount(void);
 int _add(int a4, int a5, int a6);
 void FUN_8c011056(void);
 int FUN_8c0520e6(void);
-int strncpy(int a4, int a5, int a6);
+int game_strncpy(int a4, int a5, int a6);
 int FUN_8c029c14(int a4, int a5, int a6);
 int FUN_8c02e2a8(int a4);
 int FUN_8c02eac4(int a4);
@@ -299,7 +299,7 @@ int FUN_8c0520e6(void)
     return t1;
 }
 
-int strncpy(int a4, int a5, int a6)
+int game_strncpy(int a4, int a5, int a6)
 {
     register int t0;
     register int t1;
@@ -1698,7 +1698,7 @@ int FUN_8c051c94(void)
     register int t5;
     register int t6;
 
-    memset((*(int *)0x8C4CAE0C), 0x0, 0x200);
+    game_memset((*(int *)0x8C4CAE0C), 0x0, 0x200);
     t3 = 0x8C05DE54;
     t5 = (*(int *)0x8C4CAE0C);
     for (;;) { t6 = *(int *)t3; t3 = (t3 + 4); if ((unsigned int)((0x8C05DE54 + 284)) < (unsigned int)t3) break; *(unsigned int *)t5 = t6; t5 = (t5 + 4); }

@@ -137,7 +137,7 @@ int gdFsClose(int);
 int gdFsGetFileSctSize(int, int);
 int gdFsGetSysHn(void);
 int gdFsOpen(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int pdVmsLcdIsReady(int);
 int pdVmsLcdWrite1(int, int);
 int sdGddaSetPan(int, int);
@@ -1383,7 +1383,7 @@ int FUN_8c0522b4(void)
 
     t0 = pdVmsLcdIsReady(0x1);
     if (t0 != 0) {
-        memset(((int)stk + 0), 0x0, 0xC0);
+        game_memset(((int)stk + 0), 0x0, 0xC0);
         t2 = pdVmsLcdWrite1(0x1, ((int)stk + 0));
         if (t2 != 0) {
             return 0x0;

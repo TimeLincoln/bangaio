@@ -29,8 +29,9 @@ NOP0(syMmuAddEntry)
 NOP0(syMmuDeleteEntry)
 NOP0(syIntAdrChk_init)
 NOP0(syRtcDbgWriteLog)
-/* syCblCheckCable: the cable type, 0 VGA (a host window is a progressive 640x480) */
-int syCblCheckCable(void) { return 0; }
+/* syCblCheckCable: the cable type, 0 VGA, 2 RGB, 3 composite. The disc's header (its peripherals word, 0799800, bit 4 clear) says the game
+   does not support VGA: on that cable its 320x240 coordinates land on a 640x480 picture, a quarter of it. On a TV's it sets 320x240 */
+int syCblCheckCable(void) { return 3; }
 unsigned int syRtcGetCountForce(void) { return (unsigned int)((long)time(0) + 631152000L); }
 /* the peripheral API's extras: no memory card screen, nothing to serve (the controller is read once a frame, platform.c) */
 NOP0(pdExecPeripheralServerUser)
@@ -51,10 +52,11 @@ int syHwInit(void)
     syTmrInit();
     return 0;
 }
+int syG2SysInit(void);
 int syHwInit2(void)
 {
     syChainInit();
-    return 0;
+    return syG2SysInit();      /* the G2 DMA channel table: sdMemBlkInit opens a channel right after (syG2DmaOpen) */
 }
 
 #ifdef GAME_DEFAULT_HANDLER
@@ -79,3 +81,16 @@ void port_game_irq(int evt)
         syChainMasterHandler(0x900);
 }
 #endif
+
+/* sdARM7ResetRel: the sound CPU let go. Its driver clears its tables first, and the library gives it time with an empty loop of 0x200000
+   turns (about 40 ms on the console), which the host's compiler drops: the first bank's address was written into a table still to be
+   cleared, and every sound effect of it refused. The wait is on the sound CPU's own time here */
+extern volatile unsigned long aica_run_samples;
+int sdARM7ResetRel(void)
+{
+    *(volatile uint32_t *)(uintptr_t)0xA0702C00u &= ~1u;
+    struct timespec ts = {0, 1000000};
+    for (int i = 0; i < 1000 && aica_run_samples < 44100 / 25; i++)
+        nanosleep(&ts, 0);
+    return 0;
+}

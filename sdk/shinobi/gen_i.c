@@ -21,7 +21,7 @@ int gdFsOpenG(int, int);
 int kdGetDriverMode(int);
 int kdSendFrame(void);
 int kdSetDriverMode(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_get_device(int);
 int mpdrv_get_deviceinfo(int);
 int mpdrv_get_portstatus(int);
@@ -96,7 +96,7 @@ int FUN_8c084094(int a4, int a5, int a6);
 int FUN_8c08406c(int a4, int a5, int a6);
 int FUN_8c0840a8(int a4, int a5, int a6);
 int FUN_8c05f8d0(void);
-int FUN_8c05f8c8(void);
+int _INITLIBH(void);
 int gdFsGetGlobalErrG(void);
 int gdFsGetWorkHnG(void);
 int gdFsGetSysHnG(void);
@@ -220,7 +220,7 @@ void pdLcdExit(void)
 
 int vmsfs_c_exit(void)
 {
-    memset(0x8C4E6190, 0x0, 0x400);
+    game_memset(0x8C4E6190, 0x0, 0x400);
     return 0x0;
 }
 
@@ -646,7 +646,7 @@ int FUN_8c05f8d0(void)
     return FUN_8c060932((*(int *)0x8C08F880));
 }
 
-int FUN_8c05f8c8(void)
+int _INITLIBH(void)
 {
     return FUN_8c0608da((*(int *)0x8C08F880));
 }
@@ -700,7 +700,7 @@ int vmsfs_setretry(int a4)
 
 int close_file_handle(int a4)
 {
-    return memset(a4, 0x0, 0x48);
+    return game_memset(a4, 0x0, 0x48);
 }
 
 void FUN_8c074974(void)

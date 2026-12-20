@@ -4,13 +4,13 @@ buCalcCRC
 buFbrDestroyServer
 buFbrEndFiber
 buFbrSleepVFiber
-calloc
+game_calloc
 fmMngExecServer
 fmMngFormat
 fmMngRead
 fmMngWrite
 fmcalccrc
-free
+game_free
 gdFsChangeDir
 gdFsCheckEof
 gdFsClose
@@ -37,7 +37,7 @@ gdFsStopRd
 gdFsTell
 gdFsTrans32
 gdFsWaitCompleteReq
-malloc
+game_malloc
 mpdrv_autoflash
 mpdrv_check_port
 mpdrv_debugmode
@@ -116,7 +116,7 @@ ovLibDeleteTbl
 ovLibEntryTbl
 ovSearchLib
 ovSearchLibByUuid
-realloc
+game_realloc
 syBtCfgSet
 syBtExit
 syCalloc

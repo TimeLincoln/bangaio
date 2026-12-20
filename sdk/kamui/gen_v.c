@@ -32,7 +32,7 @@ int kmiCopyToFrameBuffer(int, int, int);
 int kmtex_GetTextureLevel(int, int);
 int kmytex_FBDeQueueEntry(int, int, int);
 int kmytex_FBEnQueueEntry(int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int FUN_8c08838a(int a4, int a5, int a6);
 int FUN_8c0670e8(void);
 int FUN_8c088480(int a4, int a5);
@@ -541,7 +541,7 @@ int sdMemBlkQueueInit(int a4, int a5, int a6)
         (((struct o8_uint *)0x8C4EF700)->v) = ((*(int *)0x8C0912F0) + 0x68);
         (((struct o0_uint *)0x8C4EF700)->v) = a4;
         (((struct o4_uint *)0x8C4EF700)->v) = a5;
-        memset(((((struct o68_int *)((*(int *)0x8C0912F0)))->v)), 0xFF, ((a5 << 2) << 1));
+        game_memset(((((struct o68_int *)((*(int *)0x8C0912F0)))->v)), 0xFF, ((a5 << 2) << 1));
         if ((int)a5 > 0) {
             t0 = 0x0;
             t2 = 0x0;

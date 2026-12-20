@@ -299,19 +299,6 @@ NOOP("ADXF_Init", adxf_init)
 NOOP("ADXF_Finish", adxf_finish)
 NOOP("ADXF_ExecServer", adxf_exec_server)
 
-/* --- the GD-ROM file system: nothing to do without a drive (the game's own calls: init, the error callback, the
-   drive's state) ------------------------------------------------------------------------------------------------------ */
-
-int32_t gdfs_init(void) __asm__("gdFsInit");
-int32_t gdfs_init(void) { return 0; }
-int32_t gdfs_finish(void) __asm__("gdFsFinish");
-int32_t gdfs_finish(void) { return 0; }
-int32_t gdfs_entry_err(uint32_t fn, uint32_t obj) __asm__("gdFsEntryErrFuncAll");
-int32_t gdfs_entry_err(uint32_t fn, uint32_t obj) { (void)fn; (void)obj; return 0; }
-/* gdFsReqDrvStat: the request; gdFsGetDrvStat: 1 (paused: a disc in, idle) */
-int32_t gdfs_req_drv_stat(void) __asm__("gdFsReqDrvStat");
-int32_t gdfs_req_drv_stat(void) { return 0; }
-int32_t gdfs_get_drv_stat(void) __asm__("gdFsGetDrvStat");
-int32_t gdfs_get_drv_stat(void) { return 1; }
+/* gdFs, the GD-ROM file system below: gdfs.c */
 
 void port_files_init(void) { files_debug = getenv("PORT_DEBUG_FILES") != 0; }

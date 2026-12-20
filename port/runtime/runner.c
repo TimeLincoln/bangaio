@@ -76,6 +76,8 @@ static void map_fixed(uint64_t at, size_t size, int fd, const char *what)
         die(what);
 }
 
+void regtrap_init(void);                                     /* regtrap.c */
+int regtrap_fault(siginfo_t *si, void *ctx);
 static void map_machine(void)
 {
     int fd = memfd_create("dreamcast-ram", 0);
@@ -85,7 +87,12 @@ static void map_machine(void)
     map_fixed(0x8C000000u, PORT_RAM_SIZE, fd, "RAM mirror at 0x8C000000");
     map_fixed(0xAC000000u, PORT_RAM_SIZE, fd, "RAM mirror at 0xAC000000");
     /* hardware windows, as plain memory for now: system bus and video registers, sound, video memory, the SH-4's own registers */
-    map_fixed(0xA05F0000u, 0x00010000u, -1, "system and video registers");
+    int regs = memfd_create("dreamcast-registers", 0);
+    if (regs < 0 || ftruncate(regs, 0x00010000) < 0)
+        die("system and video registers");
+    map_fixed(0xA05F0000u, 0x00010000u, regs, "system and video registers");
+    map_fixed(PORT_REG_ALIAS, 0x00010000u, regs, "the runtime's view of the registers");
+    regtrap_init();
     map_fixed(0xA0700000u, 0x00010000u, -1, "sound registers");
     map_fixed(0xA0710000u, 0x00010000u, -1, "the AICA's clock");
     map_fixed(0xA0800000u, 0x00200000u, -1, "sound RAM");
@@ -269,6 +276,32 @@ static int raw_guest_call(int a, int b, int c, int d, int e, int f, int g, int h
     return r;
 }
 
+/* PORT_DEBUG_CALLS: the functions reached through their console address (a fault each), counted */
+static struct { uint32_t at; unsigned long n; } call_count[4096];
+static void count_call(uint32_t a)
+{
+    for (unsigned i = (a >> 1) & 4095, k = 0; k < 4096; k++, i = (i + 1) & 4095)
+        if (call_count[i].at == a || !call_count[i].at) {
+            call_count[i].at = a;
+            call_count[i].n++;
+            return;
+        }
+}
+static void report_calls(void)
+{
+    for (int k = 0; k < 25 && getenv("PORT_DEBUG_CALLS"); k++) {
+        int b = 0;
+        for (int i = 1; i < 4096; i++)
+            if (call_count[i].n > call_count[b].n)
+                b = i;
+        if (!call_count[b].n)
+            return;
+        const struct port_entry *e = port_lookup(0x8C000000u | (call_count[b].at & 0x00FFFFFFu));
+        fprintf(stderr, "calls: %9lu %08X %s\n", call_count[b].n, call_count[b].at, e ? e->name : "?");
+        call_count[b].n = 0;
+    }
+}
+
 static void on_fault(int sig, siginfo_t *si, void *ctx)
 {
     ucontext_t *uc = ctx;
@@ -277,6 +310,8 @@ static void on_fault(int sig, siginfo_t *si, void *ctx)
     last_fault_addr = (uint64_t)(uintptr_t)si->si_addr;
     last_fault_rbp = uc->uc_mcontext.gregs[REG_RBP];
     fault_count++;
+    if (sig == SIGSEGV && regtrap_fault(si, ctx))
+        return;
     if (sig == SIGFPE && console_div_by_zero(uc))
         return;
     uint64_t rip = uc->uc_mcontext.gregs[REG_RIP];
@@ -284,6 +319,7 @@ static void on_fault(int sig, siginfo_t *si, void *ctx)
     if (sig == SIGSEGV && rip == target && (target >> 24 == 0x0C || target >> 24 == 0x8C || target >> 24 == 0xAC)) {
         const struct port_entry *e = port_lookup(0x8C000000u | (target & 0x00FFFFFFu));
         if (e) {
+            count_call(target);
             if (trace_calls) {
                 char line[120];
                 int n = snprintf(line, sizeof line, "call %08X %s\n", target, e->name);
@@ -519,6 +555,10 @@ static void install_handlers(void)
     memset(&sa, 0, sizeof sa);
     sa.sa_sigaction = on_fault;
     sa.sa_flags = SA_SIGINFO | SA_ONSTACK | SA_NODEFER;
+    /* the timer tick (hw.c) waits while a fault is handled: an interrupt's handler may touch a register, a fault of its own (regtrap.c) */
+    sigfillset(&sa.sa_mask);
+    for (const int *q = (const int[]){SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGTRAP, SIGABRT, 0}; *q; q++)
+        sigdelset(&sa.sa_mask, *q);
     sigaction(SIGSEGV, &sa, 0);
     sigaction(SIGBUS, &sa, 0);
     sigaction(SIGILL, &sa, 0);
@@ -558,6 +598,10 @@ void port_unimplemented(const char *name, uint32_t addr)
 
 static void report_unimplemented(void)
 {
+    extern unsigned long port_vsyncs, port_reg_traps;
+    report_calls();
+    fprintf(stderr, PORT_NAME ": %lu frames, %lu vertical blanks, %lu register traps, %lu faults in all\n", port_frames, port_vsyncs,
+            port_reg_traps, fault_count);
     fprintf(stderr, PORT_NAME ": %u functions without C were called:\n", seen_n);
     for (unsigned i = 0; i < seen_n; i++)
         fprintf(stderr, "  %08X %-40s %lu\n", seen[i].addr, seen[i].name, seen[i].count);

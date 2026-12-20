@@ -30,8 +30,8 @@ int direntry_dirty(int, int);
 int gdFsClose(int);
 int gdFsCreateHnG(int, int, int, int);
 int gdFsReopenHn(int, int, int, int);
-int memcpy(int, int, int);
-int memset(int, int, int);
+int game_memcpy(int, int, int);
+int game_memset(int, int, int);
 int search_dir(int, int, int);
 int setjmp(int);
 int vmsfs_fclose(int, int);
@@ -351,7 +351,7 @@ int buFbrCreateFiber(int a4, int a5, int a6, int a7)
 
     *(unsigned int *)(((int)stk + 4)) = a5;
     *(unsigned int *)(((int)stk + 0)) = a6;
-    memset((((int)stk + 0) + 0x8), 0x0, 0x98);
+    game_memset((((int)stk + 0) + 0x8), 0x0, 0x98);
     t1 = (((struct o208_int *)(a4))->v);
     t14 = 0xFFFFFFFF;
     if (((((struct o20C_int *)(a4))->v)) != t1) {
@@ -374,9 +374,9 @@ int buFbrCreateFiber(int a4, int a5, int a6, int a7)
         (((struct o118_uint *)(t5))->v) = 0x0;
         *(unsigned int *)((t5 + 0x10)) = 0x0;
         (((struct o11C_uint *)(t5))->v) = 0x0;
-        memcpy((t5 + 0x18), (0x104 + a4), 0x100);
+        game_memcpy((t5 + 0x18), (0x104 + a4), 0x100);
         setjmp((((int)stk + 0) + 0x8));
-        memcpy((t5 + 0x18), (((int)stk + 0) + 0x8), 0x100);
+        game_memcpy((t5 + 0x18), (((int)stk + 0) + 0x8), 0x100);
         *(unsigned int *)((t5 + 0x18)) = (((((unsigned int)a7 >> 2) - 1) << 2) + (*(int *)(((int)stk + 0))));
         *(unsigned int *)((t5 + 0x20)) = (*(int *)(((int)stk + 4)));
         return t4;

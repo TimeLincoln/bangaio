@@ -40,6 +40,12 @@ static inline int port_masked(void) { return (port_sr & 0x10000000) || ((port_sr
 #error "PORT_NAME and PORT_TITLE come from tools/A-port/native_build.py: build with it"
 #endif
 
+/* The system bus and video registers (0xA05F0000): the game's view of the pages 0xA05F6000-0xA05F8FFF is protected, so an access the
+   build did not route to hw.c (the address in a variable) still gets there (regtrap.c). The runtime's own code uses the second view of
+   the same memory, through port_reg */
+#define PORT_REG_ALIAS 0x705F0000u
+#define port_reg(a) ((uint32_t)(a) >> 16 == 0xA05Fu ? (uint32_t)(a) - 0xA05F0000u + PORT_REG_ALIAS : (uint32_t)(a))
+
 #define PORT_RAM 0x0C000000u
 #define PORT_RAM_SIZE 0x01000000u
 #define PORT_IMAGE_BASE 0x8C010000u

@@ -5,7 +5,7 @@ struct o4E_uchar { char p[0x4E]; unsigned char v; };
 struct o4F_uchar { char p[0x4F]; unsigned char v; };
 int check_cache(int);
 int check_caps(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int set_fat(int, int, int);
 int set_vmstime(int, int);
 int vmsfs_mediainfo_retry(int, int);
@@ -85,7 +85,7 @@ int vmsfs_format(int a4, int a5, int a6, int a7, int a8)
             t190 = 0xFFFFFF01;
             if ((*(signed char *)((((*(int *)(((int)stk + 4))) + 0x8C4E85A8) + 0x8))) == 0) {
             } else {
-                memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x0, 0x200);
+                game_memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x0, 0x200);
                 t22 = vmsfs_write_retry(a4, (*(int *)(((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x1C))) + 0x8))), (*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))));
                 if ((int)t22 < 0) {
                     t182 = 0xFFFFFF81;
@@ -102,8 +102,8 @@ int vmsfs_format(int a4, int a5, int a6, int a7, int a8)
                         if ((int)t27 >= 0) {
                             t28 = *(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x1C));
                             *(unsigned int *)((t28 + 0x30)) = (*(int *)((t28 + 0x1C)));
-                            memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x0, 0x200);
-                            t35 = (memset(((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))) + 0x10), 0x20, 0x20));
+                            game_memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x0, 0x200);
+                            t35 = (game_memset(((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))) + 0x10), 0x20, 0x20));
                             t38 = 0x0;
                             t39 = (*(int *)(((int)stk + 8)));
                             for (;;) {
@@ -149,7 +149,7 @@ int vmsfs_format(int a4, int a5, int a6, int a7, int a8)
                             t108 = ((int (*)(int, int, int, int, int, int, int, int, int, int, int))((*(int *)(((*(int *)0x8C4E85A4) + 0x10)))))((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x54, (*(int *)(((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x1C))) + 0x34))), a7, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24));
                             t114 = ((int (*)(int, int, int, int, int, int, int, int, int, int, int))((*(int *)(((*(int *)0x8C4E85A4) + 0x10)))))((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x56, (*(int *)(((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x1C))) + 0x38))), a7, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24));
                             t120 = ((int (*)(int, int, int, int, int, int, int, int, int, int, int))((*(int *)(((*(int *)0x8C4E85A4) + 0x10)))))((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x44, (*(int *)(((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x1C))) + 0x0))), a7, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24));
-                            t122 = (memset((((a4 << 8) << 1) + 0x8C4ED4B4), 0x0, 0x200));
+                            t122 = (game_memset((((a4 << 8) << 1) + 0x8C4ED4B4), 0x0, 0x200));
                             t123 = 0x0;
                             for (;;) {
                                 if ((int)t123 >= (int)(*(int *)(((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x1C))) + 0x0)))) {
@@ -157,7 +157,7 @@ int vmsfs_format(int a4, int a5, int a6, int a7, int a8)
                                     t127 = *(int *)((t126 + 0x18));
                                     *(volatile int *)(((0x30 + t126) + 0x0));
                                     *(unsigned int *)(((int)stk + 0)) = t127;
-                                    t122 = (memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x28))), 0x0, ((t127 << 8) << 1)));
+                                    t122 = (game_memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x28))), 0x0, ((t127 << 8) << 1)));
                                     t122 = (write_dir_all(a4));
                                     t123 = 0xFFFA;
                                     t122 = (set_fat(a4, (*(int *)(((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x1C))) + 0x8))), t123));
@@ -179,9 +179,9 @@ int vmsfs_format(int a4, int a5, int a6, int a7, int a8)
                                         t145 = (t145 + 0x1);
                                     }
                                     t122 = (write_fat(a4));
-                                    t122 = (memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x55, 0x10));
+                                    t122 = (game_memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x55, 0x10));
                                     t122 = (write_sys(a4));
-                                    t122 = (memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x0, 0x10));
+                                    t122 = (game_memset((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x20))), 0x0, 0x10));
                                     t122 = 0x0;
                                     *(unsigned char *)((((a4 * 0x148) + 0x8C4E85A8) + 0xB)) = t122;
                                     *(unsigned char *)((((a4 * 0x148) + 0x8C4E85A8) + 0xC)) = t122;

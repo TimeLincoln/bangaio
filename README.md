@@ -30,14 +30,14 @@ TOTAL TEST COVERAGE           74.6%  the instructions the cases ran, of all inst
 FUNCTIONS LEFT  (97.3% complete) 77  of the 2851 functions that can be C (6 with no C form are counted apart)
 BYTES LEFT   (96.3% complete) 15774  of 422238 bytes of code that can be C
 FUNCTIONS                            
-  unnamed                      1964  functions still called FUN_... (1964 of 2908)
-  Not written C                  29  4710 bytes
+  unnamed                      1960  functions still called FUN_... (1960 of 2908)
+  Not written C                  77  15774 bytes
   Written C with errors           0  0 bytes
   Not drawn                       0  0 bytes
-  Drawn with errors              10  5982 bytes
-  Checked with errors            38  5082 bytes
+  Drawn with errors               0  0 bytes
+  Checked with errors             0  0 bytes
   No C form                    0.2%  an instruction or a register convention with no C form
-  documented                  30.2%  877 named functions in docs/*.md
+  documented                  30.3%  880 named functions in docs/*.md
 SDK                                  
   with C                      95.9%  1262 of 1316
   object code only             0.0%  0 of 1316

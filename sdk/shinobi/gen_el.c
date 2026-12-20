@@ -27,7 +27,7 @@ int vmsfs_connect(int a4);
 int pdExecPeripheralServerUser(void);
 int gdFsDaPlaySctG(int a4, int a5, int a6, int a7);
 int trigger(int a4, int a5);
-int FUN_8c06dc9c(void);
+int sySqInit(void);
 
 int vmsfs_connect(int a4)
 {
@@ -250,7 +250,7 @@ int trigger(int a4, int a5)
     return (t6 + 0x1);
 }
 
-int FUN_8c06dc9c(void)
+int sySqInit(void)
 {
     register int t0;
     register int t4;

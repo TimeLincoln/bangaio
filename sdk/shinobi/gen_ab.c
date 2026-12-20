@@ -45,7 +45,7 @@ int kdSetHandler(int, int);
 int kmProcessVertexRenderState(int);
 int kmSetVertexRenderState(int);
 int make_header(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_clear_deviceinfo(int);
 int mpdrv_make_deviceinfo(int, int, int);
 int sdUtilCalculationFade(int, int, int, int);
@@ -193,8 +193,8 @@ int buFbrCreateServer(int a4)
         (((struct o208_uint *)(t2))->v) = a4;
         (((struct o20C_uint *)(t2))->v) = 0x0;
         (((struct o204_uint *)(t2))->v) = 0x0;
-        memset((0x210 + t2), 0x0, 0xB68);
-        memset((0x104 + t2), 0x0, 0x100);
+        game_memset((0x210 + t2), 0x0, 0xB68);
+        game_memset((0x104 + t2), 0x0, 0x100);
         setjmp((0x104 + t2));
         *(unsigned int *)((t2 + 0x0)) = 0x1;
         *(unsigned int *)0x8C529258 = ((*(int *)0x8C529258) + 0x1);
@@ -661,7 +661,7 @@ int clear_file(int a4, int a5)
                 t8 = t6;
             }
         }
-        memset((*(int *)(((int)stk + 4))), 0x0, 0x20);
+        game_memset((*(int *)(((int)stk + 4))), 0x0, 0x20);
         direntry_dirty(a4, t0);
         return 0x0;
     }

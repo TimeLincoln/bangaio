@@ -112,8 +112,8 @@ int _duchek(float, float);
 int _mult64(int, int, int, int);
 int _pow10(int, int, int);
 int _rnd(int, int);
-int memcpy(int, int, int);
-int memset(int, int, int);
+int game_memcpy(int, int, int);
+int game_memset(int, int, int);
 int FUN_8c0505f4(int a4, int a5);
 int _power(int a4, int a5, int a6);
 int FUN_8c03a628(int a4);
@@ -256,12 +256,12 @@ int _power(int a4, int a5, int a6)
     t4 = (int)((int)t1 % (int)0x1B);
     if ((t0 == 1) && (t4 != 0)) {
         *(unsigned short *)(((int)stk + 0)) = (*(short *)0x8C056A6C);
-        memcpy((((int)stk + 0) + 0x1C), 0x8C056A1C, 0x8);
+        game_memcpy((((int)stk + 0) + 0x1C), 0x8C056A1C, 0x8);
         *(unsigned char *)(((((int)stk + 0) + 0x1C) + 0x8)) = 0x0;
         t11 = 0x0;
         t10 = (0x1B - t4);
     } else {
-        memset((((int)stk + 0) + 0x1C), 0x0, 0x9);
+        game_memset((((int)stk + 0) + 0x1C), 0x0, 0x9);
         t8 = *(signed char *)(((((int)stk + 0) + 0x1C) + 0x0));
         (((struct o1C_uchar *)(((int)stk + 0)))->v) = (t8 | 0x80);
         *(unsigned short *)(((int)stk + 0)) = 0x0;
@@ -312,7 +312,7 @@ int _power(int a4, int a5, int a6)
         }
     }
     *(unsigned short *)(((*(int *)(((int)stk + 8))) + 0x0)) = (*(short *)(((int)stk + 0)));
-    return (memcpy((*(int *)(((int)stk + 12))), (((int)stk + 0) + 0x1C), 0x8));
+    return (game_memcpy((*(int *)(((int)stk + 12))), (((int)stk + 0) + 0x1C), 0x8));
 }
 
 int FUN_8c03a628(int a4)

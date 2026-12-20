@@ -91,7 +91,7 @@ int FUN_8c052408(int);
 int FUN_8c0672a8(int);
 int FUN_8c0673ec(int);
 int kmiLogFileOpen(int);
-int memcpy(int, int, int);
+int game_memcpy(int, int, int);
 int syFree(int);
 int thunk_FUN_8c0218d6(int);
 int FUN_8c014270(int a4, int a5, int a6);
@@ -805,7 +805,7 @@ int FUN_8c053f8e(int a4, int a5, int a6, int a7)
 
     t0 = *(int *)((a6 + 0x0));
     if (t0 == 1) {
-        t1 = memcpy((*(int *)((a6 + 0x4))), a4, a5);
+        t1 = game_memcpy((*(int *)((a6 + 0x4))), a4, a5);
         *(unsigned int *)((a6 + 0x4)) = ((*(int *)((a6 + 0x4))) + a5);
         *(unsigned int *)((a6 + 0x8)) = ((*(int *)((a6 + 0x8))) + a5);
         return t1;

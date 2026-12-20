@@ -675,9 +675,10 @@ static uint32_t reg_read(uint32_t off, int size)
     (void)size;
     if (off == 0x2810) { /* the monitored channel's envelope and loop flag */
         int c = (reg16(0x280C) >> 8) & 63;
-        uint32_t v = ((uint32_t)ch[c].env & 0x1FFF) | (ch[c].lp_hit ? 0x8000 : 0);
-        if (!ch[c].playing)
-            v |= 0x1FFF;
+        /* bits 0-12 the envelope's level (0x1FFF silent), 13-14 its state (0 attack, 1 and 2 decay, 3 release: an ended voice too, by which
+           a driver finds a free one), 15 the loop flag */
+        uint32_t v = ch[c].playing ? ((uint32_t)ch[c].env & 0x1FFF) | (uint32_t)ch[c].env_state << 13 : 0x7FFF;
+        v |= ch[c].lp_hit ? 0x8000 : 0;
         ch[c].lp_hit = 0;
         return v;
     }
@@ -692,6 +693,12 @@ static void reg_write(uint32_t off, uint32_t v, int size)
 {
     (void)size;
     v &= 0xFFFF;
+    static int log_on = -1;
+    static unsigned logged;
+    if (log_on < 0)
+        log_on = getenv("PORT_DEBUG_AICA") != 0;
+    if (log_on && arm.r[15] != 0x000AD4 && (off < 0x2000 || off < 0x2890 || off >= 0x2D00) && logged < 3000 && ++logged)
+        fprintf(stderr, "aica: %04X = %04X (pc %06X)\n", off, v, arm.r[15]);
     if (off < 0x2000) {
         int c = off / 0x80, i = (off % 0x80) / 4;
         set_reg16(off, (uint16_t)(i == 0 ? v & 0x7FFF : v));
@@ -766,6 +773,24 @@ static void tick_timers(void)
 #define ARM_PER_SAMPLE 64 /* about 2.8 million ARM instructions a second */
 
 static int was_reset = 1;
+volatile unsigned long aica_run_samples;      /* since the sound CPU's reset was last released */
+
+/* the CD's two channels (EXTS): each has a level, 3 dB a step down from 15 with 0 silent, and a pan, in the registers after the DSP
+   outputs' (0x2040 left, 0x2044 right), which the sound driver sets for sdGddaSetVol and sdGddaSetPan */
+void gd_cd_sample(int16_t *l, int16_t *r); /* gdfs.c */
+static void cd_input(int32_t *l, int32_t *r)
+{
+    static const int32_t level[16] = {0, 512, 724, 1024, 1448, 2048, 2896, 4096, 5793, 8192, 11585, 16384, 23170, 32768, 46341, 65536};
+    int16_t s[2];
+    gd_cd_sample(&s[0], &s[1]);
+    for (int c = 0; c < 2; c++) {
+        uint32_t reg = reg16(0x2040 + c * 4), pan = reg & 31;
+        int32_t v = (int32_t)(((int64_t)s[c] * level[(reg >> 8) & 15]) >> 16);
+        int32_t cut = (pan & 15) == 15 ? 0 : (int32_t)(((int64_t)v * level[15 - (pan & 15)]) >> 16);
+        *l += pan & 16 ? v : cut;      /* bit 4: the right side is the one turned down */
+        *r += pan & 16 ? cut : v;
+    }
+}
 
 /* mix frames of the AICA into out (stereo, added) */
 void aica_render(int32_t *out, int frames)
@@ -779,6 +804,7 @@ void aica_render(int32_t *out, int frames)
             update_interrupts();
         }
         was_reset = reset;
+        aica_run_samples = reset ? 0 : aica_run_samples + 1;
         if (arm.running)
             for (int i = 0; i < ARM_PER_SAMPLE; i++)
                 step_arm();
@@ -786,6 +812,7 @@ void aica_render(int32_t *out, int frames)
         int32_t l = 0, r = 0;
         for (int c = 0; c < 64; c++)
             render_channel(c, &l, &r);
+        cd_input(&l, &r);
         out[f * 2] += l;
         out[f * 2 + 1] += r;
     }

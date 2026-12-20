@@ -35,8 +35,8 @@ int kbCfgIni(int, int, int);
 int kdGetGunLatchedPort(void);
 int kdSetHandler(int, int);
 int kmRender(void);
-int memcpy(int, int, int);
-int memset(int, int, int);
+int game_memcpy(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_get_device(int);
 int syChainDeleteHandler(int);
 int vmsfs_c_exit(void);
@@ -195,7 +195,7 @@ int vmsfs_memcmp(int a4, int a5)
 
 int buFbrInit(void)
 {
-    memset(0x8C527758, 0x0, 0x1AF8);
+    game_memset(0x8C527758, 0x0, 0x1AF8);
     (((struct o0_uint *)0x8C529250)->v) = 0x0;
     (((struct o4_uint *)0x8C529250)->v) = 0x0;
     (((struct o8_uint *)0x8C529250)->v) = 0x0;
@@ -481,7 +481,7 @@ int syCfgGetIDAddress(int a4, int a5, int a6)
 
 int vmsfs_c_settime(int a4, int a5)
 {
-    return memcpy(((((((a4 << 2) << 2) << 2) << 1) + 0x8C4E6190) + 0x6C), a5, 0x8);
+    return game_memcpy(((((((a4 << 2) << 2) << 2) << 1) + 0x8C4E6190) + 0x6C), a5, 0x8);
 }
 
 int str_len(int a4)
@@ -647,7 +647,7 @@ int gdFsDaRelease(int a4, int a5, int a6, int a7)
 
 int vmsfs_exit(void)
 {
-    memset(0x8C4E85A8, 0x0, 0xA40);
+    game_memset(0x8C4E85A8, 0x0, 0xA40);
     vmsio_exit();
     return 0x0;
 }

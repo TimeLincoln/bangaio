@@ -111,10 +111,10 @@ int FUN_8c05243e(int);
 int FUN_8c074974(void);
 int check_valid(int);
 int fmMngRead(int, int);
-int free(int);
+int game_free(int);
 int kmiLogFileOpen(int);
 int sdGddaSetVol(int, int);
-int strncpy(int, int, int);
+int game_strncpy(int, int, int);
 int thunk_FUN_8c0218d6(int);
 int wait_done(void);
 int FUN_8c01111c(int a4, int a5, int a6, int a7);
@@ -643,7 +643,7 @@ int ntInfGetLoginId(int a4, int a5)
         if (t2 == 1) {
             t3 = (t1 + 0x8);
         }
-        strncpy(a5, t3, 0x1C);
+        game_strncpy(a5, t3, 0x1C);
     }
     return t0;
 }
@@ -670,7 +670,7 @@ int ntInfGetLoginPasswd(int a4, int a5)
         if (t2 == 1) {
             t3 = (t1 + 0x24);
         }
-        strncpy(a5, t3, 0x10);
+        game_strncpy(a5, t3, 0x10);
     }
     return t0;
 }
@@ -956,7 +956,7 @@ int ntInfGetMailServer(int a4, int a5)
         if (t2 == 1) {
             t3 = 0xE4;
         }
-        strncpy(a5, (t3 + t1), 0x20);
+        game_strncpy(a5, (t3 + t1), 0x20);
     }
     return t0;
 }
@@ -983,7 +983,7 @@ int ntInfGetPopPasswd(int a4, int a5)
         if (t2 == 1) {
             t3 = 0x134;
         }
-        strncpy(a5, (t3 + t1), 0x10);
+        game_strncpy(a5, (t3 + t1), 0x10);
     }
     return t0;
 }
@@ -1010,7 +1010,7 @@ int ntInfGetPopServer(int a4, int a5)
         if (t2 == 1) {
             t3 = 0x104;
         }
-        strncpy(a5, (t3 + t1), 0x20);
+        game_strncpy(a5, (t3 + t1), 0x20);
     }
     return t0;
 }
@@ -1037,7 +1037,7 @@ int ntInfGetMailAddress(int a4, int a5)
         if (t2 == 1) {
             t3 = 0xB4;
         }
-        strncpy(a5, (t3 + t1), 0x30);
+        game_strncpy(a5, (t3 + t1), 0x30);
     }
     return t0;
 }
@@ -1064,7 +1064,7 @@ int ntInfGetPopId(int a4, int a5)
         if (t2 == 1) {
             t3 = 0x124;
         }
-        strncpy(a5, (t3 + t1), 0x10);
+        game_strncpy(a5, (t3 + t1), 0x10);
     }
     return t0;
 }
@@ -1091,7 +1091,7 @@ int ntInfGetProxyServer(int a4, int a5)
         if (t2 == 1) {
             t3 = 0x144;
         }
-        strncpy(a5, (t3 + t1), 0x20);
+        game_strncpy(a5, (t3 + t1), 0x20);
     }
     return t0;
 }
@@ -1229,14 +1229,14 @@ int ntInfExit(void)
     if (((((struct o0_int *)0x8C05F878)->v)) != 0) {
         FUN_8c074974();
         if ((((((struct o8_int *)0x8C05F878)->v)) & 1) == 0) {
-            free(((((struct o0_int *)0x8C05F878)->v)));
+            game_free(((((struct o0_int *)0x8C05F878)->v)));
         }
         (((struct o0_uint *)0x8C05F878)->v) = 0x0;
     }
     t10 = (((struct o4_int *)0x8C05F878)->v);
     if (t10 != 0) {
         if ((((((struct o8_int *)0x8C05F878)->v)) & 2) == 0) {
-            free(t10);
+            game_free(t10);
         }
         (((struct o4_uint *)0x8C05F878)->v) = 0x0;
     }

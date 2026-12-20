@@ -31,7 +31,7 @@ extern int _builtin_get_imask(void);
 extern void _builtin_set_imask(int);
 int kmiDMAtoTARequest(int, ...);
 int kmyConvertAddress64to32(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int sdHostCmd2ndBufInit(int, int);
 int sdHostCmdPrimBufInit(int);
 int sdHostCmdSet(int);
@@ -119,7 +119,7 @@ int sdSysWrkInit(void)
     t0 = _builtin_get_imask();
     _builtin_set_imask(0xF);
     (((struct o0_uint *)0x8C0912F0)->v) = 0x8C4F5380;
-    memset(0x8C4F5380, 0xFF, 0x444);
+    game_memset(0x8C4F5380, 0xFF, 0x444);
     (((struct o9C_uint *)(((((struct o0_int *)0x8C0912F0)->v))))->v) = 0x0;
     sdMemBlkInit(0x8C4F57D4, 0x40);
     sdMemBlkQueueInit(0x8C4F67D4, 0x40);

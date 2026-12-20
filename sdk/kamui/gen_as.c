@@ -27,7 +27,7 @@ extern int _builtin_get_imask(void);
 extern void _builtin_prefetch(void *);
 extern void _builtin_set_imask(int);
 int kmiWriteRegister_8c08aba4(int, int);
-int memcpy(int, int, int);
+int game_memcpy(int, int, int);
 int sdHostCmd2ndBufSend(void);
 int sdMemBlkServer(void);
 int sdMidiServer(void);
@@ -162,7 +162,7 @@ int sdHostCmdPrimBufSet(int a4)
         *(unsigned int *)((t0 + 0xC)) = (t2 + 0x1);
         t3 = *(int *)((t0 + 0x8));
         *(unsigned char *)(((((((t2 + 0x1) - 1) << 2) << 2) + t3) + 0x0)) = (*(int *)((a4 + 0x8)));
-        memcpy(((((((t2 + 0x1) - 1) << 2) << 2) + t3) + 0x2), (a4 + 0xC), 0xE);
+        game_memcpy(((((((t2 + 0x1) - 1) << 2) << 2) + t3) + 0x2), (a4 + 0xC), 0xE);
         *(unsigned int *)((a4 + 0x0)) = 0x0;
         t0 = *(int *)0x8C0912F0;
         *(unsigned int *)((t0 + 0x18)) = ((*(int *)((t0 + 0x18))) - 1);

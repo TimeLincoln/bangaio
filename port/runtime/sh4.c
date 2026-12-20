@@ -80,6 +80,7 @@ static void stop(const char *why, u32 pc, u32 op)
     { void *bt[40]; int n = backtrace(bt, 40); printf("  host stack:\n"); fflush(stdout); backtrace_symbols_fd(bt, n, 1); }
     { int k; printf("  recent pcs:"); for (k = 0; k < 32; k++) printf(" %X", hist[(hn + k) & 31]); printf("\n  entries by depth: %X %X %X %X %X", last_entry[0], last_entry[1], last_entry[2], last_entry[3], last_entry[4]); printf("\n  depth %d in_irq %d pr %08X r0-r15:", depth, port_in_interrupt(), c.pr); for (k = 0; k < 16; k++) printf(" %X", c.r[k]); printf("\n"); }
     printf("  sh4: %s at %08X (opcode %04X)\n", why, pc, op);
+    fflush(stdout);
     abort();
 }
 
@@ -454,6 +455,7 @@ void interp_save(void);
 void interp_restore(void);
 static void interp_safe_point(void)
 {
+    if (port_in_interrupt()) return;             /* a handler's own code: no interrupt nests, and the save below would replace the interrupted code's */
     if (port_host_depth != 1) return;            /* host code the runtime must not interrupt is waiting on this call */
     interp_save(); port_host_depth--; hw_deliver(); port_host_depth++; interp_restore();
 }
@@ -465,7 +467,11 @@ void interp_restore(void) { *(__typeof__(saved) *)&c = saved; depth = saved_dept
 int interp_call(u32 addr, int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                 float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11)
 {
-    u32 save_pr = c.pr, save_r15 = c.r[15], ret;
+    u32 save_pr, save_r15, ret;
+    port_host_depth++;                           /* the runtime's interrupts wait while guest code runs (they run at the safe points), and while its
+                                                    registers and stack are set up: a handler then would start at the same stack top */
+    __asm__ volatile("" ::: "memory");
+    save_pr = c.pr; save_r15 = c.r[15];
     if (!depth) { char *t = getenv("SH4_TRACE"); trace = t != 0 && (t[0] != 'l' || sh4_gate); }
     if (depth == 0) c.r[15] = STACK_TOP;
     c.r[15] -= 16;
@@ -478,13 +484,13 @@ int interp_call(u32 addr, int a0, int a1, int a2, int a3, int a4, int a5, int a6
     c.pr = SENTINEL; c.pc = addr;
     depth++;
     if (trace && !skipped(addr)) printf("  [sh4] enter %08X (%d, %d, %d, %d)\n", addr, a0, a1, a2, a3);
-    port_host_depth++;                           /* the runtime's interrupts wait while guest code runs (they run at the safe points) */
     while (c.pc != SENTINEL) { if ((++safe_n & 255) == 0) interp_safe_point(); step(0); }
-    if (--port_host_depth == 0) hw_deliver();
     depth--;
     if (trace && !skipped(addr)) printf("  [sh4] leave %08X = %d\n", addr, (int)c.r[0]);
     ret = c.r[0]; interp_f0 = bf(c.fr[0]);
     { static unsigned int wa; static int nw2, init; static unsigned long calls, errs; if (wa && addr == wa) { calls++; if (ret) errs++; if (calls % 200 == 0) printf("[fn] %lu calls, %lu returned non-zero\n", calls, errs); } if (!init) { init = 1; wa = getenv("CT_FNWATCH") ? (unsigned int)strtoul(getenv("CT_FNWATCH"), 0, 16) : 0; } if (wa && addr == wa && (!getenv("CT_FNWATCH_ERR") || ret != 0) && nw2++ < 30) printf("[fn] %08X (%d, %d, %d, %d) = %d (0x%X)\n", addr, a0, a1, a2, a3, (int)ret, ret); }
     c.pr = save_pr; c.r[15] = save_r15;
+    __asm__ volatile("" ::: "memory");
+    if (--port_host_depth == 0) { float f0 = interp_f0; hw_deliver(); interp_f0 = f0; }
     return (int)ret;
 }

@@ -30,7 +30,7 @@ int FUN_8c0882cc(int);
 int FUN_8c088c20(int);
 int kmiCopyToFrameBuffer(int, int, int);
 int kmtex_GetTextureLevel(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int syG2Write(int, int, int, int, int, int);
 int kmiFBreset(void);
 int FUN_8c067040(void);
@@ -311,7 +311,7 @@ int sdHostCmd2ndBufInit(int a4, int a5, int a6)
         *(unsigned int *)(((*(int *)0x8C0912F0) + 0x1C)) = 0x0;
         *(unsigned int *)(((*(int *)0x8C0912F0) + 0x24)) = 0x0;
         *(unsigned int *)0x8C4EF6F4 = a4;
-        memset(a4, 0x0, (((a5 << 2) << 2) << 1));
+        game_memset(a4, 0x0, (((a5 << 2) << 2) << 1));
         if ((unsigned int)0x0 < (unsigned int)a5) {
             t0 = 0x0;
             t2 = 0x0;

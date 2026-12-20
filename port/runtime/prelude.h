@@ -21,6 +21,7 @@ typedef struct { int w[12]; } Stk12;
 typedef struct { int w[13]; } Stk13;
 typedef struct { int w[16]; } Stk16;
 typedef struct { int w[29]; } Stk29;
+typedef struct { int w[63]; } Stk63;
 typedef struct { int w[714]; } Stk714;
 #endif
 
@@ -50,6 +51,10 @@ float port_fipr();
 #define _builtin_ftrv port_ftrv
 #define _builtin_ld_ext port_ld_ext
 #define _builtin_st_ext port_st_ext
+
+/* the SH-4's shifts by a register (native_build.py variable_shifts): n >= 0 left by n, else right by -n, 32 taking every bit out */
+static __inline__ int port_shad(int x, int n) { return n >= 0 ? (int)((unsigned int)x << (n & 31)) : (n & 31) ? x >> (32 - (n & 31)) : x >> 31; }
+static __inline__ unsigned int port_shld(unsigned int x, int n) { return n >= 0 ? x << (n & 31) : (n & 31) ? x >> (32 - (n & 31)) : 0; }
 
 /* an absolute address above 2 GB kept in a register, zero-extended (tools/A-port/native_build.py high_literals) */
 static __inline__ unsigned int port_k(unsigned int a) { __asm__("" : "+r"(a)); return a; }

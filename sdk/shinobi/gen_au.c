@@ -63,7 +63,7 @@ int mpdrv_init_ex(int, int, int, int);
 int mpdrv_set_bread_ns(int, int, int, int, int);
 int mpdrv_set_getlerr_ns(int, int, int, int, int);
 int sdSysWrkInit(void);
-int strlen(int);
+int game_strlen(int);
 int syChainAddHandler(int, int, int, int);
 int vmsfs_c_getstate(int);
 int vmsfs_c_setfname(int, int, int);
@@ -147,7 +147,7 @@ int sdLibInit(void)
     _builtin_set_imask(0xF);
     t1 = sdSysWrkInit();
     syChainAddHandler(0x900, 0x8C06C080, 0x60, 0x0);
-    strlen((*(int *)0x8C0902BC));
+    game_strlen((*(int *)0x8C0902BC));
     _builtin_set_imask(t0);
     if (t1 != 0) {
         FUN_8c06c06c(0x8C06042C, t1);

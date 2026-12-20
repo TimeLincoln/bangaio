@@ -89,9 +89,9 @@ int buCalcBackupFileSize(int, int, int);
 int buMakeBackupFileImage(int, int);
 int buSaveFile(int, int, int, int, int, int);
 int buStat(int);
-int memcpy(int, int, int);
-int memset(int, int, int);
-int strcpy(int, int);
+int game_memcpy(int, int, int);
+int game_memset(int, int, int);
+int game_strcpy(int, int);
 int syRtcGetDate(int);
 int thunk_FUN_8c0218d6(int);
 int FUN_8c051ec4(void);
@@ -122,10 +122,10 @@ int FUN_8c051ec4(void)
     t39 = 0x0;
     if (t0 != 0) {
         FUN_8c052116();
-        memset(((int)stk + 4), 0x0, 0x60);
-        strcpy(((int)stk + 4), 0x8C056708);
-        strcpy((((int)stk + 4) + 0x12), 0x8C05671C);
-        memcpy((((int)stk + 4) + 0x34), 0x8C05DE44, 0x10);
+        game_memset(((int)stk + 4), 0x0, 0x60);
+        game_strcpy(((int)stk + 4), 0x8C056708);
+        game_strcpy((((int)stk + 4) + 0x12), 0x8C05671C);
+        game_memcpy((((int)stk + 4) + 0x34), 0x8C05DE44, 0x10);
         *(unsigned int *)(((int)stk + 72)) = 0x8C05DF70;
         *(unsigned int *)(((int)stk + 76)) = 0x8C05DF90;
         *(unsigned short *)(((int)stk + 80)) = 0x3;
@@ -163,7 +163,7 @@ int FUN_8c051ec4(void)
                         t29 = 0x0;
                     } else {
                         { struct mvb8 { char b[8]; }; *(struct mvb8 *)(0x8C4DA27C) = *(struct mvb8 *)((((int)stk + 4) + 0x6C)); }
-                        memcpy(0x8C4DAE84, (*(int *)0x8C4CAE0C), 0x200);
+                        game_memcpy(0x8C4DAE84, (*(int *)0x8C4CAE0C), 0x200);
                         (((struct o0_uchar *)0x8C4CAE09)->v) = 0x0;
                         t29 = 0x1;
                     }

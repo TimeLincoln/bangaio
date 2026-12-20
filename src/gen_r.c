@@ -138,9 +138,9 @@ int _add(int, int, int);
 int _mvsto2b(int, int);
 int init_fm(int, int, int);
 int load_net_info(int);
-int malloc(int);
-int memcpy(int, int, int);
-int memset(int, int, int);
+int game_malloc(int);
+int game_memcpy(int, int, int);
+int game_memset(int, int, int);
 int thunk_FUN_8c0218d6(int);
 int FUN_8c03f9fc(int a4);
 int _mult(int a4, int a5, int a6);
@@ -214,12 +214,12 @@ int _mult(int a4, int a5, int a6)
     register int t7;
 
     *(unsigned int *)(((int)stk + 4)) = a4;
-    memset(a6, 0x0, 0x10);
+    game_memset(a6, 0x0, 0x10);
     t1 = 0x7;
     for (;;) {
         t15 = (short)t1;
         if ((unsigned char)(*(signed char *)((a5 + (short)t1))) != 0) {
-            memset((((int)stk + 0) + 0x8), 0x0, 0x10);
+            game_memset((((int)stk + 0) + 0x8), 0x0, 0x10);
             t2 = 0x7;
             for (;;) {
                 t6 = *(signed char *)(((short)t2 + (*(int *)(((int)stk + 4)))));
@@ -233,7 +233,7 @@ int _mult(int a4, int a5, int a6)
                 }
             }
             if ((short)t1 == 7) {
-                t15 = (memcpy(((short)t1 + a6), ((short)t1 + (((int)stk + 0) + 0x8)), 0x9));
+                t15 = (game_memcpy(((short)t1 + a6), ((short)t1 + (((int)stk + 0) + 0x8)), 0x9));
             } else {
                 t15 = (_add(((short)t1 + a6), ((short)t1 + (((int)stk + 0) + 0x8)), 0x9));
             }
@@ -492,14 +492,14 @@ int ntInfInit(int a4, int a5, int a6)
     v0_3 = (0x8C05F880);
     v0_4 = (0x8C05F878);
     if ((v0_1 != 0)) goto L_8C05287C;
-    v0_5 = malloc(0x4000);
+    v0_5 = game_malloc(0x4000);
     *(unsigned int *)((v0_4 + 0x0)) = v0_5;
     if ((v0_5 == 0)) goto L_8C0528A2;
     L_8C052884:;
     v0_1 = (init_fm((*(int *)((v0_4 + 0x0))), v0_1, v0_2)) != 0;
     if (v0_1) goto L_8C0528E6;
     if (((*(int *)(((int)stk + 0))) != 0)) goto L_8C0528C8;
-    v0_1 = malloc(0x2D0);
+    v0_1 = game_malloc(0x2D0);
     *(unsigned int *)((v0_0 + 0x0)) = v0_1;
     if ((v0_1 != 0)) goto L_8C0528D2;
     L_8C0528A2:;
@@ -507,7 +507,7 @@ int ntInfInit(int a4, int a5, int a6)
     L_8C0528EC:;
     return v0_0;
     L_8C0528D2:;
-    memset((*(int *)((v0_0 + 0x0))), 0x0, 0x2D0);
+    game_memset((*(int *)((v0_0 + 0x0))), 0x0, 0x2D0);
     v0_0 = (load_net_info((*(int *)((v0_0 + 0x0))))) == 0;
     if (v0_0) goto L_8C0528EA;
     L_8C0528E6:;

@@ -79,7 +79,7 @@ int mpdrv_setcmd_force(int a4, int a5, int a6, int a7, int a8, int a9);
 int vmsio_block_write(int a4, int a5, int a6);
 int FUN_8c0657d4(int a4, int a5, int a6);
 int vmsio_get_media_info(int a4, int a5, int a6, int a7);
-void FUN_8c06dac4(int a4, int a5);
+void syIntInit(int a4, int a5);
 int mpdrv_frame_send(int a4, int a5, int a6);
 
 int mpdrv_setcmd_force(int a4, int a5, int a6, int a7, int a8, int a9)
@@ -533,7 +533,7 @@ int vmsio_get_media_info(int a4, int a5, int a6, int a7)
     return t67;
 }
 
-void FUN_8c06dac4(int a4, int a5)
+void syIntInit(int a4, int a5)
 {
     register int t1;
     register int t2;

@@ -30,7 +30,7 @@ int cmp_fname(int, int);
 int get_fat(int, int);
 int kdDevGetFD(int, int);
 int kdSetBlockWrite(int, int, int, int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_exit(void);
 int pdVmsLcdBlt(int, int, int);
 int pdVmsLcdIsReady(int);
@@ -210,7 +210,7 @@ void kdExitSystem(void)
     syChainDeleteHandler(((((struct o4_int *)0x8C4E5BA0)->v)));
     syChainDeleteHandler(((((struct o0_int *)0x8C4E5BA0)->v)));
     mpdrv_exit();
-    memset(0x8C4E5C2C, 0x0, 0x240);
+    game_memset(0x8C4E5C2C, 0x0, 0x240);
     _builtin_set_imask(t0);
 }
 

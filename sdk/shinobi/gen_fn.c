@@ -32,7 +32,7 @@ int fmMngFormat(int);
 int fmMngInit(int, int, int);
 int fmMngRead(int, int);
 int fmMngWrite(int, int);
-int free(int);
+int game_free(int);
 int gdFsGetLE4(int);
 int gdFsMemcpy(int, int, int);
 int gdFsReadWG(int, int, int);
@@ -144,7 +144,7 @@ int syMalloc_default_realloc(int a4, int a5)
     } else {
         t1 = (*(int *)(((a4 - 32) + 0x4)));
     }
-    free(a4);
+    game_free(a4);
     t2 = *(int *)0x8C4DBF94;
     t3 = (*(int *)((t2 + 0x0)));
     t4 = t2;

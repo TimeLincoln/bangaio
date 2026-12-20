@@ -20,9 +20,9 @@ int FUN_8c02c10a(int, int);
 int FUN_8c02c42e(int, int);
 int FUN_8c047b5c(int);
 int FUN_8c051496(int);
-int FUN_8c05f8c8(void);
+int _INITLIBH(void);
 int FUN_8c05f8d0(void);
-int FUN_8c05f8d8(void);
+int _INITSCT(void);
 int FUN_8c05f8a0(void);
 int FUN_8c0111f2(int a4);
 void FUN_8c010a76(void);
@@ -69,8 +69,8 @@ int FUN_8c05f8a0(void)
             break;
         }
     }
-    FUN_8c05f8d8();
-    FUN_8c05f8c8();
+    _INITSCT();
+    _INITLIBH();
     FUN_8c010080();
     return FUN_8c05f8d0();
 }

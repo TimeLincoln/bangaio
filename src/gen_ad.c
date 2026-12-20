@@ -101,11 +101,11 @@ int FUN_8c0532b8(int, int, int);
 int _lsfts(int, int, int);
 int _pow5(int, int);
 int fmMngWrite(int, int);
-int free(int);
+int game_free(int);
 int load_net_info(int);
-int malloc(int);
-int memcpy(int, int, int);
-int memset(int, int, int);
+int game_malloc(int);
+int game_memcpy(int, int, int);
+int game_memset(int, int, int);
 int thunk_FUN_8c0218d6(int);
 int wait_done(void);
 int FUN_8c0126d8(int a4, int a5, int a6);
@@ -606,7 +606,7 @@ int save_net_info(int a4)
     register int t5;
     register int t1;
 
-    t0 = malloc(0x2D0);
+    t0 = game_malloc(0x2D0);
     t1 = 0xFFFFFFFE;
     if (t0 != 0) {
         load_net_info(t0);
@@ -638,7 +638,7 @@ int save_net_info(int a4)
                 break;
             }
         }
-        free(t0);
+        game_free(t0);
         return t6;
     }
     return t1;
@@ -914,7 +914,7 @@ int _pow10(int a4, int a5, int a6)
     *(unsigned int *)(((int)stk + 0)) = a6;
     *(unsigned short *)((a5 + 0x0)) = (a4 + 0x3F);
     _pow5(a4, (((int)stk + 0) + 0x8));
-    memset((*(int *)(((int)stk + 0))), 0x0, 0x8);
+    game_memset((*(int *)(((int)stk + 0))), 0x0, 0x8);
     t4 = 0x0;
     t5 = (((int)stk + 0) + 0x8);
     for (;;) {
@@ -940,7 +940,7 @@ int _pow10(int a4, int a5, int a6)
     *(unsigned int *)(((int)stk + 4)) = (0x8 - t4);
     _lsfts(t5, (0x8 - t4), t9);
     *(unsigned short *)((a5 + 0x0)) = ((*(short *)((a5 + 0x0))) - t9);
-    return (memcpy((*(int *)(((int)stk + 0))), t5, (*(int *)(((int)stk + 4)))));
+    return (game_memcpy((*(int *)(((int)stk + 0))), t5, (*(int *)(((int)stk + 4)))));
 }
 
 int FUN_8c01f258(int a4)

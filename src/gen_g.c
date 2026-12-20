@@ -87,7 +87,7 @@ int FUN_8c0517e0(int a4);
 int FUN_8c051d02(void);
 int FUN_8c051c84(void);
 int FUN_8c0523e6(int a4);
-int strlen(int a4);
+int game_strlen(int a4);
 int FUN_8c053fe6(int a4);
 int FUN_8c0127f8(int a4, int a5, int a6);
 int FUN_8c012bc6(void);
@@ -420,7 +420,7 @@ int FUN_8c0523e6(int a4)
     return (*(short *)((0x8C05F858 + (((int)((short)a4 & 0xF0) >> 4) << 1))));
 }
 
-int strlen(int a4)
+int game_strlen(int a4)
 {
     register int t0;
     register int t1;

@@ -35,9 +35,9 @@ int FUN_8c084094(int, int, int);
 int FUN_8c0840a8(int, int, int);
 extern int _builtin_get_imask(void);
 extern void _builtin_set_imask(int);
-int free(int);
+int game_free(int);
 int gdFsGetStat(int);
-int malloc(int);
+int game_malloc(int);
 int mpdrv_check_port(int);
 int mpdrv_make_devicedata(int, int);
 int ovGetLibTbl(int);
@@ -143,7 +143,7 @@ int syMalloc_default_calloc(int a4, int a5)
     *(unsigned short *)(((int)stk + 0)) = (_builtin_get_imask());
     _builtin_set_imask(0xF);
     t1 = *(short *)(((int)stk + 0));
-    t2 = malloc((a5 * a4));
+    t2 = game_malloc((a5 * a4));
     if (t2 != 0) {
         t6 = 0x0;
         if ((unsigned int)0x0 < (unsigned int)(a5 * a4)) {
@@ -747,7 +747,7 @@ int syMallocInit(int a4, int a5)
     syMallocChangeIF(0x0);
     t1 = (((struct o24_int *)0x8C4DBF74)->v);
     *(unsigned int *)((t1 + 0x4)) = ((unsigned int)((unsigned int)((unsigned int)(a5 & 0xFFFFFFE0) >> 2) >> 2) >> 1);
-    return free((t1 + 0x20));
+    return game_free((t1 + 0x20));
 }
 
 int syCblCheck(void)

@@ -131,7 +131,7 @@ int FUN_8c06aa06(void);
 extern float _builtin_sqrtf(float);
 float _in_logs(float);
 int check_valid(int);
-int memcpy(int, int, int);
+int game_memcpy(int, int, int);
 int syCfgExit(void);
 int syFree(int);
 int syMallocStat(int, int);
@@ -181,7 +181,7 @@ int FUN_8c034ed2(int a4, int a5, int a6, int a7);
 int FUN_8c045dc2(int a4, int a5);
 int FUN_8c0486a0(int a4, int a5);
 int FUN_8c04b190(int a4, int a5);
-int strcat(int a4, int a5);
+int game_strcat(int a4, int a5);
 int _allzero(int a4, int a5);
 int _mvsto2b(int a4, int a5);
 int FUN_8c010710(int a4, int a5);
@@ -241,7 +241,7 @@ int FUN_8c047782(int a4);
 int FUN_8c04a18a(int a4);
 int FUN_8c052116(void);
 int FUN_8c0526a0(int a4, int a5, int a6, int a7);
-int memset(int a4, int a5, int a6);
+int game_memset(int a4, int a5, int a6);
 int FUN_8c0547ac(int a4);
 int FUN_8c045e02(int a4);
 int FUN_8c0486e0(int a4);
@@ -857,7 +857,7 @@ int FUN_8c04b190(int a4, int a5)
     return t2;
 }
 
-int strcat(int a4, int a5)
+int game_strcat(int a4, int a5)
 {
     register int t0;
     register int t1;
@@ -1386,7 +1386,7 @@ int FUN_8c02b55e(int a4, int a5)
 
 int _pow5(int a4, int a5)
 {
-    return memcpy(a5, (((a4 << 2) << 1) + 0x8C0568F8), 0x8);
+    return game_memcpy(a5, (((a4 << 2) << 1) + 0x8C0568F8), 0x8);
 }
 
 int FUN_8c010d32(void)
@@ -1552,7 +1552,7 @@ int FUN_8c0526a0(int a4, int a5, int a6, int a7)
     return ((int (*)(int, int, int, int))(t2))(a6, a5, a6, a7);
 }
 
-int memset(int a4, int a5, int a6)
+int game_memset(int a4, int a5, int a6)
 {
     register int t0;
     register int t1;

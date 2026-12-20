@@ -28,7 +28,7 @@
 #include "port.h"
 #include "render.h"
 
-#define REG(a) (*(volatile uint32_t *)(uintptr_t)(a))
+#define REG(a) (*(volatile uint32_t *)(uintptr_t)port_reg(a))
 #define PVR 0xA05F8000u
 #define VRAM64 ((uint8_t *)(uintptr_t)0xA4000000u)
 #define VRAM32 ((uint8_t *)(uintptr_t)0xA5000000u)
@@ -318,7 +318,7 @@ static struct tex *texture(uint32_t tcw, uint32_t tsp)
     uint64_t hsh = fnv(VRAM64 + start, bytes, 0xCBF29CE484222325ull);
     if (fmt == 5 || fmt == 6) {
         uint32_t palbase = fmt == 5 ? ((tcw >> 21) & 63) * 16 : ((tcw >> 25) & 3) * 256;
-        hsh = fnv((const uint8_t *)(uintptr_t)(0xA05F9000u + palbase * 4), (fmt == 5 ? 16 : 256) * 4, hsh);
+        hsh = fnv((const uint8_t *)(uintptr_t)port_reg(0xA05F9000u + palbase * 4), (fmt == 5 ? 16 : 256) * 4, hsh);
     }
     if (t->gl && hsh == t->hash)
         return t;
@@ -716,7 +716,7 @@ static int ta_overflow;
 
 static void ta_param_advance(uint32_t bytes)
 {
-    uint32_t base = REG(PVR + 0x124) & VRAM_MASK, limit = REG(PVR + 0x130) & VRAM_MASK;
+    uint32_t base = REG(PVR + 0x128) & VRAM_MASK, limit = REG(PVR + 0x130) & VRAM_MASK;
     uint32_t cur = (REG(PVR + 0x138) & VRAM_MASK) + bytes;
     REG(PVR + 0x138) = cur;
     if (!ta_overflow && limit > base && cur > limit) {
@@ -755,7 +755,7 @@ void pvr_ta_write(const void *data, uint32_t bytes)
 /* TA_LIST_INIT: a new frame's lists, into the buffer TA_ISP_BASE names */
 void pvr_ta_list_init(void)
 {
-    uint32_t key = REG(PVR + 0x124) & VRAM_MASK;   /* TA_ISP_BASE: where the TA puts this frame's polygons */
+    uint32_t key = REG(PVR + 0x128) & VRAM_MASK;   /* TA_ISP_BASE: where the TA puts this frame's polygons */
     struct tabuf *b = 0;
     for (int i = 0; i < TABUFS; i++)
         if (bufs[i].key == key && bufs[i].frame) {

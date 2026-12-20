@@ -33,8 +33,8 @@ int kdSetBlockWrite(int, int, int, int, int, int, int);
 int kmFlipFrameBuffer(void);
 int kmProcessVertexRenderState(int);
 int kmSetVertexRenderState(int);
-int memcpy(int, int, int);
-int memset(int, int, int);
+int game_memcpy(int, int, int);
+int game_memset(int, int, int);
 int pdVmsLcdIsReady(int);
 int set_fat(int, int, int);
 int str_len(int);
@@ -352,7 +352,7 @@ int pdExitPeripheral(void)
     if ((*(int *)0x8C4DB9F0) != 0) {
         kdExitSystem();
     }
-    memset(0x8C4DB9F8, 0x0, 0x4E0);
+    game_memset(0x8C4DB9F8, 0x0, 0x4E0);
     t7 = 0x8C4DBED8;
     t8 = 0x8C4DB9F8;
     for (;;) {
@@ -514,7 +514,7 @@ int syCfgGetIndividualID(int a4, int a5, int a6)
     }
     kbCfgIni(0x0, a5, a6);
     t0 = FUN_8c074268();
-    memcpy(a4, (t0 + 0x2), 0x6);
+    game_memcpy(a4, (t0 + 0x2), 0x6);
     t1 = syCfgIIDCheckSum(t0);
     t0 = 0x2;
     if (t1 != 0) {

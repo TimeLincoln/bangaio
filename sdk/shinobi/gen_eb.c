@@ -14,7 +14,7 @@ int buIsFormat(int);
 int check_cache(int);
 int check_caps(int);
 int direntry(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_insertnop(int);
 int mpdrv_set_allstatreq_ns(int);
 int mpdrv_set_dkill_ns(int);
@@ -237,8 +237,8 @@ int vmsfs_init(int a4, int a5, int a6)
             break;
         }
     }
-    memset(0x8C4E8590, 0x0, 0x14);
-    memset(0x8C4E85A8, 0x0, 0xA40);
+    game_memset(0x8C4E8590, 0x0, 0x14);
+    game_memset(0x8C4E85A8, 0x0, 0xA40);
     vmsfs_setdevicetype(0x0);
     (((struct o8_uint *)0x8C4ED4A8)->v) = 0x0;
     t5 = 0x0;
@@ -266,7 +266,7 @@ int vmsfs_init(int a4, int a5, int a6)
     (((struct o4_uint *)0x8C4ED4A8)->v) = 0x0;
     vmsfs_setretry(0xA);
     t19 = (((struct o0_int *)0x8C4ED4A8)->v);
-    memset(0x8C4ED268, 0x0, (((((t19 << 2) << 1) + t19) << 2) << 1));
+    game_memset(0x8C4ED268, 0x0, (((((t19 << 2) << 1) + t19) << 2) << 1));
     vmsio_init();
     return 0x0;
 }

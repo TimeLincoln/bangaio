@@ -59633,46 +59633,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 98
 - the cases run 20 of 20 instructions
 
-### FUN_8c05f8c8 (`8C05F8C8`, 8 bytes, `sdk/shinobi/gen_i.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_i/FUN_8c05f8c8.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 102
-- case 111
-- case 90
-- case 108
-- case 64
-- case 61
-- case 109
-- case 67
-- case 62
-- case 101
-- case 87
-- case 76
-- case 95
-- case 97
-- case 53
-- case 88
-- case 89
-- case 92
-- the cases run 4 of 4 instructions
-
 ### FUN_8c05f8d0 (`8C05F8D0`, 8 bytes, `sdk/shinobi/gen_i.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_i/FUN_8c05f8d0.json`
 - case 0
@@ -66346,86 +66306,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 134
 - case 153
 - the cases run 76 of 76 instructions
-
-### FUN_8c06dac4 (`8C06DAC4`, 470 bytes, `sdk/shinobi/gen_cq.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_cq/FUN_8c06dac4.json`
-- case 9
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 90
-- case 152
-- case 59
-- case 145
-- case 71
-- case 69
-- case 98
-- case 110
-- case 92
-- case 149
-- case 96
-- case 126
-- case 128
-- case 159
-- case 67
-- case 133
-- case 70
-- case 65
-- the cases run 181 of 181 instructions
-
-### FUN_8c06dc9c (`8C06DC9C`, 174 bytes, `sdk/shinobi/gen_el.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_el/FUN_8c06dc9c.json`
-- case 1
-- case 0
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 101
-- case 72
-- case 80
-- case 47
-- case 123
-- case 142
-- case 151
-- case 98
-- case 42
-- case 48
-- case 120
-- case 121
-- case 100
-- case 37
-- case 57
-- case 115
-- case 118
-- case 45
-- the cases run 87 of 87 instructions
 
 ### FUN_8c06dd4a (`8C06DD4A`, 70 bytes, `sdk/shinobi/gen_bf.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bf/FUN_8c06dd4a.json`
@@ -74302,6 +74182,46 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 92
 - the cases run 4 of 4 instructions
 
+### _INITLIBH (`8C05F8C8`, 8 bytes, `sdk/shinobi/gen_i.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_i/_INITLIBH.json`
+- case 0
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 102
+- case 111
+- case 90
+- case 108
+- case 64
+- case 61
+- case 109
+- case 67
+- case 62
+- case 101
+- case 87
+- case 76
+- case 95
+- case 97
+- case 53
+- case 88
+- case 89
+- case 92
+- the cases run 4 of 4 instructions
+
 ### _add (`8C055948`, 66 bytes, `src/gen_bp.c`)
 - equivalent on 1 development and 0 holdout cases, in `tests/gen_bp/_add.json`
 - rescue: flips 8C05597E
@@ -77740,46 +77660,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 93
 - the cases run 37 of 37 instructions
 
-### calloc (`8C0632B0`, 10 bytes, `sdk/shinobi/gen_fr.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_fr/calloc.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 45
-- case 95
-- case 75
-- case 125
-- case 51
-- case 79
-- case 64
-- case 61
-- case 66
-- case 124
-- case 138
-- case 154
-- case 149
-- case 130
-- case 60
-- case 128
-- case 140
-- case 153
-- the cases run 5 of 5 instructions
-
 ### check_cache (`8C073524`, 132 bytes, `sdk/shinobi/gen_af.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_af/check_cache.json`
 - case 13
@@ -78629,8 +78509,48 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 106 of 109 instructions
 - not run: 8c08211a-8c08211e (3)
 
-### free (`8C0630C6`, 10 bytes, `sdk/runtime/gen_fs.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_fs/free.json`
+### game_calloc (`8C0632B0`, 10 bytes, `sdk/shinobi/gen_fr.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_fr/game_calloc.json`
+- case 0
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 45
+- case 95
+- case 75
+- case 125
+- case 51
+- case 79
+- case 64
+- case 61
+- case 66
+- case 124
+- case 138
+- case 154
+- case 149
+- case 130
+- case 60
+- case 128
+- case 140
+- case 153
+- the cases run 5 of 5 instructions
+
+### game_free (`8C0630C6`, 10 bytes, `sdk/runtime/gen_fs.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_fs/game_free.json`
 - case 0
 - case 1
 - case 2
@@ -78668,6 +78588,287 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 45
 - case 52
 - the cases run 5 of 5 instructions
+
+### game_malloc (`8C062FF8`, 10 bytes, `sdk/runtime/gen_fs.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_fs/game_malloc.json`
+- case 0
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 131
+- case 123
+- case 70
+- case 153
+- case 138
+- case 76
+- case 136
+- case 54
+- case 154
+- case 78
+- case 67
+- case 92
+- case 132
+- case 146
+- case 106
+- case 36
+- case 60
+- case 141
+- the cases run 5 of 5 instructions
+
+### game_memcpy (`8C0532EC`, 190 bytes, `src/gen_l.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_l/game_memcpy.json`
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 18
+- case 57
+- case 37
+- case 144
+- case 136
+- case 126
+- case 88
+- case 107
+- case 138
+- case 155
+- case 64
+- case 112
+- case 104
+- case 103
+- case 117
+- case 100
+- case 156
+- case 60
+- case 149
+- the cases run 35 of 95 instructions
+- not run: 8c053314-8c053340 (23), 8c053356-8c05339e (37)
+
+### game_memset (`8C0533AC`, 24 bytes, `src/gen_a.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_a/game_memset.json`
+- case 0
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 108
+- case 54
+- case 52
+- case 158
+- case 78
+- case 64
+- case 142
+- case 121
+- case 153
+- case 133
+- case 144
+- case 151
+- case 42
+- case 92
+- case 109
+- case 104
+- case 120
+- case 129
+- the cases run 12 of 12 instructions
+
+### game_realloc (`8C063174`, 20 bytes, `sdk/shinobi/gen_fr.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_fr/game_realloc.json`
+- case 0
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 130
+- case 118
+- case 59
+- case 61
+- case 96
+- case 93
+- case 128
+- case 76
+- case 115
+- case 116
+- case 143
+- case 42
+- case 158
+- case 154
+- case 159
+- case 48
+- case 39
+- case 117
+- the cases run 5 of 5 instructions
+
+### game_strcat (`8C054010`, 30 bytes, `src/gen_a.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_a/game_strcat.json`
+- case 1
+- case 0
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 74
+- case 45
+- case 57
+- case 76
+- case 100
+- case 127
+- case 64
+- case 51
+- case 159
+- case 142
+- case 78
+- case 125
+- case 118
+- case 112
+- case 146
+- case 46
+- case 148
+- case 135
+- the cases run 15 of 15 instructions
+
+### game_strlen (`8C0534CC`, 16 bytes, `src/gen_g.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_g/game_strlen.json`
+- case 1
+- case 0
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 48
+- case 140
+- case 142
+- case 72
+- case 125
+- case 138
+- case 46
+- case 93
+- case 41
+- case 91
+- case 134
+- case 76
+- case 156
+- case 118
+- case 82
+- case 77
+- case 39
+- case 133
+- the cases run 8 of 8 instructions
+
+### game_strncpy (`8C0534DC`, 46 bytes, `src/gen_bp.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_bp/game_strncpy.json`
+- case 4
+- case 1
+- case 11
+- case 13
+- case 14
+- case 15
+- case 17
+- case 19
+- case 20
+- case 21
+- case 22
+- case 24
+- case 26
+- case 27
+- case 33
+- case 35
+- case 36
+- case 38
+- case 147
+- case 95
+- case 77
+- case 146
+- case 148
+- case 125
+- case 132
+- case 100
+- case 130
+- case 121
+- case 126
+- case 149
+- case 107
+- case 110
+- case 82
+- case 155
+- case 136
+- case 113
+- the cases run 23 of 23 instructions
 
 ### gdDecSubcode (`8C06C31C`, 286 bytes, `sdk/shinobi/gen_dw.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_dw/gdDecSubcode.json`
@@ -91901,127 +92102,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - the cases run 37 of 47 instructions
 - not run: 8c083180-8c083192 (10)
 
-### malloc (`8C062FF8`, 10 bytes, `sdk/runtime/gen_fs.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_fs/malloc.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 131
-- case 123
-- case 70
-- case 153
-- case 138
-- case 76
-- case 136
-- case 54
-- case 154
-- case 78
-- case 67
-- case 92
-- case 132
-- case 146
-- case 106
-- case 36
-- case 60
-- case 141
-- the cases run 5 of 5 instructions
-
-### memcpy (`8C0532EC`, 190 bytes, `src/gen_l.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_l/memcpy.json`
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 18
-- case 57
-- case 37
-- case 144
-- case 136
-- case 126
-- case 88
-- case 107
-- case 138
-- case 155
-- case 64
-- case 112
-- case 104
-- case 103
-- case 117
-- case 100
-- case 156
-- case 60
-- case 149
-- the cases run 35 of 95 instructions
-- not run: 8c053314-8c053340 (23), 8c053356-8c05339e (37)
-
-### memset (`8C0533AC`, 24 bytes, `src/gen_a.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_a/memset.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 108
-- case 54
-- case 52
-- case 158
-- case 78
-- case 64
-- case 142
-- case 121
-- case 153
-- case 133
-- case 144
-- case 151
-- case 42
-- case 92
-- case 109
-- case 104
-- case 120
-- case 129
-- the cases run 12 of 12 instructions
-
 ### mpdrv_autoflash (`8C082758`, 10 bytes, `sdk/shinobi/gen_fr.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_fr/mpdrv_autoflash.json`
 - case 0
@@ -97421,46 +97501,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 56
 - the cases run 12 of 12 instructions
 
-### realloc (`8C063174`, 20 bytes, `sdk/shinobi/gen_fr.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_fr/realloc.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 130
-- case 118
-- case 59
-- case 61
-- case 96
-- case 93
-- case 128
-- case 76
-- case 115
-- case 116
-- case 143
-- case 42
-- case 158
-- case 154
-- case 159
-- case 48
-- case 39
-- case 117
-- the cases run 5 of 5 instructions
-
 ### save_net_info (`8C052742`, 136 bytes, `src/gen_ad.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_ad/save_net_info.json`
 - case 20
@@ -100830,126 +100870,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 102
 - the cases run 13 of 13 instructions
 
-### strcat (`8C054010`, 30 bytes, `src/gen_a.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_a/strcat.json`
-- case 1
-- case 0
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 74
-- case 45
-- case 57
-- case 76
-- case 100
-- case 127
-- case 64
-- case 51
-- case 159
-- case 142
-- case 78
-- case 125
-- case 118
-- case 112
-- case 146
-- case 46
-- case 148
-- case 135
-- the cases run 15 of 15 instructions
-
-### strlen (`8C0534CC`, 16 bytes, `src/gen_g.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_g/strlen.json`
-- case 1
-- case 0
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 48
-- case 140
-- case 142
-- case 72
-- case 125
-- case 138
-- case 46
-- case 93
-- case 41
-- case 91
-- case 134
-- case 76
-- case 156
-- case 118
-- case 82
-- case 77
-- case 39
-- case 133
-- the cases run 8 of 8 instructions
-
-### strncpy (`8C0534DC`, 46 bytes, `src/gen_bp.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_bp/strncpy.json`
-- case 4
-- case 1
-- case 11
-- case 13
-- case 14
-- case 15
-- case 17
-- case 19
-- case 20
-- case 21
-- case 22
-- case 24
-- case 26
-- case 27
-- case 33
-- case 35
-- case 36
-- case 38
-- case 147
-- case 95
-- case 77
-- case 146
-- case 148
-- case 125
-- case 132
-- case 100
-- case 130
-- case 121
-- case 126
-- case 149
-- case 107
-- case 110
-- case 82
-- case 155
-- case 136
-- case 113
-- the cases run 23 of 23 instructions
-
 ### syBtCfgSet (`8C0749DC`, 226 bytes, `sdk/shinobi/gen_fn.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_fn/syBtCfgSet.json`
 - case 6
@@ -102479,6 +102399,46 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 83
 - the cases run 8 of 8 instructions
 
+### syIntInit (`8C06DAC4`, 470 bytes, `sdk/shinobi/gen_cq.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_cq/syIntInit.json`
+- case 9
+- case 0
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 90
+- case 152
+- case 59
+- case 145
+- case 71
+- case 69
+- case 98
+- case 110
+- case 92
+- case 149
+- case 96
+- case 126
+- case 128
+- case 159
+- case 67
+- case 133
+- case 70
+- case 65
+- the cases run 181 of 181 instructions
+
 ### syMalloc (`8C062FEE`, 10 bytes, `sdk/shinobi/gen_fr.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_fr/syMalloc.json`
 - case 0
@@ -103665,6 +103625,46 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 88
 - case 110
 - the cases run 3 of 3 instructions
+
+### sySqInit (`8C06DC9C`, 174 bytes, `sdk/shinobi/gen_el.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_el/sySqInit.json`
+- case 1
+- case 0
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 101
+- case 72
+- case 80
+- case 47
+- case 123
+- case 142
+- case 151
+- case 98
+- case 42
+- case 48
+- case 120
+- case 121
+- case 100
+- case 37
+- case 57
+- case 115
+- case 118
+- case 45
+- the cases run 87 of 87 instructions
 
 ### syTmrCountToMicro (`8C063A9E`, 52 bytes, `sdk/shinobi/gen_bm.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_bm/syTmrCountToMicro.json`

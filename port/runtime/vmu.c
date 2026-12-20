@@ -17,6 +17,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
+#include <utime.h>
 #include <unistd.h>
 
 #include "port.h"
@@ -139,6 +140,35 @@ static void put_time(uint32_t at, time_t t)
     U8(at + 5) = (uint8_t)tm.tm_min;
     U8(at + 6) = (uint8_t)tm.tm_sec;
     U8(at + 7) = (uint8_t)tm.tm_wday;
+}
+
+/* a file's time is the one the game gave buSaveFile, read back byte for byte by buGetFileInfo: a game may keep it to know the card again
+   (Bangai-O). It is kept as the host file's own time, its fields taken as they are, with no time zone (one skips an hour a year) */
+static void file_time_get(uint32_t at, time_t t)
+{
+    struct tm tm;
+    gmtime_r(&t, &tm);
+    U16(at) = (uint16_t)(tm.tm_year + 1900);
+    U8(at + 2) = (uint8_t)(tm.tm_mon + 1);
+    U8(at + 3) = (uint8_t)tm.tm_mday;
+    U8(at + 4) = (uint8_t)tm.tm_hour;
+    U8(at + 5) = (uint8_t)tm.tm_min;
+    U8(at + 6) = (uint8_t)tm.tm_sec;
+    U8(at + 7) = (uint8_t)tm.tm_wday;
+}
+static void file_time_set(const char *path, uint32_t at)
+{
+    struct tm tm;
+    memset(&tm, 0, sizeof tm);
+    tm.tm_year = U16(at) - 1900;
+    tm.tm_mon = U8(at + 2) - 1;
+    tm.tm_mday = U8(at + 3);
+    tm.tm_hour = U8(at + 4);
+    tm.tm_min = U8(at + 5);
+    tm.tm_sec = U8(at + 6);
+    struct utimbuf u;
+    u.actime = u.modtime = timegm(&tm);
+    utime(path, &u);
 }
 
 static int ours(int32_t drive) { return drive == DRIVE && ready; }
@@ -273,7 +303,7 @@ int32_t bu_file_info(int32_t drive, uint32_t name, uint32_t info)
     U8(info + 6) = (uint8_t)is_exec((const char *)(uintptr_t)name);
     U8(info + 7) = 0;
     U16(info + 8) = 0;
-    put_time(info + 0xA, st.st_mtime);
+    file_time_get(info + 0xA, st.st_mtime);
     return BUD_ERR_OK;
 }
 
@@ -322,7 +352,6 @@ int32_t bu_save(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks, uint
 int32_t bu_save(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks, uint32_t tm, int32_t flags)
 {
     char p[1100], tmp[1200];
-    (void)tm;
     (void)flags;
     if (!ours(drive))
         return -1;
@@ -339,6 +368,8 @@ int32_t bu_save(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks, uint
         if (f && fclose(f) != 0)
             ok = 0;
         last_error = ok && rename(tmp, p) == 0 ? BUD_ERR_OK : BUD_ERR_GENERIC;
+        if (last_error == BUD_ERR_OK && tm)
+            file_time_set(p, tm);
     }
     LOG("save %.12s, %d blocks: %d\n", (const char *)(uintptr_t)name, blocks, last_error);
     post(drive, 12, last_error);

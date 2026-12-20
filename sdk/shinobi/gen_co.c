@@ -56,8 +56,8 @@ int FUN_8c06c06c(int, int);
 int buCalcCRC(int, int);
 int copy_device(void);
 int kdRecvFrame(void);
-int memcpy(int, int, int);
-int memset(int, int, int);
+int game_memcpy(int, int, int);
+int game_memset(int, int, int);
 extern int mpdrv_frame_send();
 int sdMemBlkSetRealUseSz(int, int);
 int sdPstmDcpReadHeader(int a4, int a5);
@@ -247,10 +247,10 @@ int buMakeBackupFileImage(int a4, int a5)
 
     t101 = 0xFFFFFF00;
     if ((((((struct o4C_short *)(a5))->v)) != 0) && ((t1 = (((struct o4C_short *)(a5))->v), (int)(unsigned short)t1 <= (int)0x3) && ((t2 = (((struct o54_short *)(a5))->v), (int)(unsigned short)t2 <= (int)0x3) && ((t3 = (((struct o44_int *)(a5))->v), t3 != 0) && ((t4 = (((struct o48_int *)(a5))->v), t4 != 0) && ((t5 = (((struct o54_short *)(a5))->v), t5 == 0) || (t6 = (((struct o50_int *)(a5))->v), t6 != 0))))))) {
-        memset(a4, 0x0, 0x60);
-        memset(a4, 0x20, 0x10);
-        memset((a4 + 0x10), 0x20, 0x20);
-        memset((a4 + 0x30), 0x0, 0x10);
+        game_memset(a4, 0x0, 0x60);
+        game_memset(a4, 0x20, 0x10);
+        game_memset((a4 + 0x10), 0x20, 0x20);
+        game_memset((a4 + 0x30), 0x0, 0x10);
         t11 = a5;
         t12 = 0x0;
         t13 = a4;
@@ -323,17 +323,17 @@ int buMakeBackupFileImage(int a4, int a5)
             *(unsigned int *)(((int)stk + 4)) = 0x0;
         }
         if (t30 != 0) {
-            memcpy((a4 + 0x60), ((((struct o44_int *)(a5))->v)), 0x20);
-            memcpy(((*(int *)(((int)stk + 0))) + a4), ((((struct o48_int *)(a5))->v)), t30);
+            game_memcpy((a4 + 0x60), ((((struct o44_int *)(a5))->v)), 0x20);
+            game_memcpy(((*(int *)(((int)stk + 0))) + a4), ((((struct o48_int *)(a5))->v)), t30);
         }
         if (t32 != 0) {
-            memcpy(((*(int *)(((int)stk + 8))) + a4), ((((struct o50_int *)(a5))->v)), t32);
+            game_memcpy(((*(int *)(((int)stk + 8))) + a4), ((((struct o50_int *)(a5))->v)), t32);
         }
         if (((((struct o5C_int *)(a5))->v)) != 0) {
-            memcpy(((*(int *)(((int)stk + 4))) + a4), ((((struct o58_int *)(a5))->v)), ((((struct o5C_int *)(a5))->v)));
+            game_memcpy(((*(int *)(((int)stk + 4))) + a4), ((((struct o58_int *)(a5))->v)), ((((struct o5C_int *)(a5))->v)));
         }
         if ((0x1FF & ((t33 + (t30 + t32)) + 0x80)) != 0) {
-            memset((a4 + ((t33 + (t30 + t32)) + 0x80)), 0x0, (0x200 - (0x1FF & ((t33 + (t30 + t32)) + 0x80))));
+            game_memset((a4 + ((t33 + (t30 + t32)) + 0x80)), 0x0, (0x200 - (0x1FF & ((t33 + (t30 + t32)) + 0x80))));
         }
         (((struct o46_ushort *)(a4))->v) = (buCalcCRC(a4, ((t33 + (t30 + t32)) + 0x80)));
         t98 = 0x0;

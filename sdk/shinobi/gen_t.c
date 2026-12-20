@@ -21,7 +21,7 @@ struct oC_uint { char p[0xC]; unsigned int v; };
 extern int _builtin_get_imask(void);
 extern void _builtin_set_imask(int);
 int gdFsReopenHn(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_autoflash(int);
 int mpdrv_debugmode(int);
 int mpdrv_dreqcount(int);
@@ -242,8 +242,8 @@ int init_sub(void)
     (((struct o28_uint *)0x8C4E60F0)->v) = 0x0;
     (((struct o2C_uint *)0x8C4E60F0)->v) = 0x0;
     (((struct o30_uint *)0x8C4E60F0)->v) = 0x0;
-    memset(0x8C4E5E6C, 0x0, 0x38);
-    memset(0x8C4E5C2C, 0x0, 0x240);
-    memset(0x8C4E5EAC, 0x0, 0x240);
-    return (memset(0x8C4E5BAC, 0x0, 0x80));
+    game_memset(0x8C4E5E6C, 0x0, 0x38);
+    game_memset(0x8C4E5C2C, 0x0, 0x240);
+    game_memset(0x8C4E5EAC, 0x0, 0x240);
+    return (game_memset(0x8C4E5BAC, 0x0, 0x80));
 }

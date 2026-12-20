@@ -1510,7 +1510,6 @@ FUN_8c05b8a0
 FUN_8c05d8ec
 FUN_8c05dbc0
 FUN_8c05f8a0
-FUN_8c05f8c8
 FUN_8c05f8d0
 FUN_8c05fa84
 FUN_8c05fee0
@@ -1685,8 +1684,6 @@ FUN_8c06c8bc
 FUN_8c06cd00
 FUN_8c06d472
 FUN_8c06d4b0
-FUN_8c06dac4
-FUN_8c06dc9c
 FUN_8c06dd4a
 FUN_8c06f794
 FUN_8c06f7c6
@@ -1892,6 +1889,7 @@ FUN_8c08f6f0
 FUN_8c08f72c
 LoadLoader
 SwitchToPassport
+_INITLIBH
 _add
 _allzero
 _calcnpw
@@ -1980,7 +1978,6 @@ buUnmount
 buUnmountDisk
 buWriteDiskImage
 buWriteFile
-calloc
 check_cache
 check_caps
 check_fat_all
@@ -2002,7 +1999,15 @@ fmMngRead
 fmMngWrite
 fmcalccrc
 frame_make
-free
+game_calloc
+game_free
+game_malloc
+game_memcpy
+game_memset
+game_realloc
+game_strcat
+game_strlen
+game_strncpy
 gdDecSubcode
 gdFsChangeDir
 gdFsCheckEof
@@ -2351,9 +2356,6 @@ kmytex_FBDeQueueEntry
 kmytex_FBEnQueueEntry
 load_net_info
 make_header
-malloc
-memcpy
-memset
 mpdrv_autoflash
 mpdrv_clear_deviceinfo
 mpdrv_debugmode
@@ -2490,7 +2492,6 @@ pdVmsLcdWrite1
 read_dir
 read_fat
 read_sys
-realloc
 save_net_info
 sdARM7ResetKeep
 sdARM7ResetRel
@@ -2577,9 +2578,6 @@ set_fat
 set_file_info
 set_vmstime
 str_len
-strcat
-strlen
-strncpy
 syBtCfgSet
 syBtExit
 syCblCheck
@@ -2621,6 +2619,7 @@ syHwCacheFinish
 syHwFinish
 syHwInit
 syHwInit2
+syIntInit
 syMalloc
 syMallocChangeIF
 syMallocFinish
@@ -2651,6 +2650,7 @@ syRtcMakeAgeOfMoon
 syRtcMakeDayOfWeek
 syRtcSetDate
 syRtcSetServerMode
+sySqInit
 syTmrCountToMicro
 syTmrDiffCount
 syTmrGenCancelInt

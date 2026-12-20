@@ -36,7 +36,7 @@ int kmiGetProfileInt(int, int, int);
 int kmiInitializeDriver(void);
 int kmiInitializeHardware(void);
 int kmtex_GetTextureLevel(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int sdHostCmdSet(int);
 int sdMemBlkCpuTransfer(int, int);
 int sdMemBlkCreate(int);
@@ -283,7 +283,7 @@ int sdHostCmdPrimBufInit(int a4)
         *(unsigned int *)0x8C4EF6F8 = a4;
         *(unsigned int *)(((*(int *)0x8C0912F0) + 0x8)) = a4;
         *(unsigned int *)(((*(int *)0x8C0912F0) + 0xC)) = 0x0;
-        memset((*(int *)(((*(int *)0x8C0912F0) + 0x8))), 0xFF, 0x200);
+        game_memset((*(int *)(((*(int *)0x8C0912F0) + 0x8))), 0xFF, 0x200);
         t9 = 0x0;
         for (;;) {
             if ((unsigned int)t9 >= (unsigned int)0x200) {

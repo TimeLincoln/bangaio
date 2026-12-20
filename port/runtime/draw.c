@@ -256,7 +256,7 @@ static void bind_state(const struct rdraw *d)
     glUniform1i(u_textured, d->textured);
     glUniform1i(u_ignore_tex_alpha, d->ignore_tex_alpha);
     /* PT_ALPHA_REF: the punch-through list's alpha threshold (0-255) */
-    glUniform1f(u_alpha_ref, (float)(*(volatile uint32_t *)(uintptr_t)0xA05F811Cu & 255) / 255.0f);
+    glUniform1f(u_alpha_ref, (float)(*(volatile uint32_t *)(uintptr_t)port_reg(0xA05F811Cu) & 255) / 255.0f);
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(func[d->depth_func & 7]);
     glDepthMask(d->depth_write ? GL_TRUE : GL_FALSE);
@@ -481,7 +481,10 @@ void render_flush(int w, int h)
        (render_target_w > 0): the target's pixels one for one (512 wide in Crazy Taxi: the game draws it in those
        coordinates), its 2D squeezed as on the screen */
     int vw = w, vh = h;
-    float sw = 640.0f, sh = 480.0f;
+    /* the game's picture in its own pixels, from the renderer's clip (FB_X_CLIP, FB_Y_CLIP: the last pixel in bits 16-26): 320x240 for a
+       game that runs at that size, else 640x480 */
+    float sw = ((*(volatile uint32_t *)(uintptr_t)port_reg(0xA05F8068u) >> 16) & 0x7FF) == 319 ? 320.0f : 640.0f;
+    float sh = ((*(volatile uint32_t *)(uintptr_t)port_reg(0xA05F806Cu) >> 16) & 0x3FF) == 239 ? 240.0f : 480.0f;
     if (render_target_w > 0) {
         sw = (float)render_target_w;
         sh = (float)render_target_h;

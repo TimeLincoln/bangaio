@@ -46,7 +46,7 @@ int FUN_8c08436a(int);
 extern void _builtin_prefetch(void *);
 int kmfGetInternalSystemMetrics(int);
 int kmiWriteRegister_8c08aba4(int, int);
-int strlen(int);
+int game_strlen(int);
 int FUN_8c066b3c(int a4);
 int FUN_8c078918(int a4, int a5);
 int kmiProcessVertex_09(int a4);
@@ -306,7 +306,7 @@ int FUN_8c06abd8(int a4, int a5)
     _builtin_prefetch((void *)t0);
     (((struct o3C_uint *)0x8C4E47A8)->v) = (t0 + 0x20);
     u0 = (((struct o0_float *)0x8C4E47A8)->v);
-    t0 = strlen(a5);
+    t0 = game_strlen(a5);
     if ((int)(short)t0 > 0) {
         t1 = 0x0;
         t2 = (int)((float)(short)((unsigned int)a4 >> 16) * u0);

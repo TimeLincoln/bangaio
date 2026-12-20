@@ -161,7 +161,7 @@ int FUN_8c0600ec(int, int, int);
 int FUN_8c0601a0(int);
 int _lsfts(int, int, int);
 int _mvito4b(int, int);
-int memcpy(int, int, int);
+int game_memcpy(int, int, int);
 int FUN_8c03f10a(int a4, int a5);
 int FUN_8c05163c(int a4, int a5, int a6, int a7);
 int FUN_8c014398(int a4, int a5, int a6, int a7);
@@ -931,11 +931,11 @@ int _unpack(int a4, int a5, int a6, float f4, float f5)
     _builtin_set_fpscr((t5 & 0xFFE7FFFF));
     _mvito4b(((int)stk + 0), (((((int)stk + 0) + 0x4) + 0x6) - 2));
     _builtin_set_fpscr(((_builtin_get_fpscr()) & 0xFFE7FFFF));
-    memcpy(a6, (((int)stk + 0) + 0x1), 0x3);
+    game_memcpy(a6, (((int)stk + 0) + 0x1), 0x3);
     _builtin_set_fpscr(((_builtin_get_fpscr()) & 0xFFE7FFFF));
     _mvito4b(((int)stk + 0), (((((int)stk + 0) + 0x4) + 0x6) - 6));
     _builtin_set_fpscr(((_builtin_get_fpscr()) & 0xFFE7FFFF));
-    memcpy((a6 + 0x3), ((int)stk + 0), 0x4);
+    game_memcpy((a6 + 0x3), ((int)stk + 0), 0x4);
     _builtin_set_fpscr(((_builtin_get_fpscr()) & 0xFFE7FFFF));
     _lsfts(a6, 0x7, 0x3);
     if ((int)(*(short *)((a5 + 0x0))) > 0) {

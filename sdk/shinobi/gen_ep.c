@@ -12,7 +12,7 @@ int get_fat(int, int);
 int kdGetDeviceInfo(int);
 int kdInitSystem(int, int);
 int kdInitSystemEx(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int vmsfs_unmount(int);
 int vmsio_ismount(int);
 int vmsio_isready(int);
@@ -83,7 +83,7 @@ int pdInitPeripheralEx(int a4, int a5, int a6, int a7, int a8)
     (((struct o4_uint *)0x8C4DB9EC)->v) = 0x0;
     (((struct o0_uint *)0x8C4DB9EC)->v) = 0x1;
     (((struct o8_uint *)0x8C4DB9EC)->v) = 0x0;
-    memset(0x8C4DB9F8, 0x0, 0x4E0);
+    game_memset(0x8C4DB9F8, 0x0, 0x4E0);
     if ((a7 != 0) && (a6 != 0)) {
         (((struct o4_uint *)0x8C4DB9EC)->v) = 0x1;
         kdInitSystemEx(a5, a6, a7, a8);
@@ -113,7 +113,7 @@ int pdInitPeripheral(int a4, int a5, int a6)
     (((struct o4_uint *)0x8C4DB9EC)->v) = 0x0;
     (((struct o0_uint *)0x8C4DB9EC)->v) = 0x1;
     (((struct o8_uint *)0x8C4DB9EC)->v) = 0x0;
-    memset(0x8C4DB9F8, 0x0, 0x4E0);
+    game_memset(0x8C4DB9F8, 0x0, 0x4E0);
     if ((a6 != 0) && (a5 != 0)) {
         (((struct o4_uint *)0x8C4DB9EC)->v) = 0x1;
         kdInitSystem(a5, a6);

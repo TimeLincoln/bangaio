@@ -469,6 +469,17 @@ void port_frame_end(void)
         }
         SDL_GL_SwapWindow(window);
     }
+    {   /* PORT_DUMP_RAM=<frame>: main memory at that frame, to ram.bin */
+        static long at = -2;
+        if (at == -2)
+            at = getenv("PORT_DUMP_RAM") ? atol(getenv("PORT_DUMP_RAM")) : -1;
+        FILE *f = at >= 0 && (unsigned long)at == port_frames ? fopen("build/ram.bin", "wb") : 0;
+        if (f) {
+            fwrite((const void *)(uintptr_t)0x8C000000u, 1, 0x01000000, f);
+            fwrite((const void *)(uintptr_t)0xA0800000u, 1, 0x00200000, f);     /* then sound memory */
+            fclose(f);
+        }
+    }
     read_controller();
     port_models_frame_end();
     port_frames++;

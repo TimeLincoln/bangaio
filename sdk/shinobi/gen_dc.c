@@ -4,12 +4,12 @@
 struct o0_int { int v; };
 struct o4_uint { char p[0x4]; unsigned int v; };
 int FUN_8c06c06c(int, int);
-int free(int);
+int game_free(int);
 int gdFsClose(int);
 int gdFsGetFileSize(int, int);
 int gdFsOpen(int, int, int, int);
 int gdFsRead(int, int, int);
-int malloc(int);
+int game_malloc(int);
 int sdARM7ResetKeep(void);
 int sdARM7ResetRel(void);
 int sdDrvGetInfo(void);
@@ -57,7 +57,7 @@ int sdDrvDownloadFromFile(int a4, int a5, int a6, int a7)
     if (((*(int *)(((int)stk + 4))) == 0)) goto L_8C0603D0;
     sdMemBlkDestroy((*(int *)(((int)stk + 4))));
     L_8C0603D0:;
-    free(v0_2);
+    game_free(v0_2);
     L_8C0603D6:;
     if ((v0_0 == 0)) goto L_8C0603E2;
     FUN_8c06c06c(0x8C06021C, v0_0);
@@ -70,7 +70,7 @@ int sdDrvDownloadFromFile(int a4, int a5, int a6, int a7)
     L_8C060258:;
     v0_4 = (0x800);
     if ((v0_5 != 0xF0000000)) goto L_8C060284;
-    v0_5 = malloc(v0_4);
+    v0_5 = game_malloc(v0_4);
     v0_2 = (v0_5);
     if ((v0_5 == 0)) goto L_8C0602A0;
     sdMemBlkCreate(((int)stk + 4));

@@ -57,7 +57,7 @@ int _destructFiber(int, int, int, int);
 int gdFsLoadDir(int, int);
 int gdFsStopRd(int);
 int kbCfgIni(int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_dpf(int, int, int, int, int);
 int mpdrv_setcmd(int, int, int, int, int, int);
 int ovSearchLibByUuid(int);
@@ -117,7 +117,7 @@ int gdFsGetNumRd(int a4);
 int mpdrv_frame_recv_post(void);
 int mpdrv_memset_l(int a4, int a5, int a6);
 int syMallocChangeIF(int a4);
-int realloc(void);
+int game_realloc(void);
 int syRtcDbgSetLogAddr(int a4, int a5);
 int mpdrv_set_end_ns(void);
 int syCblCheckCable(void);
@@ -135,7 +135,7 @@ void ovInit(int a4, int a5);
 int syMalloc(int a4, int a5, int a6, int a7);
 int syFree(int a4, int a5, int a6, int a7);
 int syRealloc(int a4, int a5, int a6, int a7);
-int calloc(int a4, int a5, int a6, int a7);
+int game_calloc(int a4, int a5, int a6, int a7);
 int mpdrv_get_swapmode(void);
 int mpdrv_nopcount(int a4);
 int mpdrv_get_nopcount(void);
@@ -296,7 +296,7 @@ int buFbrDestroyServer(int a4, int a5, int a6, int a7)
         t2 = (t2 + 0x1);
         t3 = (t3 + t0);
     }
-    return memset(a4, 0x0, 0xD7C);
+    return game_memset(a4, 0x0, 0xD7C);
 }
 
 int syRtcMakeDayOfWeek(int a4, int a5, int a6)
@@ -872,7 +872,7 @@ int syMallocChangeIF(int a4)
     return t0;
 }
 
-int realloc(void)
+int game_realloc(void)
 {
     register int t1;
 
@@ -1000,7 +1000,7 @@ int syRealloc(int a4, int a5, int a6, int a7)
     return ((int (*)(int, int, int, int))(t1))(a4, a5, a6, a7);
 }
 
-int calloc(int a4, int a5, int a6, int a7)
+int game_calloc(int a4, int a5, int a6, int a7)
 {
     register int t1;
 

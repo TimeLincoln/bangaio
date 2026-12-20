@@ -29,9 +29,9 @@
 #include "port.h"
 #include "game.h"
 
-#define REG(a) (*(volatile uint32_t *)(uintptr_t)(a))
-#define REG16(a) (*(volatile uint16_t *)(uintptr_t)(a))
-#define REG8(a) (*(volatile uint8_t *)(uintptr_t)(a))
+#define REG(a) (*(volatile uint32_t *)(uintptr_t)port_reg(a))
+#define REG16(a) (*(volatile uint16_t *)(uintptr_t)port_reg(a))
+#define REG8(a) (*(volatile uint8_t *)(uintptr_t)port_reg(a))
 
 /* pvr.c */
 void pvr_ta_write(const void *data, uint32_t bytes);
@@ -97,6 +97,8 @@ static void run_due(uint64_t t)
 {
     for (int i = 0; i < ndue;)
         if (due[i].at <= t) {
+            if (due[i].bit >= 15 && due[i].bit <= 18)
+                REG(0xA05F7818u + (uint32_t)(due[i].bit - 15) * 0x20) = 0;   /* a G2 DMA: busy until its end interrupt */
             hw_raise(due[i].bit);
             due[i] = due[--ndue];
         } else
@@ -492,6 +494,12 @@ static void g2_dma(int ch)
     void *s = ram_ptr(sa);
     if (hw_debug)
         fprintf(stderr, "hw: G2 DMA %d %08X %s %08X, %u bytes\n", ch, sa, dir ? "<-" : "->", ga, len);
+    if (hw_debug && s && len <= 256) {       /* a short one, the sound driver's commands, with its words */
+        fprintf(stderr, "hw:  ");
+        for (uint32_t i = 0; i < len / 4; i++)
+            fprintf(stderr, " %08X", ((uint32_t *)s)[i]);
+        fprintf(stderr, "\n");
+    }
     uint32_t gp = ga & 0x1FFFFFFF;
     if (s && len && gp >= 0x00800000u && gp + len <= 0x00A00000u) {
         void *g = (void *)(uintptr_t)(0xA0000000u | gp);
@@ -500,9 +508,8 @@ static void g2_dma(int ch)
         else
             memcpy(g, s, len);
     }
-    REG(b + 0x18) = 0;
-    if (!(REG(b + 8) & 0x80000000u))       /* the enable stays unless the length's top bit asks to clear it */
-        ;
+    /* its start register reads 1 until the end interrupt is raised (run_due), as on the console: Shinobi's sound library polls it and
+       takes the end by itself, and an interrupt that came after that would be taken for the next transfer's */
     hw_raise_later(15 + ch, 20);           /* AICA DMA end (ch 0), external DMA 1-3 */
 }
 
@@ -695,6 +702,29 @@ static uint64_t lines_passed(uint64_t t, uint32_t line)
 {
     uint64_t abs = (t - t0) * LINES / FRAME_NS; /* lines since the start */
     return abs >= line ? (abs - line) / LINES + 1 : 0;
+}
+
+/* every G2 DMA under way ends, and those its end interrupt starts from a queue: what a disc read gives them time for on the console, where
+   it lasts far longer than they do. A game reads the next sector into the buffer it has just handed to a transfer (Shinobi's bank loader:
+   a command sent by the vertical blank's handler in between leaves the buffer's own transfer waiting in the queue) */
+void hw_g2_finish(void)
+{
+    for (int guard = 0; guard < 64; guard++) {
+        sigset_t all, old;
+        int busy = 0;
+        sigfillset(&all);
+        pthread_sigmask(SIG_BLOCK, &all, &old);
+        for (int i = 0; i < ndue; i++)
+            if (due[i].bit >= 15 && due[i].bit <= 18) {
+                due[i].at = 0;
+                busy = 1;
+            }
+        run_due(1);
+        pthread_sigmask(SIG_SETMASK, &old, 0);
+        hw_deliver();
+        if (!busy)
+            return;
+    }
 }
 
 static void on_tick(int sig)

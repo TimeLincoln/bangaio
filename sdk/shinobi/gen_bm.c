@@ -21,7 +21,7 @@ int kdSetGunTrigger(int);
 int kmFreeTexture(int);
 int kmProcessVertexRenderState(int);
 int kmSetVertexRenderState(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int set_file_info(int, int, int, int);
 int syChainAddHandler(int, int, int, int);
 int syChainDeleteHandler(int);
@@ -179,7 +179,7 @@ int kdDevGetVibrationInfo(int a4, int a5)
 
 int vmsfs_resetwork(int a4)
 {
-    memset(((a4 * 0x148) + 0x8C4E85A8), 0x0, 0x148);
+    game_memset(((a4 * 0x148) + 0x8C4E85A8), 0x0, 0x148);
     *(unsigned int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x1C)) = ((a4 * 0x4C) + 0x8C4ED008);
     return 0x0;
 }

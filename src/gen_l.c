@@ -147,7 +147,7 @@ int FUN_8c037fb4(int a4);
 int FUN_8c03ede4(int a4);
 int FUN_8c03c18a(int a4, int a5);
 int FUN_8c03cfbe(int a4, int a5);
-int memcpy(int a4, int a5, int a6, int a7);
+int game_memcpy(int a4, int a5, int a6, int a7);
 int FUN_8c01a6b8(int a4);
 int FUN_8c023c98(int a4);
 int FUN_8c02527c(int a4);
@@ -899,7 +899,7 @@ int FUN_8c03cfbe(int a4, int a5)
     return 0xB0;
 }
 
-int memcpy(int a4, int a5, int a6, int a7)
+int game_memcpy(int a4, int a5, int a6, int a7)
 {
     register int t0;
     register int t1;

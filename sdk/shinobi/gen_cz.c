@@ -24,11 +24,11 @@ struct oFCC_uint { char p[0xFCC]; unsigned int v; };
 int FUN_8c081d90(void);
 extern int _builtin_get_imask(void);
 extern void _builtin_set_imask(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_init_globals(void);
 int mpdrv_set_dreq_ns(int);
 int mpdrv_set_end_ns(void);
-int strlen(int);
+int game_strlen(int);
 int syChainAddHandler(int, int, int, int);
 int syG2AicaFifoWaitEmpty(void);
 int syG2DmaReset(int);
@@ -352,9 +352,9 @@ int syG2SysInit(void)
     register int t0;
     register int t1;
 
-    strlen((*(int *)0x8C090B04));
+    game_strlen((*(int *)0x8C090B04));
     *(unsigned int *)0x8C0997F4 = 0x8C4FAC00;
-    memset(0x8C4FAC00, 0xFF, 0x114);
+    game_memset(0x8C4FAC00, 0xFF, 0x114);
     *(unsigned int *)(((*(int *)0x8C0997F4) + 0x0)) = 0xA05F7800;
     (((struct oD4_uint *)((*(int *)0x8C0997F4)))->v) = 0x1;
     (((struct oD8_uint *)((*(int *)0x8C0997F4)))->v) = 0x0;

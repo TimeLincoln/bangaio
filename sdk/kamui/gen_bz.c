@@ -71,7 +71,7 @@ int kmiGetProfileInt(int, int, int);
 int kmiInitCallback(void);
 int kmiInitRenderer(void);
 int kmiInitializeBackGroundPlane(void);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int kmiInitializeDriver(void);
 int kmiProcessVertex_06(int a4);
 int kmiInterruptHandlerSH(int a4);
@@ -92,7 +92,7 @@ int kmiInitializeDriver(void)
 
     if ((*(int *)0x8C099B1C) == 0) {
         *(unsigned int *)0x8C099B1C = 0x8C52714C;
-        memset((*(int *)0x8C099B1C), 0x0, 0x4F4);
+        game_memset((*(int *)0x8C099B1C), 0x0, 0x4F4);
     }
     (((struct o18_uint *)0x8C527628)->v) = 0x3;
     (((struct o1C_uint *)0x8C527628)->v) = 0x2;

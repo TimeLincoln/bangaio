@@ -69,7 +69,7 @@ int buLoadFile(int, int, int, int);
 int buStat(int);
 int check_valid(int);
 int kmStopDisplayFrameBuffer(void);
-int memcpy(int, int, int);
+int game_memcpy(int, int, int);
 int FUN_8c015b18(void);
 int FUN_8c015ab8(void);
 int FUN_8c01f880(int a4);
@@ -1065,7 +1065,7 @@ int ntInfGetAccessPointNumber(int a4, int a5)
         if (t2 == 1) {
             t3 = (t1 + 0x34);
         }
-        memcpy(a5, t3, 0x78);
+        game_memcpy(a5, t3, 0x78);
     }
     return t0;
 }
@@ -1260,7 +1260,7 @@ int FUN_8c051d9c(void)
                 if (t4 != 0) {
                     return 0x0;
                 }
-                memcpy((*(int *)0x8C4CAE0C), (*(int *)(((int)stk + 88))), 0x200);
+                game_memcpy((*(int *)0x8C4CAE0C), (*(int *)(((int)stk + 88))), 0x200);
                 return 0x1;
             }
             return 0x0;
@@ -1285,7 +1285,7 @@ int _mult64(int a4, int a5, int a6, int a7)
     }
     _setsbit((((int)stk + 0) + 0x8), 0x10, 0x42);
     *(unsigned char *)(((((int)stk + 0) + 0x8) + 0x8)) = ((*(signed char *)(((((int)stk + 0) + 0x8) + 0x8))) & 0xE0);
-    return (memcpy((*(int *)(((int)stk + 0))), (((int)stk + 0) + 0x8), 0x9));
+    return (game_memcpy((*(int *)(((int)stk + 0))), (((int)stk + 0) + 0x8), 0x9));
 }
 
 int FUN_8c0121d2(int a4, int a5)

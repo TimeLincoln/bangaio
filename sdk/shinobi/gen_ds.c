@@ -33,7 +33,7 @@ int kmFreeTexture(int);
 int kmLoadTexture(int, int, int, int);
 int kmLoadTexturePart(int, int, int, int);
 int kmQueryFinishLastTextureDMA(void);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int FUN_8c078254(int a4, int a5);
 int FUN_8c08f058(int a4);
 int gdFsDaReleaseG(int a4, int a5, int a6, int a7);
@@ -175,10 +175,10 @@ int FUN_8c08f058(int a4)
                     if ((t9 != 1) && (t9 != 0)) {
                         if (t9 != 2) {
                         } else {
-                            memset(((((((((struct o2D4_int *)((((short)t3 * (short)0x350) + t4)))->v)) << 8) << 2) << 1) + t5), 0x80, ((((t8 - t7) << 8) << 2) << 1));
+                            game_memset(((((((((struct o2D4_int *)((((short)t3 * (short)0x350) + t4)))->v)) << 8) << 2) << 1) + t5), 0x80, ((((t8 - t7) << 8) << 2) << 1));
                         }
                     } else {
-                        memset(((((((((struct o2D4_int *)((((short)t3 * (short)0x350) + t4)))->v)) << 8) << 2) << 1) + t5), 0x0, ((((t8 - t7) << 8) << 2) << 1));
+                        game_memset(((((((((struct o2D4_int *)((((short)t3 * (short)0x350) + t4)))->v)) << 8) << 2) << 1) + t5), 0x0, ((((t8 - t7) << 8) << 2) << 1));
                     }
                     if (t6 == ((((t8 - t7) << 8) << 2) << 1)) {
                         (((struct o2B0_uint *)((((short)t3 * (short)0x350) + t4)))->v) = 0x7;

@@ -33,7 +33,7 @@ int kmLoadTexture(int, int, int, int);
 int kmProcessVertexRenderState(int);
 int kmiCopyFromFrameBuffer(int, int, int);
 int kmiCopyToFrameBuffer(int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int syG2DmaOpen(int, int);
 int syTmrGetCount(void);
 int sdMemBlkInit(int a4, int a5);
@@ -62,7 +62,7 @@ int sdMemBlkInit(int a4, int a5)
         (((struct o5C_uint *)((*(int *)0x8C0912F0)))->v) = 0x0;
         (((struct o64_uint *)((*(int *)0x8C0912F0)))->v) = 0x0;
         *(unsigned int *)0x8C4EF6FC = ((*(int *)0x8C0912F0) + 0x4C);
-        memset(((((struct o4C_int *)((*(int *)0x8C0912F0)))->v)), 0xFF, (((a5 << 2) << 2) << 2));
+        game_memset(((((struct o4C_int *)((*(int *)0x8C0912F0)))->v)), 0xFF, (((a5 << 2) << 2) << 2));
         if ((int)a5 > 0) {
             t0 = 0x0;
             t2 = 0x0;

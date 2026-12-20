@@ -13,7 +13,7 @@ int _power(int, int, int);
 int _rnd(int, int);
 int _rsfts(int, int, int);
 int _setsbit(int, int, int);
-int memcpy(int, int, int);
+int game_memcpy(int, int, int);
 int _calcnpw(int a4, int a5, int a6, int a7);
 int FUN_8c03e430(int a4);
 int FUN_8c03933a(int a4);
@@ -70,7 +70,7 @@ int _calcnpw(int a4, int a5, int a6, int a7)
     _rsfts((((int)stk + 0) + 0x14), 0x9, ((0x3F - t10) - ((t12 << 2) << 1)));
     *(unsigned short *)(((int)stk + 0)) = 0x3F;
     _rnd((((int)stk + 0) + 0x14), 0x40);
-    return (memcpy((*(int *)(((int)stk + 12))), (((int)stk + 0) + 0x14), 0x8));
+    return (game_memcpy((*(int *)(((int)stk + 12))), (((int)stk + 0) + 0x14), 0x8));
 }
 
 int FUN_8c03e430(int a4)

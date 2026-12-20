@@ -19,8 +19,8 @@ struct oFC0_int { char p[0xFC0]; int v; };
 int FUN_8c0547ac(int);
 int FUN_8c06c79c(int);
 int FUN_8c06cd00(int);
-int FUN_8c06dac4(int, int);
-int FUN_8c06dc9c(void);
+int syIntInit(int, int);
+int sySqInit(void);
 int FUN_8c06f81e(int, int);
 int FUN_8c08db98(int);
 int FUN_8c08de4c(int);
@@ -300,8 +300,8 @@ int FUN_8c08e8c4(int a4)
 int syHwInit(void)
 {
     hwInit();
-    FUN_8c06dac4(((((struct o4_int *)0x8C08FCFC)->v)), (*(int *)0x8C091214));
-    FUN_8c06dc9c();
+    syIntInit(((((struct o4_int *)0x8C08FCFC)->v)), (*(int *)0x8C091214));
+    sySqInit();
     FUN_8c06cd00(((((struct o0_int *)0x8C08FCFC)->v)));
     return syTmrInit();
 }

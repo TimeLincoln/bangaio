@@ -104,7 +104,7 @@ int gdFsClose(int);
 int gdFsGetFileSctSize(int, int);
 int gdFsOpen(int, int);
 int gdFsRead(int, int, int);
-int memcpy(int, int, int);
+int game_memcpy(int, int, int);
 int pdVmsLcdIsReady(int);
 int pdVmsLcdWrite1(int, int);
 int syMalloc(int);
@@ -760,13 +760,13 @@ int ntInfGetDnsServerAddress(int a4, int a5, int a6)
             }
         }
         if (t2 == 1) {
-            memcpy(a5, (0xAC + t1), 0x4);
+            game_memcpy(a5, (0xAC + t1), 0x4);
             t2 = ((*(int *)0x8C05F87C) + 0xB0);
         } else {
-            memcpy(a5, (0x210 + t1), 0x4);
+            game_memcpy(a5, (0x210 + t1), 0x4);
             t2 = ((*(int *)0x8C05F87C) + 0x214);
         }
-        memcpy(a6, t2, 0x4);
+        game_memcpy(a6, t2, 0x4);
     }
     return t0;
 }

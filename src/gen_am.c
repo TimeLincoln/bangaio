@@ -100,7 +100,7 @@ int FUN_8c0672a8(int);
 int FUN_8c0673ec(int);
 int FUN_8c068bf4(int, int, int);
 int buGetDiskInfo(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int thunk_FUN_8c0218d6(int);
 int FUN_8c037e0e(int a4);
 int FUN_8c010dbe(int a4, int a5, int a6);
@@ -324,7 +324,7 @@ int FUN_8c052062(int a4, int a5, int a6)
             *(unsigned int *)((((a4 * 0x4C) + 0x8C4DA230) + 0x8)) = 0x0;
             *(unsigned int *)((((a4 * 0x4C) + 0x8C4DA230) + 0xC)) = 0x0;
             *(unsigned int *)((((a4 * 0x4C) + 0x8C4DA230) + 0x10)) = 0x0;
-            memset((((a4 * 0x4C) + 0x8C4DA230) + 0x14), 0x0, 0x38);
+            game_memset((((a4 * 0x4C) + 0x8C4DA230) + 0x14), 0x0, 0x38);
         }
     } else {
         if (a6 == 0) {

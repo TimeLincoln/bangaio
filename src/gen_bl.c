@@ -163,7 +163,7 @@ extern void _builtin_set_imask(int);
 int buInit(int, int, int, int);
 int gdFsFinish(void);
 int gdFsGetDrvStat(void);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int pdExitPeripheral(void);
 int sdGddaSetVol(int, int);
 int sdSysServer(void);
@@ -1491,7 +1491,7 @@ int FUN_8c051c54(void)
 {
     register int t1;
 
-    memset(0x8C4DA230, 0x0, 0x4C);
+    game_memset(0x8C4DA230, 0x0, 0x4C);
     for (;;) {
         t1 = buInit(0x7A, 0x1, 0x8C4CAE10, 0x8C052050);
         if (t1 == 0) {
