@@ -283,6 +283,18 @@ written down as readable equivalent C and notes for anyone who wants to look ins
   project has no affiliation with, and makes no representation regarding, those repositories, their contents, or their
   licensing. You are solely responsible for determining whether you are entitled to obtain and use any such material.
 
+### Licence
+
+The port and the rest of this project's own work are free software under the [GNU General Public License, version 3](LICENSE).
+Exceptions:
+
+- `port/runtime/menu_look.c`, `menu_look.h`, `menu_font.c` and `menu_font.h` come from
+  [cvs2-naomi-dc](https://github.com/gibletto/cvs2-naomi-dc) and stay under the
+  [GNU Affero General Public License, version 3](LICENSES/AGPL-3.0.txt).
+- `port/third_party/` holds other people's work, under the terms its files give.
+
+The licence covers this project's work only. It gives no rights to the game itself, which belongs to its owners.
+
 All credit for the game goes to the team that made it. Bangai-O and its publisher's trademarks belong to their owners,
 and this project is not affiliated with or endorsed by them. Studying their work this closely only deepens the
 admiration for it.

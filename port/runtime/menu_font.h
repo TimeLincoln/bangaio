@@ -1,5 +1,5 @@
 /*
- * menu_font.h  The front ends' 5 by 7 font (menu_font.c)
+ * menu_font.h  (from the cvs2-naomi-dc port, AGPL-3.0) The front ends' 5 by 7 font (menu_font.c)
  */
 
 #ifndef MENU_FONT_H

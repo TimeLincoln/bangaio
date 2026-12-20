@@ -1,5 +1,5 @@
 /*
- * menu_look.h  The F1 menu's look (menu_look.c): its colours, boxes, tabs, meter and key hints, drawn into a 640 by
+ * menu_look.h  (from the cvs2-naomi-dc port, AGPL-3.0) The F1 menu's look (menu_look.c): its colours, boxes, tabs, meter and key hints, drawn into a 640 by
  * 480 frame
  */
 

@@ -51,7 +51,7 @@ chmod +x "$A/tools-bin/clang"
 for f in /$C/bin/clang /$C/bin/opt /usr/bin/nm /usr/bin/python3.11 /$L/{libc.so,libGL.so,libc.so.6,libdecor-0.so.0,libXi.so.6} /$G/libgcc.a $(ls "$A/tools-lib" | sed "s#^#/$L/#"); do
     dpkg -S "$(readlink -f "$f")" 2>/dev/null || dpkg -S "$(readlink -f "$f" | sed 's#^/usr##')" 2>/dev/null || true; done | cut -d: -f1 | sort -u |
     while read -r p; do cp -L "/usr/share/doc/$p/copyright" "$A/licenses/$p.txt" 2>/dev/null || true; done
-cp "$CHDR/LICENSE.txt" "$A/licenses/libchdr.txt"
+cp "$CHDR/LICENSE.txt" "$A/licenses/libchdr.txt"; cp LICENSE "$A/licenses/bangaio-GPL-3.0.txt"; cp LICENSES/AGPL-3.0.txt "$A/licenses/menu-AGPL-3.0.txt"
 
 ln -s bin/launcher "$A/AppRun"
 printf '[Desktop Entry]\nType=Application\nName=Bangai-O\nExec=AppRun\nIcon=bangai-o\nCategories=Game;\n' > "$A/bangai-o.desktop"

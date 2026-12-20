@@ -26,5 +26,6 @@ cp -r "$LLVM/lib/clang/16/include" "$A/app/llvm/lib/clang/16/"
 cp "$PYTHON"/{python.exe,python311.dll,python311.zip,vcruntime140.dll,vcruntime140_1.dll,_multiprocessing.pyd,_socket.pyd,select.pyd,_ctypes.pyd,libffi-8.dll,_bz2.pyd,_lzma.pyd,unicodedata.pyd} "$A/app/python/"
 
 cp "$PYTHON/LICENSE.txt" "$A/app/licenses/python.txt"; cp "$CHDR/LICENSE.txt" "$A/app/licenses/libchdr.txt"
+cp LICENSE "$A/app/licenses/bangaio-GPL-3.0.txt"; cp LICENSES/AGPL-3.0.txt "$A/app/licenses/menu-AGPL-3.0.txt"
 cp "$LLVM/share/licenses/llvm/LICENSE" "$A/app/licenses/llvm.txt"; cp "$SDL/share/licenses/SDL3/LICENSE.txt" "$A/app/licenses/sdl3.txt"
 du -sh "$A" "$A"/app/*
