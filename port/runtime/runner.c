@@ -95,6 +95,10 @@ static void map_machine(void)
     regtrap_init();
     map_fixed(0xA0700000u, 0x00010000u, -1, "sound registers");
     map_fixed(0xA0710000u, 0x00010000u, -1, "the AICA's clock");
+    /* a vertical blank while the sound driver starts: its ready byte's address is still -1 and the library reads right under the sound RAM,
+       which nothing answers on the console. All ones: not ready, and it asks again at the next one */
+    map_fixed(0xA07F0000u, 0x00010000u, -1, "the gap under the sound RAM");
+    memset((void *)0xA07F0000u, 0xFF, 0x00010000u);
     map_fixed(0xA0800000u, 0x00200000u, -1, "sound RAM");
     map_fixed(0xA4000000u, 0x00800000u, -1, "video RAM (64-bit path)");
     map_fixed(0xA5000000u, 0x00800000u, -1, "video RAM (32-bit path)");
@@ -159,6 +163,24 @@ const struct port_entry *port_nearest(uint32_t addr)
     for (unsigned i = 0; i < port_table_size && port_table[i].addr <= addr; i++)
         best = &port_table[i];
     return best;
+}
+
+/* the host function for a call through a pointer that holds a console address (native_build.py pointer_calls puts the question before each
+   such call); another address as it is: no function is listed there, and the call faults into on_fault */
+#define CODE_MAX 0x00100000u
+static uint32_t host_of[CODE_MAX / 2];
+void *port_target(uint32_t a)
+{
+    uint32_t at = (a & 0x1FFFFFFFu) - (PORT_IMAGE_BASE & 0x1FFFFFFFu);
+    return (void *)(uintptr_t)(at < CODE_MAX && host_of[at / 2] ? host_of[at / 2] : a);
+}
+static void fill_targets(void)
+{
+    if (trace_calls || getenv("PORT_DEBUG_CALLS"))           /* those count the calls as they fault */
+        return;
+    for (unsigned i = 0; i < port_table_size; i++)
+        if (port_table[i].addr - PORT_IMAGE_BASE < CODE_MAX)
+            host_of[(port_table[i].addr - PORT_IMAGE_BASE) / 2] = (uint32_t)(uintptr_t)port_table[i].fn;
 }
 
 static void report_fault(const char *kind, uint64_t rip, uint64_t addr)
@@ -692,6 +714,7 @@ int main(int argc, char **argv)
     }
     map_machine();
     load_image();
+    fill_targets();
     install_handlers();
     start_profile();
     if (!port_platform_init())

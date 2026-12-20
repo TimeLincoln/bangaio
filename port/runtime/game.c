@@ -22,7 +22,6 @@ int kdGetDeviceInfo(int port)
 /* the system layer: the host has no hardware to initialise, no caches, no MMU, and a clock of its own (the Dreamcast's counts seconds
    since 1950) */
 #define NOP0(name) int name(void) { return 0; }
-NOP0(syRtcInit)
 NOP0(syRtcFinish)
 NOP0(syCachePurgeAll)
 NOP0(syMmuAddEntry)
@@ -32,7 +31,20 @@ NOP0(syRtcDbgWriteLog)
 /* syCblCheckCable: the cable type, 0 VGA, 2 RGB, 3 composite. The disc's header (its peripherals word, 0799800, bit 4 clear) says the game
    does not support VGA: on that cable its 320x240 coordinates land on a 640x480 picture, a quarter of it. On a TV's it sets 320x240 */
 int syCblCheckCable(void) { return 3; }
-unsigned int syRtcGetCountForce(void) { return (unsigned int)((long)time(0) + 631152000L); }
+/* seconds since 1950 in local time, as the console's clock is set. syRtcGetDate asks for them each time when bit 0 of the word at +4 is set */
+unsigned int syRtcGetCountForce(void)
+{
+    time_t t = time(0);
+    struct tm tm;
+    localtime_r(&t, &tm);
+    return (unsigned int)((long)t + tm.tm_gmtoff + 631152000L);
+}
+int syRtcInit(void)
+{
+    U32(0x8C4DBFA4u) = syRtcGetCountForce();
+    U32(0x8C4DBFA8u) = 1;
+    return 0;
+}
 /* the peripheral API's extras: no memory card screen, nothing to serve (the controller is read once a frame, platform.c) */
 NOP0(pdExecPeripheralServerUser)
 NOP0(pdVmsLcdBlt)
@@ -93,6 +105,14 @@ int sdARM7ResetRel(void)
     for (int i = 0; i < 1000 && aica_run_samples < 44100 / 25; i++)
         nanosleep(&ts, 0);
     return 0;
+}
+
+/* what Kamui calls over and over while it waits for the picture to be shown (kmFlipFrameBuffer): nothing on the console; here the
+   processor rests until the next tick (hw.c) */
+void FUN_8c078e50(void)
+{
+    struct timespec ts = {0, 200000};
+    nanosleep(&ts, 0);
 }
 
 /* --- the game's own state, as the port uses it ------------------------------------------------------------------------ */

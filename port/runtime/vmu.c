@@ -1,9 +1,13 @@
-/* vmu.c: the memory card (VMU) as a folder of files, after the Power Stone port's (which serves the same Katana backup
+/* vmu.c: the memory card (VMU) as its standard 128 KB image, vmu_save_A1.bin, which Flycast, RetroArch and the VMU tools read and write; after the Power Stone port's (which serves the same Katana backup
    library to another game). The game uses the backup library (bu*) over the VMU file system (vmsfs_*), whose
    Maple driver has no C: these host functions take the library's place for one card in port A's first socket
-   (drive 0). Its files live in --vmu DIR (default $XDG_DATA_HOME/<game>/vmu or ~/.local/share/<game>/vmu, <game> = PORT_NAME), one
-   host file per card file, its bytes as the card holds them (the game builds the VMS header itself, with
-   buMakeBackupFileImage).
+   (drive 0). The image lives in --vmu DIR (default $XDG_DATA_HOME/<game>/vmu or ~/.local/share/<game>/vmu, <game> =
+   PORT_NAME). It is read again when another program has changed it, and written whole, beside the old one and then over it. A file there
+   that is no card image is left alone, and the game finds no card. Without an image a new one is made, with the card files that
+   earlier versions of the port kept loose in the folder.
+
+   The image: 256 blocks of 512 bytes. 255 the root (formatted: 16 times 0x55; then the colour, the date, the places of the rest),
+   254 the table of each block's next one (0xFFFC free, 0xFFFA the last), 253 down to 241 the directory, 199 down to 0 the files.
 
    The game polls (buStat until it is not -1, then buGetLastError) and is told of the card through the callback it
    registers (buSetCompleteCallback): (drive, operation, result), operation 1 the card mounted, 2 removed, others the
@@ -17,7 +21,6 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
-#include <utime.h>
 #include <unistd.h>
 
 #include "port.h"
@@ -80,6 +83,8 @@ static int mkdirs(const char *p)
 
 static void set_dir(void)
 {
+    if (dir[0])
+        return;
     if (port_vmu_dir)
         snprintf(dir, sizeof dir, "%s", port_vmu_dir);
     else if (getenv("XDG_DATA_HOME"))
@@ -97,42 +102,220 @@ const char *port_vmu_folder(void)
     return dir;
 }
 
-/* a card file's host path; 0 for a name that is no card file name (1-12 characters) */
-static int path_of(uint32_t name, char *out, size_t size)
+/* --- the image ---------------------------------------------------------------------------------------------------------- */
+
+#define BLOCKS 256
+#define ROOT 255
+#define FAT 254
+#define DIR_LAST 253                 /* the directory's first block; it goes on downwards */
+#define DIR_BLOCKS 13
+#define FREE 0xFFFC
+#define LAST 0xFFFA
+static uint8_t card[BLOCKS * BLOCK];
+static struct timespec card_time;    /* of the host file as it was read */
+static int card_ok;
+
+/* a directory entry: type (0x33 data, 0xCC the VMU's own program, 0 none), copy protection, first block, name, time, blocks, the
+   header's block */
+enum { E_TYPE, E_COPY, E_FIRST, E_NAME = 4, E_TIME = 0x10, E_BLOCKS = 0x18, E_HEADER = 0x1A, E_SIZE = 0x20 };
+#define DATA 0x33
+#define PROGRAM 0xCC
+
+static unsigned get16(const uint8_t *p) { return p[0] | p[1] << 8; }
+static void put16(uint8_t *p, unsigned v) { p[0] = (uint8_t)v, p[1] = (uint8_t)(v >> 8); }
+static uint8_t *fat(unsigned b) { return card + FAT * BLOCK + 2 * (b & 255); }
+static uint8_t *entry(int i) { return card + (DIR_LAST - i / 16) * BLOCK + i % 16 * E_SIZE; }
+#define ENTRIES (DIR_BLOCKS * 16)
+
+static uint8_t *find(const char *name)
 {
-    const char *n = (const char *)(uintptr_t)name;
-    size_t len = strnlen(n, 13);
-    if (!len || len > 12 || strchr(n, '/'))
+    char n[12] = {0};
+    memcpy(n, name, strnlen(name, 12));
+    for (int i = 0; i < ENTRIES && n[0]; i++)
+        if ((*entry(i) == DATA || *entry(i) == PROGRAM) && !memcmp(entry(i) + E_NAME, n, 12))
+            return entry(i);
+    return 0;
+}
+
+static int free_blocks(void)
+{
+    int n = 0;
+    for (int b = 0; b < USER_BLOCKS; b++)
+        n += get16(fat(b)) == FREE;
+    return n;
+}
+
+static void drop(uint8_t *e)
+{
+    for (unsigned b = get16(e + E_FIRST), n = 0; b < USER_BLOCKS && n < USER_BLOCKS; n++) {
+        unsigned next = get16(fat(b));
+        put16(fat(b), FREE);
+        b = next;
+    }
+    memset(e, 0, E_SIZE);
+}
+
+/* the card's time: century, year, month, day, hour, minute, second in BCD, the day of the week from Monday */
+static uint8_t bcd(int v) { return (uint8_t)(v / 10 % 10 << 4 | v % 10); }
+static int from_bcd(uint8_t v) { return (v >> 4) * 10 + (v & 15); }
+static void card_time_put(uint8_t *p, int year, int mon, int day, int hour, int min, int sec, int wday)
+{
+    uint8_t t[8] = {bcd(year / 100), bcd(year % 100), bcd(mon), bcd(day), bcd(hour), bcd(min), bcd(sec), (uint8_t)((wday + 6) % 7)};
+    memcpy(p, t, 8);
+}
+static void card_time_host(uint8_t *p, time_t t)
+{
+    struct tm tm;
+    localtime_r(&t, &tm);
+    card_time_put(p, tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec, tm.tm_wday);
+}
+
+/* a file into the image, over one of its name; 0: no room, the image as it was. Data goes in from block 199 down, the program from 0 up */
+static int put_file(const char *name, int type, const void *data, int blocks, const uint8_t time[8])
+{
+    static uint8_t before[sizeof card];
+    memcpy(before, card, sizeof card);
+    uint8_t *e = find(name);
+    if (e)
+        drop(e);
+    for (int i = 0; i < ENTRIES && !e; i++)
+        if (!*entry(i))
+            e = entry(i);
+    if (!e || blocks < 1 || blocks > free_blocks()) {
+        memcpy(card, before, sizeof card);
         return 0;
-    snprintf(out, size, "%s/%.12s", dir, n);
+    }
+    int last = -1, n = 0;
+    for (int k = 0; k < USER_BLOCKS && n < blocks; k++) {
+        int b = type == PROGRAM ? k : USER_BLOCKS - 1 - k;
+        if (get16(fat(b)) != FREE) {
+            if (type != PROGRAM)
+                continue;
+            memcpy(card, before, sizeof card);               /* the program runs where it lies: in one piece from 0 */
+            return 0;
+        }
+        if (last < 0)
+            put16(e + E_FIRST, (unsigned)b);
+        else
+            put16(fat(last), (unsigned)b);
+        put16(fat(b), LAST);
+        memcpy(card + b * BLOCK, (const uint8_t *)data + n++ * BLOCK, BLOCK);
+        last = b;
+    }
+    e[E_TYPE] = (uint8_t)type;
+    memcpy(e + E_NAME, name, strnlen(name, 12));
+    memcpy(e + E_TIME, time, 8);
+    put16(e + E_BLOCKS, (unsigned)blocks);
+    put16(e + E_HEADER, type == PROGRAM);
     return 1;
 }
 
-static long file_bytes(uint32_t name)
+static void format(void)
+{
+    static const uint8_t color[5] = {1, 0xFF, 0xFF, 0xFF, 0x64};
+    static const uint16_t places[12] = {255, 0, ROOT, FAT, 1, DIR_LAST, DIR_BLOCKS, 5, USER_BLOCKS, 31, 0, 128};   /* 5: the card's icon */
+    uint8_t *r = card + ROOT * BLOCK;
+    memset(card, 0, sizeof card);
+    memset(r, 0x55, 16);
+    memcpy(r + 0x10, color, sizeof color);
+    card_time_host(r + 0x30, time(0));
+    for (int i = 0; i < 12; i++)
+        put16(r + 0x40 + 2 * i, places[i]);
+    for (int b = 0; b < BLOCKS; b++)
+        put16(fat((unsigned)b), FREE);
+    for (int b = DIR_LAST; b > DIR_LAST - DIR_BLOCKS; b--)
+        put16(fat((unsigned)b), b == DIR_LAST - DIR_BLOCKS + 1 ? LAST : (unsigned)b - 1);
+    put16(fat(FAT), LAST);
+    put16(fat(ROOT), LAST);
+}
+
+static void card_path(char *out, size_t size) { snprintf(out, size, "%s/vmu_save_A1.bin", dir); }
+
+static int card_write(void)
+{
+    char p[1100], tmp[1200];
+    struct stat st;
+    card_path(p, sizeof p);
+    snprintf(tmp, sizeof tmp, "%s.tmp", p);
+    FILE *f = fopen(tmp, "wb");
+    int ok = f && fwrite(card, 1, sizeof card, f) == sizeof card;
+    if (f && fclose(f) != 0)
+        ok = 0;
+    if (!ok || rename(tmp, p) != 0) {
+        fprintf(stderr, PORT_NAME ": the memory card %s: %s\n", p, strerror(errno));
+        card_time.tv_sec = 0;                                /* read again what is there */
+        return 0;
+    }
+    if (stat(p, &st) == 0)
+        card_time = st.st_mtim;
+    return 1;
+}
+
+/* the card files an earlier version of the port kept in the folder, each under its own name */
+static void take_loose_files(void)
+{
+    struct dirent **list;
+    int count = scandir(dir, &list, 0, alphasort);
+    for (int i = 0; i < count; i++) {
+        static uint8_t data[USER_BLOCKS * BLOCK];
+        const char *n = list[i]->d_name;
+        char p[1400];
+        struct stat st;
+        uint8_t t[8];
+        snprintf(p, sizeof p, "%s/%s", dir, n);
+        if (n[0] != '.' && strlen(n) <= 12 && stat(p, &st) == 0 && S_ISREG(st.st_mode) && st.st_size > 0 && st.st_size <= (off_t)sizeof data) {
+            FILE *f = fopen(p, "rb");
+            memset(data, 0, sizeof data);
+            size_t got = f ? fread(data, 1, sizeof data, f) : 0;
+            if (f)
+                fclose(f);
+            card_time_host(t, st.st_mtime > 0 ? st.st_mtime : time(0));    /* dated 1950 by versions without a clock */
+            if (got == (size_t)st.st_size && put_file(n, DATA, data, (int)((got + BLOCK - 1) / BLOCK), t))
+                fprintf(stderr, PORT_NAME ": the memory card: %s taken over\n", n);
+        }
+        free(list[i]);
+    }
+    if (count >= 0)
+        free(list);
+}
+
+/* the image as it is on the host now; 0: there is no card */
+static int card_read(void)
 {
     char p[1100];
     struct stat st;
-    if (!path_of(name, p, sizeof p) || stat(p, &st) != 0)
-        return -1;
-    return (long)st.st_size;
+    card_path(p, sizeof p);
+    if (stat(p, &st) != 0) {
+        if (errno != ENOENT)
+            return card_ok = 0;
+        format();
+        take_loose_files();
+        return card_ok = card_write();
+    }
+    if (st.st_mtim.tv_sec == card_time.tv_sec && st.st_mtim.tv_nsec == card_time.tv_nsec)
+        return card_ok;
+    static uint8_t in[sizeof card + 1];
+    FILE *f = fopen(p, "rb");
+    size_t n = f ? fread(in, 1, sizeof in, f) : 0;
+    if (f)
+        fclose(f);
+    const uint8_t *r = in + ROOT * BLOCK;
+    int ok = n == sizeof card;
+    for (int i = 0; i < 16 && ok; i++)
+        ok = r[i] == 0x55;
+    ok = ok && get16(r + 0x46) == FAT && get16(r + 0x4A) == DIR_LAST && get16(r + 0x4C) == DIR_BLOCKS;
+    card_time = st.st_mtim;
+    if (ok)
+        memcpy(card, in, sizeof card);
+    else
+        fprintf(stderr, PORT_NAME ": %s is no memory card image of 128 KB: left alone, no card\n", p);
+    return card_ok = ok;
 }
 
-static int used_blocks(void)
+static long file_blocks(uint32_t name)       /* -1: not there */
 {
-    DIR *d = opendir(dir);
-    struct dirent *e;
-    int used = 0;
-    if (!d)
-        return 0;
-    while ((e = readdir(d))) {
-        char p[1400];
-        struct stat st;
-        snprintf(p, sizeof p, "%s/%s", dir, e->d_name);
-        if (e->d_name[0] != '.' && stat(p, &st) == 0 && S_ISREG(st.st_mode))
-            used += (int)((st.st_size + BLOCK - 1) / BLOCK);
-    }
-    closedir(d);
-    return used;
+    const uint8_t *e = find((const char *)(uintptr_t)name);
+    return e ? (long)get16(e + E_BLOCKS) : -1;
 }
 
 /* BUS_TIME: year (16 bits), month, day, hour, minute, second, day of the week */
@@ -150,78 +333,25 @@ static void put_time(uint32_t at, time_t t)
 }
 
 /* a file's time is the one the game gave buSaveFile, read back byte for byte by buGetFileInfo: a game may keep it to know the card again
-   (Bangai-O). It is kept as the host file's own time, its fields taken as they are, with no time zone (one skips an hour a year) */
-static void file_time_get(uint32_t at, time_t t)
+   (Bangai-O) */
+static void file_time_get(uint32_t at, const uint8_t *t)
 {
-    struct tm tm;
-    gmtime_r(&t, &tm);
-    U16(at) = (uint16_t)(tm.tm_year + 1900);
-    U8(at + 2) = (uint8_t)(tm.tm_mon + 1);
-    U8(at + 3) = (uint8_t)tm.tm_mday;
-    U8(at + 4) = (uint8_t)tm.tm_hour;
-    U8(at + 5) = (uint8_t)tm.tm_min;
-    U8(at + 6) = (uint8_t)tm.tm_sec;
-    U8(at + 7) = (uint8_t)tm.tm_wday;
+    U16(at) = (uint16_t)(from_bcd(t[0]) * 100 + from_bcd(t[1]));
+    for (int i = 2; i < 7; i++)
+        U8(at + (uint32_t)i) = (uint8_t)from_bcd(t[i]);
+    U8(at + 7) = (uint8_t)((t[7] + 1) % 7);
 }
-static void file_time_set(const char *path, uint32_t at)
+static void file_time_of(uint8_t *t, uint32_t at)
 {
-    struct tm tm;
-    memset(&tm, 0, sizeof tm);
-    tm.tm_year = U16(at) - 1900;
-    tm.tm_mon = U8(at + 2) - 1;
-    tm.tm_mday = U8(at + 3);
-    tm.tm_hour = U8(at + 4);
-    tm.tm_min = U8(at + 5);
-    tm.tm_sec = U8(at + 6);
-    struct utimbuf u;
-    u.actime = u.modtime = timegm(&tm);
-    utime(path, &u);
+    if (at)
+        card_time_put(t, U16(at), U8(at + 2), U8(at + 3), U8(at + 4), U8(at + 5), U8(at + 6), U8(at + 7));
+    else
+        card_time_host(t, time(0));
 }
 
-static int ours(int32_t drive) { return drive == DRIVE && ready; }
+static int ours(int32_t drive) { return drive == DRIVE && ready && card_read(); }
 
-/* the card's one executable file (the VMU's own program): its name is kept in the folder's .exec, which is no card file */
-static int exec_name(char out[13])
-{
-    char p[1100];
-    snprintf(p, sizeof p, "%s/.exec", dir);
-    FILE *f = fopen(p, "rb");
-    size_t n = f ? fread(out, 1, 12, f) : 0;
-    if (f)
-        fclose(f);
-    out[n] = 0;
-    return n > 0;
-}
-
-static int is_exec(const char *name)
-{
-    char x[13];
-    return exec_name(x) && !strncmp(x, name, 12);
-}
-
-/* the card's files in name order, for buFindFirstFile / buFindNextFile: entry n's name in out (12 bytes, then 0) */
-static int nth_file(int n, char out[13])
-{
-    struct dirent **list;
-    int count = scandir(dir, &list, 0, alphasort), found = 0, k = 0;
-    for (int i = 0; i < count; i++) {
-        const char *nm = list[i]->d_name;
-        size_t len = strlen(nm);
-        char p[1400];
-        struct stat st;
-        snprintf(p, sizeof p, "%s/%s", dir, nm);
-        if (!found && nm[0] != '.' && len <= 12 && stat(p, &st) == 0 && S_ISREG(st.st_mode) && k++ == n) {
-            memset(out, 0, 13);
-            memcpy(out, nm, len);
-            found = 1;
-        }
-        free(list[i]);
-    }
-    if (count >= 0)
-        free(list);
-    return found;
-}
-static int find_at;   /* the next entry buFindNextFile gives */
+static int find_at;   /* the next entry buFindNextFile looks at */
 
 /* buInit(capacity, drives, work, callback): the library ready; then the callback that registers the game's callbacks
    (FUN_8c0dfc08); the card mounts at the next frame */
@@ -277,16 +407,14 @@ int32_t bu_disk_info(int32_t drive, uint32_t info)
 {
     if (!ours(drive))
         return BUD_ERR_NO_DISK;
-    int free_blocks = USER_BLOCKS - used_blocks();
-    if (free_blocks < 0)
-        free_blocks = 0;
+    int left = free_blocks();
     memset((void *)(uintptr_t)info, 0, 0x38);
     U16(info + 0x20) = 256;
     U16(info + 0x22) = 255;
-    U16(info + 0x24) = (uint16_t)free_blocks;
-    U16(info + 0x26) = (uint16_t)free_blocks;
+    U16(info + 0x24) = (uint16_t)left;
+    U16(info + 0x26) = (uint16_t)left;
     U16(info + 0x28) = USER_BLOCKS;
-    U16(info + 0x2A) = (uint16_t)free_blocks;
+    U16(info + 0x2A) = (uint16_t)left;
     U16(info + 0x2C) = BLOCK;
     U16(info + 0x2E) = 0;
     put_time(info + 0x30, time(0));
@@ -298,26 +426,24 @@ int32_t bu_disk_info(int32_t drive, uint32_t info)
 int32_t bu_file_info(int32_t drive, uint32_t name, uint32_t info) __asm__("buGetFileInfo");
 int32_t bu_file_info(int32_t drive, uint32_t name, uint32_t info)
 {
-    char p[1100];
-    struct stat st;
     if (!ours(drive))
         return BUD_ERR_NO_DISK;
-    if (!path_of(name, p, sizeof p) || stat(p, &st) != 0)
+    const uint8_t *e = find((const char *)(uintptr_t)name);
+    if (!e)
         return BUD_ERR_FILE_NOT_FOUND;
-    uint32_t blocks = (uint32_t)((st.st_size + BLOCK - 1) / BLOCK);
-    U32(info) = blocks * BLOCK;
-    U16(info + 4) = (uint16_t)blocks;
-    U8(info + 6) = (uint8_t)is_exec((const char *)(uintptr_t)name);
+    U32(info) = get16(e + E_BLOCKS) * BLOCK;
+    U16(info + 4) = (uint16_t)get16(e + E_BLOCKS);
+    U8(info + 6) = e[E_TYPE] == PROGRAM;
     U8(info + 7) = 0;
-    U16(info + 8) = 0;
-    file_time_get(info + 0xA, st.st_mtime);
+    U16(info + 8) = (uint16_t)get16(e + E_HEADER);
+    file_time_get(info + 0xA, e + E_TIME);
     return BUD_ERR_OK;
 }
 
 int32_t bu_exists(int32_t drive, uint32_t name) __asm__("buIsExistFile");
 int32_t bu_exists(int32_t drive, uint32_t name)
 {
-    int32_t r = !ours(drive) ? BUD_ERR_NO_DISK : file_bytes(name) >= 0 ? BUD_ERR_OK : BUD_ERR_FILE_NOT_FOUND;
+    int32_t r = !ours(drive) ? BUD_ERR_NO_DISK : file_blocks(name) >= 0 ? BUD_ERR_OK : BUD_ERR_FILE_NOT_FOUND;
     LOG("exists %.12s, drive %d: %d\n", (const char *)(uintptr_t)name, drive, r);
     return r;
 }
@@ -326,8 +452,8 @@ int32_t bu_exists(int32_t drive, uint32_t name)
 int32_t bu_file_size(int32_t drive, uint32_t name) __asm__("buGetFileSize");
 int32_t bu_file_size(int32_t drive, uint32_t name)
 {
-    long n = ours(drive) ? file_bytes(name) : -1;
-    int32_t r = !ours(drive) ? BUD_ERR_NO_DISK : n < 0 ? BUD_ERR_FILE_NOT_FOUND : (int32_t)((n + BLOCK - 1) / BLOCK);
+    long n = ours(drive) ? file_blocks(name) : -1;
+    int32_t r = !ours(drive) ? BUD_ERR_NO_DISK : n < 0 ? BUD_ERR_FILE_NOT_FOUND : (int32_t)n;
     LOG("size %.12s, drive %d: %d\n", (const char *)(uintptr_t)name, drive, r);
     return r;
 }
@@ -336,17 +462,21 @@ int32_t bu_file_size(int32_t drive, uint32_t name)
 int32_t bu_load(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks) __asm__("buLoadFile");
 int32_t bu_load(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks)
 {
-    char p[1100];
     if (!ours(drive))
         return -1;
-    FILE *f = path_of(name, p, sizeof p) ? fopen(p, "rb") : 0;
-    if (!f)
+    const uint8_t *e = find((const char *)(uintptr_t)name);
+    if (!e)
         last_error = BUD_ERR_FILE_NOT_FOUND;
     else {
-        size_t want = (size_t)(blocks > 0 ? blocks : 0) * BLOCK, got = fread((void *)(uintptr_t)buf, 1, want, f);
-        if (got < want)
-            memset((char *)(uintptr_t)buf + got, 0, want - got);
-        fclose(f);
+        unsigned b = get16(e + E_FIRST);
+        for (int32_t i = 0; i < blocks; i++) {
+            void *to = (char *)(uintptr_t)buf + i * BLOCK;
+            if (b < USER_BLOCKS) {
+                memcpy(to, card + b * BLOCK, BLOCK);
+                b = get16(fat(b));
+            } else
+                memset(to, 0, BLOCK);
+        }
         last_error = BUD_ERR_OK;
     }
     LOG("load %.12s, %d blocks: %d\n", (const char *)(uintptr_t)name, blocks, last_error);
@@ -354,30 +484,28 @@ int32_t bu_load(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks)
     return 0;
 }
 
+static void save(uint32_t name, int type, uint32_t buf, int32_t blocks, uint32_t tm)
+{
+    const char *n = (const char *)(uintptr_t)name;
+    uint8_t t[8];
+    size_t len = strnlen(n, 13);
+    file_time_of(t, tm);
+    if (!len || len > 12)
+        last_error = BUD_ERR_GENERIC;
+    else if (!put_file(n, type, (const void *)(uintptr_t)buf, blocks, t))
+        last_error = BUD_ERR_DISK_FULL;
+    else
+        last_error = card_write() ? BUD_ERR_OK : BUD_ERR_GENERIC;
+}
+
 /* buSaveFile(drive, name, buffer, blocks, time, flags) */
 int32_t bu_save(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks, uint32_t tm, int32_t flags) __asm__("buSaveFile");
 int32_t bu_save(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks, uint32_t tm, int32_t flags)
 {
-    char p[1100], tmp[1200];
     (void)flags;
     if (!ours(drive))
         return -1;
-    long had = file_bytes(name);
-    int have_blocks = had < 0 ? 0 : (int)((had + BLOCK - 1) / BLOCK);
-    if (!path_of(name, p, sizeof p))
-        last_error = BUD_ERR_GENERIC;
-    else if (blocks - have_blocks > USER_BLOCKS - used_blocks())
-        last_error = BUD_ERR_DISK_FULL;
-    else {
-        snprintf(tmp, sizeof tmp, "%s.tmp", p);
-        FILE *f = fopen(tmp, "wb");
-        int ok = f && fwrite((const void *)(uintptr_t)buf, BLOCK, (size_t)blocks, f) == (size_t)blocks;
-        if (f && fclose(f) != 0)
-            ok = 0;
-        last_error = ok && rename(tmp, p) == 0 ? BUD_ERR_OK : BUD_ERR_GENERIC;
-        if (last_error == BUD_ERR_OK && tm)
-            file_time_set(p, tm);
-    }
+    save(name, DATA, buf, blocks, tm);
     LOG("save %.12s, %d blocks: %d\n", (const char *)(uintptr_t)name, blocks, last_error);
     post(drive, 12, last_error);
     return 0;
@@ -386,25 +514,29 @@ int32_t bu_save(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks, uint
 int32_t bu_delete(int32_t drive, uint32_t name) __asm__("buDeleteFile");
 int32_t bu_delete(int32_t drive, uint32_t name)
 {
-    char p[1100];
     if (!ours(drive))
         return -1;
-    last_error = path_of(name, p, sizeof p) && unlink(p) == 0 ? BUD_ERR_OK : BUD_ERR_FILE_NOT_FOUND;
+    uint8_t *e = find((const char *)(uintptr_t)name);
+    if (e)
+        drop(e);
+    last_error = !e ? BUD_ERR_FILE_NOT_FOUND : card_write() ? BUD_ERR_OK : BUD_ERR_GENERIC;
     post(drive, 13, last_error);
     return 0;
 }
 
 
-/* buGetDiskFree(drive, kind): the free blocks (kind 1: the free blocks in one piece from the card's start, the same number
-   here: a folder has no gaps) */
+/* buGetDiskFree(drive, kind): the free blocks (kind 1: those in one piece from the card's start, where its program goes) */
 int32_t bu_disk_free(int32_t drive, int32_t kind) __asm__("buGetDiskFree");
 int32_t bu_disk_free(int32_t drive, int32_t kind)
 {
-    (void)kind;
     if (!ours(drive))
         return BUD_ERR_NO_DISK;
-    int free_blocks = USER_BLOCKS - used_blocks();
-    return free_blocks < 0 ? 0 : free_blocks;
+    int n = 0;
+    while (kind == 1 && n < USER_BLOCKS && get16(fat((unsigned)n)) == FREE)
+        n++;
+    if (kind == 1)
+        return n;
+    return free_blocks();
 }
 
 /* buFindFirstFile(drive, name), buFindNextFile(drive, name): the card's files one at a time, the name's 12 bytes and a 0
@@ -415,10 +547,13 @@ int32_t bu_find_next(int32_t drive, uint32_t name)
 {
     if (!ours(drive))
         return BUD_ERR_NO_DISK;
-    if (!nth_file(find_at, (char *)(uintptr_t)name))
-        return BUD_ERR_FILE_NOT_FOUND;
-    find_at++;
-    return BUD_ERR_OK;
+    for (; find_at < ENTRIES; find_at++)
+        if (*entry(find_at) == DATA || *entry(find_at) == PROGRAM) {
+            memcpy((void *)(uintptr_t)name, entry(find_at++) + E_NAME, 12);
+            U8(name + 12) = 0;
+            return BUD_ERR_OK;
+        }
+    return BUD_ERR_FILE_NOT_FOUND;
 }
 int32_t bu_find_first(int32_t drive, uint32_t name)
 {
@@ -430,13 +565,15 @@ int32_t bu_find_first(int32_t drive, uint32_t name)
 int32_t bu_find_exec(int32_t drive, uint32_t name) __asm__("buFindExecFile");
 int32_t bu_find_exec(int32_t drive, uint32_t name)
 {
-    char x[13] = {0};
     if (!ours(drive))
         return BUD_ERR_NO_DISK;
-    if (!exec_name(x) || file_bytes((uint32_t)(uintptr_t)x) < 0)
-        return BUD_ERR_FILE_NOT_FOUND;
-    memcpy((void *)(uintptr_t)name, x, 13);
-    return BUD_ERR_OK;
+    for (int i = 0; i < ENTRIES; i++)
+        if (*entry(i) == PROGRAM) {
+            memcpy((void *)(uintptr_t)name, entry(i) + E_NAME, 12);
+            U8(name + 12) = 0;
+            return BUD_ERR_OK;
+        }
+    return BUD_ERR_FILE_NOT_FOUND;
 }
 
 /* buSaveExecFile(drive, name, buffer, blocks, time, flags): a save that also makes the file the card's executable one
@@ -444,40 +581,17 @@ int32_t bu_find_exec(int32_t drive, uint32_t name)
 int32_t bu_save_exec(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks, uint32_t tm, int32_t flags) __asm__("buSaveExecFile");
 int32_t bu_save_exec(int32_t drive, uint32_t name, uint32_t buf, int32_t blocks, uint32_t tm, int32_t flags)
 {
-    char p[1100], tmp[1200];
-    (void)tm;
     (void)flags;
     if (!ours(drive))
         return -1;
-    long had = file_bytes(name);
-    int have_blocks = had < 0 ? 0 : (int)((had + BLOCK - 1) / BLOCK);
-    if (!path_of(name, p, sizeof p))
-        last_error = BUD_ERR_GENERIC;
-    else if (blocks - have_blocks > USER_BLOCKS - used_blocks())
-        last_error = BUD_ERR_DISK_FULL;
-    else {
-        snprintf(tmp, sizeof tmp, "%s/.exec.tmp", dir);
-        FILE *f = fopen(tmp, "wb");
-        int ok = f && fwrite((const void *)(uintptr_t)buf, BLOCK, (size_t)blocks, f) == (size_t)blocks;
-        if (f && fclose(f) != 0)
-            ok = 0;
-        last_error = ok && rename(tmp, p) == 0 ? BUD_ERR_OK : BUD_ERR_GENERIC;
-        if (last_error == BUD_ERR_OK) {
-            snprintf(tmp, sizeof tmp, "%s/.exec", dir);
-            f = fopen(tmp, "wb");
-            if (f) {
-                fwrite((const void *)(uintptr_t)name, 1, strnlen((const char *)(uintptr_t)name, 12), f);
-                fclose(f);
-            }
-        }
-    }
+    save(name, PROGRAM, buf, blocks, tm);
     LOG("save executable %.12s, %d blocks: %d\n", (const char *)(uintptr_t)name, blocks, last_error);
     post(drive, 13, last_error);
     return 0;
 }
 
-/* buSetFileAttr(drive, name, attribute, copy flag): the card's directory flags of a file, which a folder does not hold:
-   done when the file is there (operation 10) */
+/* buSetFileAttr(drive, name, attribute, copy flag): the card's directory flags of a file; not kept: done when
+   the file is there (operation 10) */
 int32_t bu_set_attr(int32_t drive, uint32_t name, int32_t attr, int32_t copy) __asm__("buSetFileAttr");
 int32_t bu_set_attr(int32_t drive, uint32_t name, int32_t attr, int32_t copy)
 {
@@ -485,12 +599,12 @@ int32_t bu_set_attr(int32_t drive, uint32_t name, int32_t attr, int32_t copy)
     (void)copy;
     if (!ours(drive))
         return -1;
-    last_error = file_bytes(name) >= 0 ? BUD_ERR_OK : BUD_ERR_FILE_NOT_FOUND;
+    last_error = file_blocks(name) >= 0 ? BUD_ERR_OK : BUD_ERR_FILE_NOT_FOUND;
     post(drive, 10, last_error);
     return 0;
 }
 
-/* buDefragDisk(drive, work): a folder has nothing to move (operation 9) */
+/* buDefragDisk(drive, work): the files stay where they are (operation 9) */
 int32_t bu_defrag(int32_t drive, uint32_t work) __asm__("buDefragDisk");
 int32_t bu_defrag(int32_t drive, uint32_t work)
 {

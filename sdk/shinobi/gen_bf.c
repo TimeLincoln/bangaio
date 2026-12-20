@@ -132,6 +132,7 @@ int search_fat_free(int a4, int a5, int a6, int a7)
     return t0;
 }
 
+/* manual: the call through the driver table gets what is in the four registers, as in search_fat_free; nothing on the stack */
 int search_fat(int a4, int a5, int a6, int a7)
 {
     int stk[5];
@@ -145,7 +146,7 @@ int search_fat(int a4, int a5, int a6, int a7)
     if ((int)(t1 - 1) >= 0) {
         t2 = (t1 - 1);
         for (;;) {
-            t7 = ((int (*)(int, int, int, int, int, int, int, int, int, int, int))((*(int *)(((*(int *)0x8C4E85A4) + 0xC)))))((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x24))), (t2 << 1), a6, a7, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24));
+            t7 = ((int (*)(int, int, int, int))((*(int *)(((*(int *)0x8C4E85A4) + 0xC)))))((*(int *)((((a4 * 0x148) + 0x8C4E85A8) + 0x24))), (t2 << 1), a6, a7);
             if ((unsigned short)t7 == (unsigned short)(*(short *)(((int)stk + 0)))) {
                 break;
             }

@@ -1,11 +1,12 @@
 # The native port's build container: clang 16 and LLVM 16 (the game's C goes through LLVM IR, tools/A-port/native_build.py),
-# SDL 3 (the window, the controller, the sound), Mesa (OpenGL, also without a screen under Xvfb) and gdb.
+# SDL 3 (the window, on X11 and on Wayland, where libdecor draws its frame on GNOME; the controller, the sound), Mesa (OpenGL, also without a screen under Xvfb) and gdb.
 #   docker build -t <name>-port port
 FROM debian:bookworm
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     clang-16 llvm-16 binutils python3 make cmake git ca-certificates pkg-config \
     libgl-dev libegl-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev \
-    libasound2-dev libpulse-dev libudev-dev libdbus-1-dev \
+    libwayland-dev wayland-protocols libxkbcommon-dev libdecor-0-dev libdecor-0-plugin-1-cairo \
+    libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev \
     libgl1-mesa-dri libglx-mesa0 xvfb xauth gdb && rm -rf /var/lib/apt/lists/*
 ENV CC=clang-16 OPT=opt-16
 RUN git clone --depth 1 --branch release-3.2.10 https://github.com/libsdl-org/SDL.git /tmp/SDL && \
