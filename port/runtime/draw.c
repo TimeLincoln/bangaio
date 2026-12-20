@@ -513,10 +513,9 @@ void render_flush(int w, int h)
                         d->count, x0, y0, x1, y1, verts[d->first].argb, verts[d->first].z);
             }
     }
-    /* the picture in its shape (PORT_WIDESCREEN: the console's 4:3, or 16:9), centred in the window; a render to a texture
+    /* the picture in its shape (PORT_WIDESCREEN: the console's 4:3, or 16:9), the window's (render.c); a render to a texture
        (render_target_w > 0): the target's pixels one for one (512 wide in Crazy Taxi: the game draws it in those
        coordinates), its 2D squeezed as on the screen */
-    int vw = w, vh = h;
     /* the game's picture in its own pixels, from the renderer's clip (FB_X_CLIP, FB_Y_CLIP: the last pixel in bits 16-26): 320x240 for a
        game that runs at that size, else 640x480 */
     float sw = ((*(volatile uint32_t *)(uintptr_t)port_reg(0xA05F8068u) >> 16) & 0x7FF) == 319 ? 320.0f : 640.0f;
@@ -527,12 +526,8 @@ void render_flush(int w, int h)
         glViewport(0, 0, render_target_w, render_target_h);
         view_x = 0, view_y = 0, view_w = render_target_w, view_h = render_target_h;
     } else {
-        if (w * PORT_ASPECT_H > h * PORT_ASPECT_W)
-            vw = h * PORT_ASPECT_W / PORT_ASPECT_H;
-        else
-            vh = w * PORT_ASPECT_H / PORT_ASPECT_W;
-        glViewport((w - vw) / 2, (h - vh) / 2, vw, vh);
-        view_x = (w - vw) / 2, view_y = (h - vh) / 2, view_w = vw, view_h = vh;
+        glViewport(0, 0, w, h);                               /* render.c gives the picture's own place */
+        view_x = view_y = 0, view_w = w, view_h = h;
     }
     if (ndraws) {
         glUseProgram(program);

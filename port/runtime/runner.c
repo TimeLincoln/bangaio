@@ -672,6 +672,10 @@ int main(int argc, char **argv)
         } else if (!strcmp(argv[i], "--vmu") && i + 1 < argc) {
             extern const char *port_vmu_dir;
             port_vmu_dir = argv[++i];
+        } else if (!strcmp(argv[i], "--window") && i + 2 < argc) {
+            extern int port_window_w, port_window_h;
+            port_window_w = atoi(argv[++i]);
+            port_window_h = atoi(argv[++i]);
         } else if (!strcmp(argv[i], "--fast")) {
             extern int port_fast;
             port_fast = 1;
@@ -680,7 +684,7 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--image") && i + 1 < argc)
             image_path = argv[++i];
         else {
-            fprintf(stderr, "usage: " PORT_NAME " [--data DIR] [--vmu DIR] [--headless] [--fast] [--strict] [--trace-calls] [--seconds N]\n"
+            fprintf(stderr, "usage: " PORT_NAME " [--data DIR] [--vmu DIR] [--headless] [--window W H] [--fast] [--strict] [--trace-calls] [--seconds N]\n"
                             "               [--image FILE] [--screenshot FRAME FILE.ppm] [--screenshot-every N PREFIX] [--press FRAME]\n"
                             "  DIR: a folder holding the files of your " PORT_TITLE " disc (" GAME_BOOT ", PACK0.BIN, ...)\n");
             return 2;

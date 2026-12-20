@@ -795,6 +795,8 @@ static void cd_input(int32_t *l, int32_t *r)
 /* mix frames of the AICA into out (stereo, added) */
 void aica_render(int32_t *out, int frames)
 {
+    /* the player's volumes, of ten: loudness goes about with the square. The music is the CD's */
+    int sound = setting[SET_SOUND] * setting[SET_SOUND], music = setting[SET_MUSIC] * setting[SET_MUSIC];
     for (int f = 0; f < frames; f++) {
         int reset = reg16(0x2C00) & 1;
         if (reset)
@@ -812,7 +814,10 @@ void aica_render(int32_t *out, int frames)
         int32_t l = 0, r = 0;
         for (int c = 0; c < 64; c++)
             render_channel(c, &l, &r);
-        cd_input(&l, &r);
+        int32_t ml = 0, mr = 0;
+        cd_input(&ml, &mr);
+        l = l * sound + ml * music, r = r * sound + mr * music;       /* 0-100 */
+        l /= 100, r /= 100;
         out[f * 2] += l;
         out[f * 2 + 1] += r;
     }
