@@ -6,11 +6,10 @@ with `bash build.sh` printing `MATCH`.
 **Get the tools first.** If `tools/` is missing, download dc-decomp-kickoff's toolset at the version in `KICKOFF` before anything else:
 
 ```
-git clone --branch "$(cat KICKOFF)" --depth 1 https://github.com/consolesplayingconsoles/dc-decomp-kickoff
-cp -R dc-decomp-kickoff/scripts/tools tools
+bash get_tools.sh
 ```
 
-You may edit a tool here. An edited tool differs from dc-decomp-kickoff's, so a later upgrade may bring conflicts to resolve. If a change is
+It applies this repo's own edits, `tools.patch`, too. You may edit a tool here. Then run `bash get_tools.sh save` and commit `tools.patch`: `tools/` itself is not in git. An edited tool differs from dc-decomp-kickoff's, so a later upgrade may bring conflicts to resolve. If a change is
 useful beyond this game, see [CONTRIBUTING.md](https://github.com/consolesplayingconsoles/dc-decomp-kickoff/blob/main/CONTRIBUTING.md).
 
 ## Before proposing a change

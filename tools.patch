@@ -1,0 +1,354 @@
+diff a/tools/1-2-baseline/symbolize.py b/tools/1-2-baseline/symbolize.py
+--- a/tools/1-2-baseline/symbolize.py
++++ b/tools/1-2-baseline/symbolize.py
+@@ -125,7 +125,11 @@
+     image. The two are the same address when the image ends where the BSS begins (Jet Set Radio: _INITSCT clears a zero area inside the
+     image up to 8C300AE0, then the BSS from 8C300AE0), but the BSS moves by more than the image grows (it starts on a 0x1000 boundary), so
+     named as the BSS start the area's end ran past the moved image and the start-up code cleared the gap between. In SHC's section table
+-    a range's end is 12 bytes after its start: the word there past the image makes this a start (the BSS), anything else an end."""
++    a range's end is 12 bytes after its start: the word there past the image makes this a start (the BSS), anything else an end.
++    Equal words in a row are one range's (an empty one at the image end: start, two middles, end), so the first of them decides: the
++    words 12 past the others belong to the next range (Bangai-O 8C08F898, followed by the BSS table)."""
++    while words.get(a - 4) == words.get(a):
++        a -= 4
+     nxt = words.get(a + 12)
+     return nxt is not None and layout.mirror(nxt) > end
+ 
+diff a/tools/5-generated/gen_equiv/__main__.py b/tools/5-generated/gen_equiv/__main__.py
+--- a/tools/5-generated/gen_equiv/__main__.py
++++ b/tools/5-generated/gen_equiv/__main__.py
+@@ -177,7 +177,7 @@
+         try: resource.setrlimit(resource.RLIMIT_AS,(lim,hard))
+         except (ValueError,OSError): pass          # macOS takes no address-space cap: the worker runs uncapped
+ def _read(n):
+-    if JOBS>1: _cap_memory()
++    _cap_memory()
+     signal.alarm(int(max(READ_LIMIT,gen_core.SPANS[n][1]//4)*TIMEF))      # a larger function gets more time: size/4 seconds, at least 300, times GEN_TIME_FACTOR
+     try:
+         try: gen_core.run(n); return (n,None)
+@@ -224,6 +224,7 @@
+ k=0
+ ROUND=[0,False]
+ def _draw(n):
++    _cap_memory()      # drawing can blow up like reading (one worker reached 8.7 GB): a MemoryError, recorded, instead of a killed run
+     vi,pt=ROUND
+     t0=time.time()
+     signal.alarm(int(max(BUILD_LIMIT,gen_core.SPANS[n][1]//2)*TIMEF))      # a larger function gets more time: size/2 seconds (a 384-byte one needed 156 s on a busy machine and kept its old C at size/8), at least 60, times GEN_TIME_FACTOR
+diff a/tools/A-port/forwarded.py b/tools/A-port/forwarded.py
+--- a/tools/A-port/forwarded.py
++++ b/tools/A-port/forwarded.py
+@@ -14,7 +14,6 @@
+ import json
+ import os
+ import re
+-import subprocess
+ import sys
+ 
+ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+@@ -36,10 +35,8 @@
+ 
+ def disasm(start, size):
+     """[(address, mnemonic, operands, annotation)] of the function's code"""
+-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'sim', 'shdis.py'), '%x' % start, '%x' % (start + size)],
+-                       cwd=ROOT, capture_output=True, text=True)
+     out = []
+-    for line in r.stdout.split('\n'):
++    for line in sh4abi.listing('%x' % start, '%x' % (start + size)):
+         m = LINE.match(line.strip())
+         if m:
+             out.append((int(m.group(1), 16), m.group(3), m.group(4).strip(), (m.group(5) or '').strip()))
+diff a/tools/A-port/native_build.py b/tools/A-port/native_build.py
+--- a/tools/A-port/native_build.py
++++ b/tools/A-port/native_build.py
+@@ -16,7 +16,7 @@
+ import os as _tp_os, sys as _tp_sys  # noqa: E401  every tools folder on the import path (tools/toolpath.py)
+ _tp_sys.path.insert(0, _tp_os.path.normpath(_tp_os.path.join(_tp_os.path.dirname(_tp_os.path.abspath(__file__)), '..')))
+ import toolpath  # noqa: E402,F401
+-import argparse, concurrent.futures as cf, os, re, subprocess, sys
++import argparse, concurrent.futures as cf, os, re, subprocess, sys, threading
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ 
+@@ -260,7 +260,33 @@
+     t = _native_text(src)
+     if t is None:
+         t = open(src, errors='replace').read()
+-    return high_literals(t)
++    return high_literals(variable_shifts(t))
++
++
++def variable_shifts(t):
++    """((int)x << (int)n) with n a value: the generator's form of the SH-4's shad and shld, where a negative n shifts right (SHC compiles
++    it back to them). On the host such a shift is undefined, and x86 takes n modulo 32: port_shad and port_shld (prelude.h) do what the
++    instructions do. The form always has its own parentheses"""
++    at = 0
++    while True:
++        k = t.find(' << (int)', at)
++        if k < 0:
++            return t
++        depth, i = 0, k - 1
++        while depth >= 0:                             # back to the parenthesis the shift stands in
++            depth += {')': 1, '(': -1}.get(t[i], 0)
++            i -= 1
++        depth, j = 0, k + 1
++        while depth >= 0:                             # and on to its end
++            depth += {'(': 1, ')': -1}.get(t[j], 0)
++            j += 1
++        left, right = t[i + 2:k], t[k + 4:j - 1]
++        m = re.match(r'\((unsigned )?int\)', left)
++        if not m or ',' in re.sub(r'\([^()]*\)', '', right):
++            at = k + 4
++            continue
++        t = t[:i + 1] + '%s(%s, %s)' % ('port_shld' if m.group(1) else 'port_shad', left, right) + t[j:]
++        at = i + 1
+ 
+ 
+ def _native_text(src):
+@@ -403,6 +429,19 @@
+ 
+ 
+ KEEP_OBJECTS = False        # --keep-objects
++AS_X32 = False              # the objects stay as clang makes them (port/windows/block.py links them itself)
++
++
++def pointer_calls(ir):
++    """a call through a pointer, which holds a console address: through port_target (runner.c), which gives the host function there. Without
++    it each such call is a fault, caught and sent on: half a million a second in Bangai-O"""
++    n = [0]
++
++    def call(m):
++        n[0] += 1
++        return '%s%%port.to.%d = call ptr @port_target(ptr %s)\n%s%s%%port.to.%d(' % (m[1], n[0], m[3], m[1], m[2], n[0])
++    ir = re.sub(r'(?m)^(\s+)((?:[^\n"!]*?= )?(?:(?:tail|musttail|notail) )?call [^@%\n]*?(?:%struct\.\w+ )?[^@%\n]*?)(%[\w.]+|inttoptr \(i32 -?\d+ to ptr\))\(', call, ir)
++    return ir + '\ndeclare ptr @port_target(ptr)\n' if n[0] else ir
+ 
+ 
+ def needs_compile(obj_time, input_times, tool_times, keep_objects):
+@@ -414,12 +453,16 @@
+     return obj_time <= max(list(input_times) + ([] if keep_objects else list(tool_times)))
+ 
+ 
++_TEXT = threading.Lock()     # native_text is Python alone, so threads gain nothing in it, and its first call scans every file
++
++
+ def compile_one(src):
+     o = obj_of(src)
+     if not needs_compile(os.path.getmtime(o) if os.path.exists(o) else None, [os.path.getmtime(src), os.path.getmtime(PRELUDE)],
+                          [os.path.getmtime(__file__), os.path.getmtime(sh4abi.__file__)], KEEP_OBJECTS):
+         return src, 0, ''
+-    text = native_text(src)
++    with _TEXT:
++        text = native_text(src)
+     if text is not None:
+         src = os.path.join(OUT, 'src', os.path.basename(src))
+         os.makedirs(os.path.dirname(src), exist_ok=True)
+@@ -449,12 +492,14 @@
+         # at again after it. Left as a store, x86-64 encodes the address as a sign-extended displacement and the game faults
+         r = subprocess.run(['opt', '-passes=default<O1>', '-S', base + '.2.ll', '-o', base + '.3.ll'], capture_output=True, text=True)
+     if r.returncode == 0:
+-        open(base + '.4.ll', 'w').write(mmio_calls(open(base + '.3.ll').read()))
++        open(base + '.4.ll', 'w').write(pointer_calls(mmio_calls(open(base + '.3.ll').read())))
+         r = subprocess.run(GAME_CC + ['-O1', '-g', '-w', '-fno-pic', '-c', base + '.4.ll', '-o', o + '.x32'], capture_output=True, text=True)
+     for ext in ('.0.ll', '.1.ll', '.2.ll', '.3.ll', '.4.ll'):
+         if os.path.exists(base + ext):
+             os.unlink(base + ext)
+-    if r.returncode == 0:
++    if r.returncode == 0 and AS_X32:
++        os.replace(o + '.x32', o)
++    elif r.returncode == 0:
+         c = subprocess.run(['objcopy', '-O', 'elf64-x86-64', o + '.x32', o], capture_output=True, text=True)
+         os.unlink(o + '.x32')
+         return src, c.returncode, r.stderr + c.stderr
+diff a/tools/A-port/sh4abi.py b/tools/A-port/sh4abi.py
+--- a/tools/A-port/sh4abi.py
++++ b/tools/A-port/sh4abi.py
+@@ -14,9 +14,12 @@
+ import os as _tp_os, sys as _tp_sys  # noqa: E401  every tools folder on the import path (tools/toolpath.py)
+ _tp_sys.path.insert(0, _tp_os.path.normpath(_tp_os.path.join(_tp_os.path.dirname(_tp_os.path.abspath(__file__)), '..')))
+ import toolpath  # noqa: E402,F401
++import functools
+ import os
+ import re
++import subprocess
+ import sys
++import threading
+ 
+ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+ SRC = os.environ.get('PORT_SRC') or os.path.join(ROOT, 'src')   # native_build.py: the C it compiles (src/ and sdk/)
+@@ -126,6 +129,7 @@
+     return out
+ 
+ 
++@functools.lru_cache(None)                           # one build reads the files once
+ def definitions():
+     """name -> (file, return type, parameter types, the definition's prototype text); the first definition in the files'
+     order, as the native build keeps"""
+@@ -475,13 +479,33 @@
+ SKIP_FRAME = {'main'}      # the host calls the game's main with nothing
+ 
+ 
++_LISTING = threading.Lock()
++
++
++@functools.lru_cache(None)
++def listing(*args):
++    """the lines `tools/sim/shdis.py args` prints, made in this process: a Python started for every function takes the port's build
++    minutes on Windows. Run from the repo's folder, as the build is; from another one it is started after all"""
++    if os.path.realpath(os.getcwd()) != os.path.realpath(ROOT):
++        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'sim', 'shdis.py')] + list(args), capture_output=True, text=True, cwd=ROOT)
++        return r.stdout.splitlines()
++    import shdis
++    out = []
++    with _LISTING:                                   # the build's threads share the module
++        shdis.print = out.append
++        try:
++            shdis.main(args)
++        except SystemExit:
++            pass
++        finally:
++            del shdis.print
++    return '\n'.join(out).splitlines()
++
++
+ def prologue_bytes(name):
+     """the bytes the function's prologue takes off r15 (its pushes and its frame), from its disassembly; None if unclear"""
+-    import subprocess
+-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'sim', 'shdis.py'), '--func', name], capture_output=True,
+-                       text=True, cwd=ROOT)
+     total = 0
+-    for line in r.stdout.splitlines():
++    for line in listing('--func', name):
+         m = re.match(r'^[0-9a-f]{8} [0-9a-f]{4}  (\S+)\s*(.*?)(?:\s*;.*)?$', line)
+         if not m:
+             continue
+diff a/tools/sim/equiv.py b/tools/sim/equiv.py
+--- a/tools/sim/equiv.py
++++ b/tools/sim/equiv.py
+@@ -55,6 +55,7 @@
+ import struct
+ import subprocess
+ import sys
++import time
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import sh4sim
+@@ -938,6 +939,39 @@
+     return [r for r in outs if s.get(r, True)]
+ 
+ 
++def same_record(x, y):
++    """Two frame records (sh4sim frame_record): every byte the original stored is stored by the C with the same value, a pointer
++    into the frame by what it points at. Stricter than same_bufs: a field the C leaves out is a difference, an empty record too."""
++    if not x or len(y) < len(x):
++        return False
++    for (vx, mx, rx), (vy, my, ry) in zip(x, y):
++        if mx & ~my:
++            return False
++        if rx is not None and ry is not None:
++            if type(rx) != type(ry) or (rx != ry if isinstance(rx, int) else not same_record(rx, ry)):
++                return False
++        elif (vx ^ vy) & mx:
++            return False
++    return True
++
++
++def stored_pointers(a, b, x, y):
++    """y (the C's final memory, byte by byte) with the pointers into its own frame that stand for the original's put as the
++    original's: both sides left a frame address in the same word, and the records there agree (same_record). The address itself
++    is the frame layout's, as an argument's or a result's is. The records are compared when the addresses agree by chance too:
++    returns (y, the address of a word whose records differ or '')."""
++    sa, sb = a.get('stored') or {}, b.get('stored') or {}
++    for at in set(sa) & set(sb):
++        (vx, rx), (vy, ry) = sa[at], sb[at]
++        keys = ['%08X' % (int(at, 16) + i) for i in range(4)]
++        holds = lambda m, v: [m.get(k) for k in keys] == ['%02X' % ((v >> (8 * i)) & 0xFF) for i in range(4)]
++        if holds(x, vx) and holds(y, vy):
++            if not same_record(rx, ry):
++                return y, at
++            y = dict(y, **{k: x[k] for k in keys})
++    return y, ''
++
++
+ def same(a, b, outs, back, arity=None, ind=None, indmap=None, own_value=None):
+     """The parts of two runs that must agree, and the first difference. back maps an address in
+     the compiled C (one of its own functions or data) to the game's address of the same name."""
+@@ -966,6 +1000,10 @@
+         if k == 'writes':                 # the final value at each address: the order of plain stores
+             x = final(x)                 # is the compiler's business (devices keep their order)
+             y = final([[fix(w[0])] + w[1:] for w in y])
++            y, at = stored_pointers(a, b, x, y)
++            if at:
++                return False, 'writes: %s holds a pointer into the frame, and what it points at differs: original %s / C %s' % (
++                    at, json.dumps(a['stored'][at])[:SHOW], json.dumps(b['stored'][at])[:SHOW])
+         if k == 'cache':                  # the operation and its 32-byte line; a line of the stack is the frame layout's
+             line = lambda h: stackish('%08X' % (int(h, 16) & ~31))
+             x, y = [[o, line(h)] for o, h in x or []], [[o, line(fix(h))] for o, h in y or []]
+@@ -1312,7 +1350,11 @@
+             sets = {'dev': sets}
+         counts = {k: len(v) for k, v in sets.items()}
+         queue = [c for k in ('dev', 'holdout') for c in sets.get(k, [])]
++        fn_time = float(os.environ.get('EQUIV_FN_TIME', '120'))      # CPU seconds for one function; past it the function is not proven
++        sh4sim.DEADLINE[0] = time.process_time() + fn_time
+         for case in queue:
++            if time.process_time() > sh4sim.DEADLINE[0]:
++                break
+             case = dict(case, exe='1ST_READ.BIN', base='%08X' % base, entry='%08X' % start, end='%08X' % (start + size))
+             if fuzz:
+                 words = fuzz_words(fuzz, fn, n)
+@@ -1368,6 +1410,9 @@
+                 break
+             if not fuzz and not orig['error']:
+                 queue.extend(alias_variants(case, orig))
++        if time.process_time() > sh4sim.DEADLINE[0]:      # whatever the cut runs compared: never a pass
++            ok, why = False, 'out of time: the check passed %d CPU seconds (EQUIV_FN_TIME), at case %d' % (fn_time, n)
++        sh4sim.DEADLINE[0] = None
+         b0 = sh4sim.body_before('.').get((start & 0x1FFFFFFF) | 0x0C000000)      # a body laid out before the entry (functions.txt `B`)
+         total = instruction_total(exe_bytes, base, start, size, None if b0 is None else (start & 0xE0000000) | (b0 & 0x1FFFFFFF))
+         cov = len([a for a in total if a in seen])
+diff a/tools/sim/sh4sim.py b/tools/sim/sh4sim.py
+--- a/tools/sim/sh4sim.py
++++ b/tools/sim/sh4sim.py
+@@ -919,6 +919,10 @@
+     return _BODY[key]
+ 
+ 
++import time
++DEADLINE = [None]       # process CPU seconds at which a run stops (equiv.py: its time per function); None: no limit
++
++
+ def run(case, case_dir='.', code=None, deep=False, entry=None, end=None, argc=None, stackfill=None):
+     """Run one case. code = (address, bytes) puts other code (a compiled C unit) at its address;
+     entry/end then name the function inside it (default: all of it). deep: True runs every call;
+@@ -1174,10 +1178,31 @@
+         while cpu.pc != SENTINEL:
+             if cpu.steps > limit:
+                 raise Stop('more than %d instructions' % limit)
++            if DEADLINE[0] and not cpu.steps & 255 and time.process_time() > DEADLINE[0]:
++                raise Stop('out of time')
+             cpu.step()
+     except Stop as e:
+         error = str(e)
+-    return {'error': error, 'steps': cpu.steps, 'calls': calls, 'sr': '%08X' % cpu.sr(),
++    def frame_record(p, path=()):
++        """What a pointer into this function's frame points at when it returns: [[word, mask of the bytes stored, record a stored
++        frame pointer points at or None], ...], up to the first word nothing stored, a saved register, or the caller's stack. A pointer back to a record being read is its place on the path."""
++        path = path + (p,)
++        out = []
++        while len(out) < 64 and p + 4 * len(out) < (entry_r15 & M32):
++            at = p + 4 * len(out)
++            mask = mem.byte_mask(at)
++            if not mask or (Memory.phys(at) & ~3) in mem.saved:
++                break
++            v = mem.read(at, 4, True)
++            deep = len(path) < 5 and not v & 3 and 0x0DFF0000 <= v < (entry_r15 & M32)
++            out.append([v, mask, path.index(v) if v in path else frame_record(v, path) if deep else None])
++        return out
++    stored = {}                # {address: record} of every pointer into the frame left in memory outside the stack (equiv.stored_pointers)
++    for a, s, v in mem.writes:
++        stored.pop('%08X' % (a & ~3), None)
++        if s == 4 and not v & 3 and 0x0DFF0000 <= v < (entry_r15 & M32):
++            stored['%08X' % a] = [v, frame_record(v)]
++    return {'error': error, 'steps': cpu.steps, 'calls': calls, 'sr': '%08X' % cpu.sr(), 'stored': stored,
+             'writes': [['%08X' % a, s, '%0*X' % (s * 2, v)] for a, s, v in mem.writes],
+             'devices': [[k, '%08X' % a, s, '%0*X' % (s * 2, v)] for k, a, s, v in mem.devices],
+             'cache': [[k, '%08X' % a] for k, a in mem.cache],

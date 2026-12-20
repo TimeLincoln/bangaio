@@ -78,11 +78,11 @@ What this decomp makes possible. None of them is a step: A, B and C can start on
 
 ## Tools
 
-The necessary toolset for this decomp is [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff)'s, at the version in [`KICKOFF`](KICKOFF). Get it once:
+The necessary toolset for this decomp is [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff)'s, at the version in [`KICKOFF`](KICKOFF), with this repo's own
+edits to it, [`tools.patch`](tools.patch). Get it once:
 
 ```
-git clone --branch "$(cat KICKOFF)" --depth 1 https://github.com/consolesplayingconsoles/dc-decomp-kickoff
-cp -R dc-decomp-kickoff/scripts/tools tools
+bash get_tools.sh
 ```
 
 ## Build

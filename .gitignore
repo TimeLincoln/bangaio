@@ -29,7 +29,7 @@ overlays/*/state/
 overlays/*/src/
 overlays/*/BASE
 
-# The toolset: dc-decomp-kickoff's, at the version in KICKOFF (README, Tools)
+# The toolset: dc-decomp-kickoff's, at the version in KICKOFF (README, Tools); our edits to it: tools.patch
 /tools/
 # A tool written for this game alone (a gen_* file) is the repo's own: track it in place of the line above, e.g.
 # /tools/*
