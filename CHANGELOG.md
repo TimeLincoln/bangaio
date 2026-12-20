@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.3 (2026-12-20)
 
 - The project has a licence: GPL-3.0, with the menu's look and font under AGPL-3.0. The packages carry both texts.
 
