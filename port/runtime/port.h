@@ -75,17 +75,17 @@ extern int port_labels_first;
 const char *port_vmu_folder(void);   /* vmu.c */
 
 /* settings.c: the port's options, as osd.c shows them */
-enum { SET_FULL_SCREEN, SET_EXACT, SET_MUSIC, SET_SOUND, SET_RUMBLE, SET_PLAYER1, SET_PLAYER2, SETTINGS };
+enum { SET_FULL_SCREEN, SET_EXACT, SET_MUSIC, SET_SOUND, SET_RUMBLE, SET_CONTROLLER, SETTINGS };
 extern int setting[SETTINGS];
 extern char setting_pad[4][40];
 void settings_load(void);
 void settings_save(void);
 void setting_step(int i, int by);
 
-/* platform.c: a player's controller. SET_PLAYER1, 2: 0 automatic (player 1) or none (player 2), 1 the keyboard, 2-5 gamepads A-D */
+/* platform.c: the controller. SET_CONTROLLER: 0 automatic (the keyboard and the first gamepad), 1 the keyboard, 2-5 gamepads A-D */
 #define PORT_MENU_BUTTON (1u << 30)  /* in on: a gamepad's Back, which opens and closes the OSD; the game never sees it */
 struct port_input { uint32_t on, aim; int l, r, lx, ly, rx, ry; };    /* on: PDD_DGT_*; aim: the right stick as A B X Y; triggers 0-255, sticks -128 to 127 */
-int port_input_of(int player, struct port_input *in);            /* 0: no controller there */
+extern struct port_input port_input;
 const char *port_pad_name(int i);    /* 0: no gamepad there */
 
 /* osd.c: the port's own menu, over the picture the game stopped on. osd_frame takes the buttons held on any controller and draws;

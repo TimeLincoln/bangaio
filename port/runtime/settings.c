@@ -7,7 +7,7 @@
 static const struct { const char *key; int first, most; } known[SETTINGS] = {
     [SET_FULL_SCREEN] = {"full_screen", 0, 1}, [SET_EXACT] = {"exact_pixels", 0, 1},
     [SET_MUSIC] = {"music_volume", 10, 10}, [SET_SOUND] = {"sound_volume", 10, 10}, [SET_RUMBLE] = {"rumble", 1, 1},
-    [SET_PLAYER1] = {"player1", 0, 5}, [SET_PLAYER2] = {"player2", 0, 5},
+    [SET_CONTROLLER] = {"controller", 0, 5},
 };
 int setting[SETTINGS];
 char setting_pad[4][40];             /* the gamepads' identities, so that each keeps its letter */

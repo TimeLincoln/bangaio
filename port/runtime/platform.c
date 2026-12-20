@@ -179,7 +179,7 @@ static void add_keyboard(struct port_input *in)
     if (k[SDL_SCANCODE_S]) in->r = 255;
 }
 
-/* --keys' buttons and sticks, as player 1's */
+/* --keys' buttons and sticks */
 static void add_script(struct port_input *in)
 {
     extern unsigned long port_frames;
@@ -191,51 +191,38 @@ static void add_script(struct port_input *in)
     if (keys_stick[2] | keys_stick[3]) in->rx = keys_stick[2], in->ry = keys_stick[3];
 }
 
-static struct port_input inputs[2];
-static int inputs_there[2];
-int port_input_of(int player, struct port_input *in)
-{
-    *in = inputs[player];
-    return inputs_there[player];
-}
+struct port_input port_input;        /* what the chosen controller holds */
 
-/* player 1's chosen gamepad gone: as if automatic, the keyboard and the first gamepad player 2 does not have */
-static int chosen(int player)
+static int pad_chosen(void)          /* -1: none. A chosen gamepad that is gone: as if automatic */
 {
-    int v = setting[player ? SET_PLAYER2 : SET_PLAYER1];
-    return v >= 2 && !pads[v - 2] ? 0 : v;
-}
-static int pad_of(int player)                                /* -1: none */
-{
-    int v = chosen(player), other = setting[SET_PLAYER2] - 2;
-    if (v >= 2)
+    int v = setting[SET_CONTROLLER];
+    if (v >= 2 && pads[v - 2])
         return v - 2;
-    for (int i = 0; i < 4 && !player && !v; i++)
-        if (pads[i] && i != other)
+    for (int i = 0; i < 4 && v != 1; i++)
+        if (pads[i])
             return i;
     return -1;
 }
 
-static void read_player(int player)
+static void read_input(void)
 {
+    static const uint32_t aim[4] = {PDD_DGT_TB, PDD_DGT_TA, PDD_DGT_TX, PDD_DGT_TY};
     struct port_input in = {0};
-    int v = chosen(player), p = pad_of(player);
+    find_pads();
+    int v = setting[SET_CONTROLLER], p = pad_chosen();
     if (p >= 0)
         add_pad(&in, pads[p]);
-    if (v == 1 || (!player && !v && setting[SET_PLAYER2] != 1))
+    if (v < 2 || !pads[v - 2])
         add_keyboard(&in);
-    if (!player)
-        add_script(&in);
-    static const uint32_t aim[4] = {PDD_DGT_TB, PDD_DGT_TA, PDD_DGT_TX, PDD_DGT_TY};
+    add_script(&in);
     in.aim = stick_buttons(in.rx, in.ry, aim);
-    inputs[player] = in;
-    inputs_there[player] = !player || v;
+    port_input = in;
 }
 
 static uint32_t swallowed;
 
 /* the controller as the game reads it */
-static void give(struct pds_peripheral *p, const struct port_input *in, int there)
+static void give(struct pds_peripheral *p, const struct port_input *in)
 {
     uint32_t on = in->on;
     /* the left stick is the direction pad, which is what the game moves with. The right one is A B X Y in the game's ABXY control
@@ -253,8 +240,8 @@ static void give(struct pds_peripheral *p, const struct port_input *in, int ther
     on &= ~swallowed;
     if (in->l >= 0xC0 || (in->l > 0xA0 && (p->on & PDD_DGT_TL))) on |= PDD_DGT_TL;
     if (in->r >= 0xC0 || (in->r > 0xA0 && (p->on & PDD_DGT_TR))) on |= PDD_DGT_TR;
-    p->id = there;             /* the device type, nonzero while connected: padUnplugCheck pauses the match when it reads 0 */
-    p->support = there ? PAD_SUPPORT : 0;
+    p->id = 1;             /* the device type, nonzero while connected: padUnplugCheck pauses the match when it reads 0 */
+    p->support = PAD_SUPPORT;
     p->press = on & ~p->on;
     p->release = p->on & ~on;
     p->on = on;
@@ -264,21 +251,13 @@ static void give(struct pds_peripheral *p, const struct port_input *in, int ther
     p->r = (uint16_t)(in->r > 255 ? 255 : in->r);
 }
 
-static void read_players(void)
-{
-    find_pads();
-    read_player(0);
-    read_player(1);
-}
-
 static void read_controller(void)
 {
-    read_players();
-    give(&peripheral[0], &inputs[0], 1);
-    give(&peripheral[1], &inputs[1], inputs_there[1]);
+    read_input();
+    give(&peripheral[0], &port_input);
 }
 
-/* every controller at once: any of them works the OSD, whoever it is being given to there */
+/* every controller at once: any of them works the OSD, whichever is chosen there */
 static uint32_t any_held(void)
 {
     static const uint32_t move[4] = {PDD_DGT_KR, PDD_DGT_KD, PDD_DGT_KL, PDD_DGT_KU};
@@ -291,7 +270,7 @@ static uint32_t any_held(void)
     return in.on | stick_buttons(in.lx, in.ly, move);
 }
 
-/* pdGetPeripheral(port): pdGetPeripheral. Port A (0) holds player 1's controller, port B player 2's when there is one */
+/* pdGetPeripheral(port): pdGetPeripheral. Port A (0) holds the controller; the others are empty */
 struct pds_peripheral *pdGetPeripheral(uint32_t port) __asm__("pdGetPeripheral");
 /* PDS_PERIPHERALINFO: the device's function bits first (1 controller, 0x100 vibration), its product name at +0x14 */
 struct pds_peripheral_info {
@@ -338,7 +317,7 @@ struct pds_peripheral_info *pd_get_peripheral_info(uint32_t port)
 {
     struct pds_peripheral_info *i = &peripheral_info[port % 24];
     memset(i, 0, sizeof *i);
-    if (port == 0 || (port == 6 && inputs_there[1])) {
+    if (port == 0) {
         i->type = 1;
         i->is_root = 1;
         snprintf(i->product_name, sizeof i->product_name, "Dreamcast Controller");
@@ -384,7 +363,7 @@ int32_t pd_vib_stop(uint32_t h)
 
 static SDL_Gamepad *rumble_pad(uint32_t h)
 {
-    int i = h == 1 ? pad_of(0) : -1;
+    int i = h == 1 ? pad_chosen() : -1;
     return i >= 0 && SDL_GetBooleanProperty(SDL_GetGamepadProperties(pads[i]), SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false) ? pads[i] : 0;
 }
 
@@ -626,7 +605,7 @@ static void osd(void)
     for (int open = 1; open;) {
         uint64_t start = SDL_GetTicksNS();
         events();
-        read_players();
+        read_input();
         memcpy(px, back, sizeof px);
         open = osd_frame(px, OSD_W, OSD_H, any_held(), key_menu || key_escape);
         key_menu = key_escape = 0;

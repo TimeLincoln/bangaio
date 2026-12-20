@@ -21,35 +21,33 @@ static void fill(int x0, int y0, int x1, int y1, uint32_t rgb) { look_fill(dst, 
 
 /* --- the rows ------------------------------------------------------------------------------------------------------------ */
 
-enum { ON_OFF, LEVEL, PLAYER, TEST, CLOSE, QUIT };
+enum { ON_OFF, LEVEL, CONTROLLER, TEST, CLOSE, QUIT };
 static const struct row { const char *label; int kind, arg, y; } rows[] = {
     {"FULL SCREEN", ON_OFF, SET_FULL_SCREEN, 72}, {"EXACT PIXELS", ON_OFF, SET_EXACT, 96},
     {"MUSIC VOLUME", LEVEL, SET_MUSIC, 148}, {"SOUND VOLUME", LEVEL, SET_SOUND, 172},
-    {"PLAYER 1", PLAYER, SET_PLAYER1, 224}, {"PLAYER 2", PLAYER, SET_PLAYER2, 248}, {"RUMBLE", ON_OFF, SET_RUMBLE, 272},
-    {"BUTTON TEST", TEST, 0, 296},
-    {"BACK TO THE GAME", CLOSE, 0, 348}, {"EXIT BANGAI-O", QUIT, 0, 372},
+    {"CONTROLLER", CONTROLLER, SET_CONTROLLER, 224}, {"RUMBLE", ON_OFF, SET_RUMBLE, 248}, {"BUTTON TEST", TEST, 0, 272},
+    {"BACK TO THE GAME", CLOSE, 0, 324}, {"EXIT BANGAI-O", QUIT, 0, 348},
 };
 enum { ROWS = sizeof rows / sizeof *rows };
 static const struct { const char *name; uint32_t accent; int top, bottom; } boxes[] = {
-    {"SCREEN", LOOK_SCREEN, 56, 122}, {"SOUND", LOOK_SOUND, 132, 198}, {"CONTROLS", LOOK_CONTROLS, 208, 322},
-    {"GAME", LOOK_GAME, 332, 398},
+    {"SCREEN", LOOK_SCREEN, 56, 122}, {"SOUND", LOOK_SOUND, 132, 198}, {"CONTROLS", LOOK_CONTROLS, 208, 298},
+    {"GAME", LOOK_GAME, 308, 374},
 };
 
-/* a player's next controller: those there, and not the one chosen for the other player */
-static void step_player(int i, int by)
+static void step_controller(int by)  /* past the gamepads that are not there */
 {
-    int other = setting[i == SET_PLAYER1 ? SET_PLAYER2 : SET_PLAYER1];
+    int *v = &setting[SET_CONTROLLER];
     do
-        setting[i] = (setting[i] + by + 6) % 6;
-    while (setting[i] && (setting[i] == other || (setting[i] >= 2 && !port_pad_name(setting[i] - 2))));
+        *v = (*v + by + 6) % 6;
+    while (*v >= 2 && !port_pad_name(*v - 2));
 }
 
-static const char *player_value(int i)
+static const char *controller_value(void)
 {
     static char s[40];
-    int v = setting[i];
+    int v = setting[SET_CONTROLLER];
     if (v < 2)
-        return v ? "KEYBOARD" : i == SET_PLAYER1 ? "AUTOMATIC" : "NONE";
+        return v ? "KEYBOARD" : "AUTOMATIC";
     const char *name = port_pad_name(v - 2);
     snprintf(s, sizeof s, "%c: %.21s", 'A' + v - 2, name ? name : "NOT CONNECTED");
     return s;
@@ -63,7 +61,7 @@ static void draw_rows(int chosen)
         look_box(dst, dst_w, dst_h, left, boxes[b].top, right, boxes[b].bottom, boxes[b].accent, boxes[b].name);
     for (int i = 0; i < ROWS; i++) {
         const struct row *r = &rows[i];
-        const char *v = r->kind == ON_OFF ? (setting[r->arg] ? "ON" : "OFF") : r->kind == PLAYER ? player_value(r->arg) : 0;
+        const char *v = r->kind == ON_OFF ? (setting[r->arg] ? "ON" : "OFF") : r->kind == CONTROLLER ? controller_value() : 0;
         if (i == chosen) {
             uint32_t accent = 0;
             for (unsigned b = 0; b < sizeof boxes / sizeof *boxes; b++)
@@ -73,7 +71,7 @@ static void draw_rows(int chosen)
             fill(left + 4, r->y - 5, left + 6, r->y + 18, accent);
         }
         text(32, r->y, r->label, r->kind >= TEST && i == chosen ? LOOK_PICK : LOOK_LABEL);
-        if (r->kind > PLAYER)
+        if (r->kind > CONTROLLER)
             continue;
         text(value, r->y, "<", LOOK_ARROW);
         int x = value + 24;
@@ -93,9 +91,9 @@ static void draw_rows(int chosen)
     look_hint(dst, dst_w, dst_h, 32, 444, "ENTER/A SELECT  ESC/F1/B/BACK CLOSE", 2);
 }
 
-/* --- the button test: a Dreamcast controller, its parts lit while held --------------------------------------------------- */
+/* --- the button test: the stick, the direction pad, the triggers' travel and the buttons, lit while held ------------------- */
 
-enum { DARK = 0x303848, LIT = 0xFFD840, BUTTON = 0x505868, BODY = 0xC4C8D0, EDGE = 0x8A90A0, WELL = 0x9CA2B0 };
+enum { DARK = 0x303848, LIT = 0xFFD840, BUTTON = 0x505868 };
 
 static void disc(int cx, int cy, int r, uint32_t rgb)
 {
@@ -105,83 +103,61 @@ static void disc(int cx, int cy, int r, uint32_t rgb)
     }
 }
 
-static void button(int cx, int cy, int r, const char *name, int on)
+static void button(int cx, int cy, const char *name, int on)
 {
-    disc(cx, cy, r + 3, on ? 0xFFFFFF : 0x202830);
-    disc(cx, cy, r, on ? LIT : BUTTON);
-    centred(cx, cy - 6, name, on ? 0xFF10131A : LOOK_VALUE);
+    disc(cx, cy, 27, on ? 0xFFFFFF : 0x202830);
+    disc(cx, cy, 24, on ? LIT : BUTTON);
+    centred(cx, cy + 36, name, on ? LOOK_PICK : LOOK_LABEL);
 }
 
-/* the body, half a width and a height across: shoulders at the top, a grip on each side */
-static void body(int cx, int top, float half, uint32_t rgb, int in)
+/* an arrow head, its tip 62 from cx, cy */
+static void arrow(int cx, int cy, int dx, int dy, int on)
 {
-    for (int x = (int)-half + in; x <= (int)half - in; x++) {
-        float u = fabsf((float)x) / half, t = u > 0.55f ? (u - 0.55f) / 0.45f : 0;
-        float g = u < 0.2f ? 0 : u > 0.65f ? 1 : (u - 0.2f) / 0.45f, e = u > 0.78f ? (u - 0.78f) / 0.22f : 0;
-        int y0 = (int)(70 * t * t * t), y1 = (int)(184 + 62 * g * g * (3 - 2 * g) - 100 * e * e * e);
-        if (y0 + in <= y1 - in)
-            fill(cx + x, top + y0 + in, cx + x, top + y1 - in, rgb);
+    for (int i = 0; i < 30; i++) {
+        int at = 62 - i, half = i * 2 / 3;
+        if (dx)
+            fill(cx + dx * at, cy - half, cx + dx * at, cy + half, on ? LIT : DARK);
+        else
+            fill(cx - half, cy + dy * at, cx + half, cy + dy * at, on ? LIT : DARK);
     }
 }
 
+/* a trigger's travel; its name lights from where the game takes it as pressed */
 static void trigger(int x, int y, const char *name, int v)
 {
-    int w = 110;
-    fill(x - 3, y - 3, x + w + 3, y + 29, v >= 0xC0 ? 0xFFFFFF : 0x202830);
-    fill(x, y, x + w, y + 26, BUTTON);
-    if (v > 0)
-        fill(x, y, x + w * (v > 255 ? 255 : v) / 255, y + 26, LIT);
-    centred(x + w / 2, y + 7, name, v > 128 ? 0xFF10131A : LOOK_VALUE);
-}
-
-static int used(const struct port_input *in)
-{
-    return in->on || in->aim || in->l > 64 || in->r > 64 || in->lx * in->lx + in->ly * in->ly >= 0x400;
+    char n[8];
+    v = v > 255 ? 255 : v < 0 ? 0 : v;
+    snprintf(n, sizeof n, "%3d", v);
+    text(x, y, name, v >= 0xC0 ? LOOK_PICK : LOOK_LABEL);
+    text(x + 124, y, n, v ? LOOK_VALUE : LOOK_OFF);
+    look_meter(dst, dst_w, dst_h, x, y + 22, 23, v * 100 / 255);
 }
 
 static void draw_test(void)
 {
-    static int player;
-    struct port_input in, other;
-    char title[40];
-    int there = port_input_of(player, &in);
-    /* it shows the player whose controller was used last */
-    if ((!there || !used(&in)) && port_input_of(!player, &other) && used(&other))
-        player = !player, in = other;
+    struct port_input in = port_input;
     if (game_aims_with_buttons())
         in.on |= in.aim;                                     /* the right stick, as the game gets it */
-    int cx = dst_w / 2, top = 128, x, y;
-    snprintf(title, sizeof title, "BUTTON TEST - PLAYER %d", player + 1);
-    centred(cx, 28, title, LOOK_VALUE);
-    centred(cx, 52, player_value(player ? SET_PLAYER2 : SET_PLAYER1), LOOK_WORD);
-    trigger(cx - 190, top - 36, "L", in.l);
-    trigger(cx + 80, top - 36, "R", in.r);
-    body(cx, top, 226, EDGE, 0);
-    body(cx, top, 226, BODY, 4);
-    fill(cx - 54, top + 26, cx + 54, top + 94, WELL);        /* the memory card's window */
-    fill(cx - 48, top + 32, cx + 48, top + 88, 0x202830);
-    x = cx - 128, y = top + 68;
-    disc(x, y, 42, WELL);
-    disc(x, y, 38, DARK);
-    disc(x + in.lx * 16 / 128, y + in.ly * 16 / 128, 24, in.lx * in.lx + in.ly * in.ly >= 0x400 ? LIT : BUTTON);
-    y = top + 160;
-    fill(x - 42, y - 14, x + 42, y + 14, 0x202830);
-    fill(x - 14, y - 42, x + 14, y + 42, 0x202830);
-    fill(x - 39, y - 11, x - 11, y + 11, in.on & B_LEFT ? LIT : BUTTON);
-    fill(x + 11, y - 11, x + 39, y + 11, in.on & B_RIGHT ? LIT : BUTTON);
-    fill(x - 11, y - 39, x + 11, y - 11, in.on & B_UP ? LIT : BUTTON);
-    fill(x - 11, y + 11, x + 11, y + 39, in.on & B_DOWN ? LIT : BUTTON);
-    fill(x - 10, y - 10, x + 10, y + 10, BUTTON);
-    x = cx + 128, y = top + 108;
-    button(x, y - 44, 20, "Y", !!(in.on & B_Y));
-    button(x - 44, y, 20, "X", !!(in.on & B_X));
-    button(x + 44, y, 20, "B", !!(in.on & B_B));
-    button(x, y + 44, 20, "A", !!(in.on & B_A));
-    y = top + 120;                                           /* Start, a triangle */
-    for (int i = 0; i < 28; i++)
-        fill(cx - i * 18 / 28 - 3, y + i, cx + i * 18 / 28 + 3, y + i, 0x202830);
-    for (int i = 4; i < 25; i++)
-        fill(cx - (i - 4) * 14 / 21, y + i, cx + (i - 4) * 14 / 21, y + i, in.on & B_START ? LIT : BUTTON);
+    int cx = dst_w / 2, left = cx - 304, y = 168;
+    centred(cx, 24, "BUTTON TEST", LOOK_VALUE);
+    centred(cx, 48, controller_value(), LOOK_WORD);
+    look_box(dst, dst_w, dst_h, left, 80, left + 196, 256, LOOK_CONTROLS, "STICK");
+    look_box(dst, dst_w, dst_h, left + 206, 80, left + 402, 256, LOOK_CONTROLS, "D-PAD");
+    look_box(dst, dst_w, dst_h, left + 412, 80, left + 608, 256, LOOK_CONTROLS, "TRIGGERS");
+    look_box(dst, dst_w, dst_h, left, 276, left + 608, 408, LOOK_CONTROLS, "BUTTONS");
+    int x = left + 98;
+    disc(x, y, 64, DARK);
+    disc(x + in.lx * 40 / 128, y + in.ly * 40 / 128, 22, in.lx * in.lx + in.ly * in.ly >= 0x400 ? LIT : BUTTON);
+    x = left + 304;
+    arrow(x, y, 0, -1, !!(in.on & B_UP));
+    arrow(x, y, 0, 1, !!(in.on & B_DOWN));
+    arrow(x, y, -1, 0, !!(in.on & B_LEFT));
+    arrow(x, y, 1, 0, !!(in.on & B_RIGHT));
+    trigger(left + 430, 112, "L", in.l);
+    trigger(left + 430, 184, "R", in.r);
+    static const struct { const char *name; int bit; } of[] = {{"A", B_A}, {"B", B_B}, {"X", B_X}, {"Y", B_Y}, {"START", B_START}};
+    for (int i = 0; i < 5; i++)
+        button(left + 64 + i * 120, 330, of[i].name, !!(in.on & of[i].bit));
     centred(cx, 444, "START + B, OR ESC, TO CLOSE", LOOK_WORD);
 }
 
@@ -213,8 +189,8 @@ int osd_frame(uint32_t *f, int w, int h, uint32_t held, int escape)
             setting_step(r->arg, 1);
         else if (r->kind == LEVEL && by)
             setting_step(r->arg, by);
-        else if (r->kind == PLAYER && (by || ok))
-            step_player(r->arg, by ? by : 1);
+        else if (r->kind == CONTROLLER && (by || ok))
+            step_controller(by ? by : 1);
         else if (r->kind == TEST && ok)
             testing = 1;
         else if (r->kind == QUIT && ok) {
