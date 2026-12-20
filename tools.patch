@@ -25,7 +25,35 @@ diff a/tools/5-generated/classify.py b/tools/5-generated/classify.py
  import struct
  import sys
  
-@@ -650,6 +651,11 @@
+@@ -282,17 +283,9 @@
+     return None
+ 
+ 
+-_SPANS = None
+ def _custom_callee(exe, base, addr):
+     """True for a callee that takes registers or the T flag on entry (an assembly routine with its own convention)."""
+-    global _SPANS
+-    if _SPANS is None:
+-        _SPANS = {}
+-        if os.path.exists('functions.txt'):
+-            for l in open('functions.txt'):
+-                p = l.split()
+-                if len(p) >= 4 and p[0] == 'F':
+-                    _SPANS[int(p[1], 16)] = int(p[2])
++    _listed(base)
+     sz = _SPANS.get(addr) or (_SPANS.get((addr & 0x1FFFFFFF) | (min(_SPANS) & 0xE0000000)) if _SPANS else None)
+     if sz and addr not in _SPANS:
+         addr = (addr & 0x1FFFFFFF) | (min(_SPANS) & 0xE0000000)
+@@ -379,7 +372,7 @@
+         if mn in ('bsr', 'jsr', 'bsrf') and depth == 0:
+             ta = _call_target(exe, base, a, pc, mn, ops, _, reachable(exe, base, a, sz))
+             if ta:
+-                _custom_callee(exe, base, ta)                       # loads the function sizes
++                _listed(base)                                       # the function sizes
+                 sp = _SPANS.get(ta) or _SPANS.get((ta & 0x1FFFFFFF) | (min(_SPANS) & 0xE0000000) if _SPANS else 0)
+                 if sp and double_precision(exe, base, ta if ta in _SPANS else (ta & 0x1FFFFFFF) | (min(_SPANS) & 0xE0000000), sp, 1):
+                     return True
+@@ -650,6 +643,11 @@
          t = shdis.decode(struct.unpack_from('<H', exe, pc - base)[0], pc)[0]
          if t.startswith(('stc', 'ldc')) and any(k in t for k in NO_C_FORM) and t not in out:
              out.append(t)

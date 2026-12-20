@@ -13246,21 +13246,17 @@ false,
 []
 ],
 "FUN_8c053490": [
-"r0",
+null,
 false,
 [
-[
-2,
-13,
-[
-"    return _fmtout(1, 0, a4, s.w[0], (int)&s.w[1]);"
-]
-],
 [
 0,
 1,
 [
-"int FUN_8c053490(int a4, Args s)"
+"int FUN_8c053490(int a4, Args s)",
+"{",
+"    return _fmtout(1, 0, a4, s.w[0], (int)&s.w[1]);",
+"}"
 ]
 ]
 ]
